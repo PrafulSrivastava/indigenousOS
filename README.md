@@ -36,16 +36,17 @@ It bridges two directions on a single offline backbone:
 - **Malaria RDT Reminder:** Non-dismissible test-first guidance on any `health` card mentioning fever.
 - **No Prescribing:** No prescribe/dispense actions; only named public protocol logging (`Log first aid (protocol)`) and printable one-page clinical English referral notes (including original Nicobarese text when translated).
 
-### 3. Five Offline Screens
+### 3. Six Offline Screens
 - **Screen 1 — Field Worker Intake (`/` & `/intake`):** Direction tabs (`To mainland` | `To tribe` | `Archive`), inline input language selector (`English` | `Hindi` | `Nicobarese (ncb → EN)`), 5 one-click demo chips, best-effort Web Speech API dictation (`en-IN` / `hi-IN`), Translation Bridge card, structured result card, Phrase Panel, safety callouts, and one-click actions (Confirm & log, Log first aid protocol, Start referral, Open in Announcer, Send to archive).
 - **Screen 2 — Council Announcer (`/announcer`):** Alert selector bound to non-retired phrase-bank entries, live English + Hindi preview, on-demand **"Translate to Nicobarese"** local draft generator, mandatory simulated-alert disclaimer, full-screen dark-mode **Broadcast** overlay readable from 2–3 metres, Hindi/English `speechSynthesis` playback, and IndexedDB broadcast logging.
 - **Screen 3 — Knowledge Archive (`/archive`):** Accepts handoffs from Intake or extracts new notes in English, Hindi, or Nicobarese (preserving both original Nicobarese and English translation). Mandatory consent form (`tier`, `DEMO`-prefixed operator tag, `purpose`, `reviewDate`, `sourceLabel`, demo checkbox, and required `overrideReason` if lowering `restricted`). Searchable and filterable master-detail viewer.
-- **Screen 4 — Island Dashboard (`/dashboard`):** Live IndexedDB encounter counts by island and domain, rule-based **Clusters** detector (3+ health cases in one village or 2+ hazards on one island within 7 days), static **Stock + Ship Supply** panel (`weeksLeft <= shipLeadTimeWeeks + safetyWeeks`), **Awaiting Medical Officer** review queue, and one-click JSON backup export.
-- **Screen 5 — Model Eval (`/eval`):** Dynamically renders `src/data/eval-results.json` (`pending` or `complete`) comparing Base vs. Tuned (and optional Cloud) on held-out metrics plus example failures.
+- **Screen 4 — Learn Nicobarese (`/learn`):** Offline language-learning companion for newly posted field workers, doctors, and volunteers. Includes topic-filtered **Flashcards** (with `en-IN`/`hi-IN` audio and on-demand AI study drafts badged *"AI study draft — pending council verification"*), a 4-option **Quick Quiz** with streak & mastery tracking, and a **Phrase Sandbox** to translate everyday English phrases and save personal study cards offline.
+- **Screen 5 — Island Dashboard (`/dashboard`):** Live IndexedDB encounter counts by island and domain, rule-based **Clusters** detector (3+ health cases in one village or 2+ hazards on one island within 7 days), static **Stock + Ship Supply** panel (`weeksLeft <= shipLeadTimeWeeks + safetyWeeks`), **Awaiting Medical Officer** review queue, and one-click JSON backup export.
+- **Screen 6 — Model Eval (`/eval`):** Dynamically renders `src/data/eval-results.json` (`pending` or `complete`) comparing Base vs. Tuned (and optional Cloud) on held-out metrics plus example failures.
 
 ### 4. Offline PWA & Persistence
-- **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data, and locally bundled fonts (`Inter Variable` / `Geist` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
-- **IndexedDB (`tribal-os` v1 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, and `settings` locally on-device with JSON export/import.
+- **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data, and locally bundled fonts (`Geist` / `Inter Variable` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
+- **IndexedDB (`tribal-os` v2 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, `settings`, `learningProgress`, and `customStudyCards` locally on-device with JSON export/import.
 
 ---
 
@@ -60,6 +61,7 @@ It bridges two directions on a single offline backbone:
 | **Official tsunami / cyclone / ration notice arrives** | `/intake` → `/announcer` | Direction: **To tribe** → **Open in Announcer** → **Broadcast** | Extracts deadline/place/phrase ID, translates English → Nicobarese AI draft, and opens the full-screen 2–3m dark **Broadcast** view with Hindi/English audio. |
 | **Quickly broadcast a preset emergency alert** | `/announcer` | Select alert → **Translate to Nicobarese** (optional) → **Broadcast** | Skips intake extraction and broadcasts immediately from the phrase bank; logs broadcast offline. |
 | **Community member shares a remedy, recipe, or farming practice** | `/intake` (`Archive`) or `/archive` | Direction: **Archive** → **Send to archive** (or **New archive entry**) | Extracts structured `practice` fields, skips acute evacuation overrides, enforces mandatory **consent tier** (`restricted` if sacred/secret cue detected), and saves offline. |
+| **New doctor, volunteer, or worker wants to learn Nicobarese** | `/learn` | Tabs: **Flashcards**, **Quick Quiz**, or **Phrase Sandbox** | Practice phrase-bank cards with `en-IN`/`hi-IN` audio, generate on-demand Nicobarese AI study drafts (badged unverified), quiz yourself, and save custom study cards offline. |
 | **Review island load, outbreak clusters, or ship stock** | `/dashboard` | Open `/dashboard` → **Export JSON** for backup | Shows live island/domain counts, 7-day clusters, `REORDER` stock alerts vs. ship lead time, and the **Awaiting Medical Officer** queue. |
 | **Compare Base vs. Tuned model accuracy for judging** | `/eval` | Open `/eval` | Displays held-out metrics and failure examples directly from `src/data/eval-results.json`. |
 
