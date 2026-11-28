@@ -1,4 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import demoListings from "../../data/marketplace-demo.json";
 import type {
   AppSettings,
   ArchiveEntry,
@@ -7,11 +8,13 @@ import type {
   EncounterRecord,
   Island,
   LearningProgressRecord,
+  MarketplaceListing,
+  MarketplaceOrder,
   OutboxMessage,
 } from "../model/types";
 
 const DB_NAME = "tribal-os";
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 const SETTINGS_KEY = "singleton";
 
 interface TribalOSDB extends DBSchema {
@@ -43,6 +46,14 @@ interface TribalOSDB extends DBSchema {
     key: string;
     value: OutboxMessage;
   };
+  marketplaceListings: {
+    key: string;
+    value: MarketplaceListing;
+  };
+  marketplaceOrders: {
+    key: string;
+    value: MarketplaceOrder;
+  };
 }
 
 export const ISLAND_LABELS: Record<Island, string> = {
@@ -66,6 +77,10 @@ let dbPromise: Promise<IDBPDatabase<TribalOSDB>> | null = null;
 function getDb(): Promise<IDBPDatabase<TribalOSDB>> {
   if (!dbPromise) {
     dbPromise = openDB<TribalOSDB>(DB_NAME, DB_VERSION, {
+      blocking(_currentVersion, _blockedVersion, event) {
+        (event.target as IDBDatabase | null)?.close();
+        dbPromise = null;
+      },
       upgrade(db) {
         if (!db.objectStoreNames.contains("encounters")) {
           db.createObjectStore("encounters", { keyPath: "id" });
@@ -87,6 +102,12 @@ function getDb(): Promise<IDBPDatabase<TribalOSDB>> {
         }
         if (!db.objectStoreNames.contains("outbox")) {
           db.createObjectStore("outbox", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("marketplaceListings")) {
+          db.createObjectStore("marketplaceListings", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("marketplaceOrders")) {
+          db.createObjectStore("marketplaceOrders", { keyPath: "id" });
         }
       },
     });
@@ -220,6 +241,44 @@ export async function updateOutboxMessage(
   return updated;
 }
 
+export async function listMarketplaceListings(): Promise<MarketplaceListing[]> {
+  const db = await getDb();
+  const existing = await db.getAll("marketplaceListings");
+  const existingById = new Map(existing.map((item) => [item.id, item]));
+  let updated = false;
+
+  for (const seed of demoListings as MarketplaceListing[]) {
+    const prev = existingById.get(seed.id);
+    if (!prev || (!prev.imageUrl && seed.imageUrl)) {
+      await db.put("marketplaceListings", seed);
+      updated = true;
+    }
+  }
+
+  const all = updated ? await db.getAll("marketplaceListings") : existing;
+  return sortNewestFirst(all);
+}
+
+export async function saveMarketplaceListing(
+  listing: MarketplaceListing
+): Promise<void> {
+  const db = await getDb();
+  await db.put("marketplaceListings", listing);
+}
+
+export async function listMarketplaceOrders(): Promise<MarketplaceOrder[]> {
+  const db = await getDb();
+  const all = await db.getAll("marketplaceOrders");
+  return sortNewestFirst(all);
+}
+
+export async function saveMarketplaceOrder(
+  order: MarketplaceOrder
+): Promise<void> {
+  const db = await getDb();
+  await db.put("marketplaceOrders", order);
+}
+
 interface ExportPayload {
   version: number;
   exportedAt: string;
@@ -230,6 +289,8 @@ interface ExportPayload {
   learningProgress?: LearningProgressRecord[];
   customStudyCards?: CustomStudyCard[];
   outbox?: OutboxMessage[];
+  marketplaceListings?: MarketplaceListing[];
+  marketplaceOrders?: MarketplaceOrder[];
 }
 
 export async function exportAllData(): Promise<string> {
@@ -241,6 +302,8 @@ export async function exportAllData(): Promise<string> {
     learningProgress,
     customStudyCards,
     outbox,
+    marketplaceListings,
+    marketplaceOrders,
   ] = await Promise.all([
     listEncounters(),
     listBroadcasts(),
@@ -249,6 +312,8 @@ export async function exportAllData(): Promise<string> {
     listLearningProgress(),
     listCustomStudyCards(),
     listOutboxMessages(),
+    listMarketplaceListings(),
+    listMarketplaceOrders(),
   ]);
 
   const payload: ExportPayload = {
@@ -261,6 +326,8 @@ export async function exportAllData(): Promise<string> {
     learningProgress,
     customStudyCards,
     outbox,
+    marketplaceListings,
+    marketplaceOrders,
   };
 
   return JSON.stringify(payload, null, 2);
@@ -273,6 +340,8 @@ export async function importAllData(json: string): Promise<{
   learningProgress?: number;
   customStudyCards?: number;
   outbox?: number;
+  marketplaceListings?: number;
+  marketplaceOrders?: number;
 }> {
   const parsed = JSON.parse(json) as Partial<ExportPayload>;
   if (!parsed || typeof parsed !== "object") {
@@ -286,6 +355,8 @@ export async function importAllData(json: string): Promise<{
   let learningCount = 0;
   let customCardsCount = 0;
   let outboxCount = 0;
+  let marketplaceListingsCount = 0;
+  let marketplaceOrdersCount = 0;
 
   if (Array.isArray(parsed.encounters)) {
     for (const enc of parsed.encounters) {
@@ -329,6 +400,20 @@ export async function importAllData(json: string): Promise<{
     }
   }
 
+  if (Array.isArray(parsed.marketplaceListings)) {
+    for (const item of parsed.marketplaceListings) {
+      await saveMarketplaceListing(item);
+      marketplaceListingsCount += 1;
+    }
+  }
+
+  if (Array.isArray(parsed.marketplaceOrders)) {
+    for (const ord of parsed.marketplaceOrders) {
+      await saveMarketplaceOrder(ord);
+      marketplaceOrdersCount += 1;
+    }
+  }
+
   if (parsed.settings && typeof parsed.settings === "object") {
     await saveSettings({ ...DEFAULT_SETTINGS, ...parsed.settings });
   }
@@ -340,5 +425,7 @@ export async function importAllData(json: string): Promise<{
     learningProgress: learningCount,
     customStudyCards: customCardsCount,
     outbox: outboxCount,
+    marketplaceListings: marketplaceListingsCount,
+    marketplaceOrders: marketplaceOrdersCount,
   };
 }

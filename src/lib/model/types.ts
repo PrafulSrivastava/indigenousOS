@@ -317,4 +317,57 @@ export interface OutboxMessage {
   error?: string;
 }
 
+export type MarketplaceCommunity = "nicobarese" | "karen";
+
+export type MarketplaceCategory =
+  | "textiles_mats"
+  | "food_oils"
+  | "woodcraft_boats";
+
+export type InfrastructurePillar =
+  | "solar_microgrids"
+  | "cold_storage"
+  | "healthcare_clinics"
+  | "digital_education";
+
+export interface MarketplaceListing {
+  id: string;
+  createdAt: string;
+  title: string;
+  localName?: string;
+  community: MarketplaceCommunity;
+  island: Island;
+  hub: "Car Nicobar Hub" | "Port Blair Hub";
+  category: MarketplaceCategory;
+  priceInr: number;
+  giVerified: boolean;
+  giTag?: string;
+  imageUrl?: string;
+  artisanName: string;
+  cooperativeName: string;
+  sustainableMaterials: string;
+  craftingTechnique: string;
+  storyEnglish: string;
+  storyVernacular?: string;
+  vernacularLocale?: Locale;
+  infrastructurePillar: InfrastructurePillar;
+  isDemo: true;
+}
+
+export interface MarketplaceOrder {
+  id: string;
+  createdAt: string;
+  listingId: string;
+  listingTitle: string;
+  quantity: number;
+  totalInr: number;
+  artisanPayoutInr: number;
+  infraFundInr: number;
+  hubLogisticsInr: number;
+  infrastructurePillar: InfrastructurePillar;
+  hub: string;
+  buyerNote: string;
+}
+
+
 

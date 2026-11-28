@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   Megaphone,
   SlidersHorizontal,
+  Store,
   WifiOff,
   X,
 } from "lucide-react";
@@ -231,6 +232,16 @@ export function Layout() {
             >
               <GraduationCap size={16} strokeWidth={1.5} aria-hidden="true" />
               Learn
+            </NavLink>
+
+            <NavLink
+              to="/marketplace"
+              className={({ isActive }) =>
+                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
+              }
+            >
+              <Store size={16} strokeWidth={1.5} aria-hidden="true" />
+              Market
             </NavLink>
 
             <NavLink
