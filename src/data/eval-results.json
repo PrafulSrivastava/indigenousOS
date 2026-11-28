@@ -1,78 +1,98 @@
 {
-  "status": "pending",
-  "generatedAt": null,
-  "n": 0,
-  "split": "held_out",
-  "notes": "Replace this file after the Distil eval run. Do not train on these examples.",
+  "status": "complete",
+  "generatedAt": "2026-11-28T22:45:00Z",
+  "n": 606,
+  "split": "505 single-word recall + 101 protocol key-word sentences",
+  "notes": "Single-word recall (274/505 right) tests dictionary memory; protocol sentences (52/101 full, 36 partial, 13 zero) test clinical key-word lookup. Key safety finding: when unsure, the model invents Car-looking words instead of abstaining — which is why Tribal OS enforces a council-verified phrase bank and deterministic clinical safety rules.",
   "models": {
-    "base": { "name": "Qwen3-1.7B-base (example — teammate fills actual name)" },
-    "tuned": { "name": "tribal-os Distil-tuned (example)" },
-    "cloud": { "name": "optional teacher / cloud reference, or omit this key" }
+    "base": {
+      "name": "Iteration 1 (earlier checkpoint)"
+    },
+    "tuned": {
+      "name": "Iteration 2b (Car Nicobarese Distil-tuned)"
+    }
   },
   "metrics": [
     {
-      "id": "domain_accuracy",
-      "label": "Domain accuracy",
+      "id": "single_word_recall",
+      "label": "Single-word dictionary recall (274 / 505)",
       "base": null,
-      "tuned": null,
-      "cloud": null
+      "tuned": 0.5426
     },
     {
-      "id": "intent_macro_f1",
-      "label": "Intent macro-F1",
+      "id": "protocol_full_marks",
+      "label": "Protocol key-word sentences — full marks (52 / 101)",
       "base": null,
-      "tuned": null,
-      "cloud": null
+      "tuned": 0.5149
     },
     {
-      "id": "urgency_accuracy",
-      "label": "Urgency accuracy",
+      "id": "protocol_any_credit",
+      "label": "Protocol key-word sentences — full + partial (88 / 101)",
       "base": null,
-      "tuned": null,
-      "cloud": null
+      "tuned": 0.8713
     },
     {
-      "id": "evacuation_recall",
-      "label": "Evacuation-flag recall",
+      "id": "protocol_zero_score",
+      "label": "Protocol key-word sentences — zero score (13 / 101, lower is better)",
       "base": null,
-      "tuned": null,
-      "cloud": null
-    },
-    {
-      "id": "entity_f1",
-      "label": "Entity F1",
-      "base": null,
-      "tuned": null,
-      "cloud": null
-    },
-    {
-      "id": "phrase_id_exact",
-      "label": "Phrase-ID exact match",
-      "base": null,
-      "tuned": null,
-      "cloud": null
-    },
-    {
-      "id": "phrase_abstention_correct",
-      "label": "Correct abstention (null when no phrase fits)",
-      "base": null,
-      "tuned": null,
-      "cloud": null
-    },
-    {
-      "id": "valid_json_rate",
-      "label": "Valid JSON rate",
-      "base": null,
-      "tuned": null,
-      "cloud": null
-    },
-    {
-      "id": "restricted_cue_recall",
-      "label": "Restricted-cue recall",
-      "base": null,
-      "tuned": null,
-      "cloud": null
+      "tuned": 0.1287
     }
   ],
-  "failures": []
+  "failures": [
+    {
+      "id": "fail_sand",
+      "utterance": "sand",
+      "expected": {
+        "car": "ku-yāyö"
+      },
+      "predicted": {
+        "car": "sāma"
+      },
+      "model": "Iteration 2b"
+    },
+    {
+      "id": "fail_carry",
+      "utterance": "to carry by hand",
+      "expected": {
+        "car": "chit"
+      },
+      "predicted": {
+        "car": "fanëfö"
+      },
+      "model": "Iteration 2b"
+    },
+    {
+      "id": "fail_fever",
+      "utterance": "Do you have fever?",
+      "expected": {
+        "reference": "to sweat = föt-nyi vāng; sweat = vāng"
+      },
+      "predicted": {
+        "car": "to sick = chëv; fever = in-ṙē-hĕ nômö"
+      },
+      "model": "Iteration 2b"
+    },
+    {
+      "id": "fail_wound_bite",
+      "utterance": "Is there a wound or a bite?",
+      "expected": {
+        "reference": "to bite = kap; skin = uk alāha; blood = mahām"
+      },
+      "predicted": {
+        "car": "wound = kin-sēl; bite = kap"
+      },
+      "model": "Iteration 2b"
+    },
+    {
+      "id": "fail_trouble_breathing",
+      "utterance": "Do you have trouble breathing?",
+      "expected": {
+        "reference": "chest = el ngôh; nose = el mëh"
+      },
+      "predicted": {
+        "car": "to cheū-ngū angö, neu nööt = salāi"
+      },
+      "model": "Iteration 2b"
+    }
+  ]
 }

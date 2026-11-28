@@ -1,0 +1,250 @@
+[
+  {
+    "id": "dict_eye",
+    "english": "eye",
+    "car": "mat",
+    "category": "health_body",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_head",
+    "english": "head",
+    "car": "kui",
+    "category": "health_body",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_pain",
+    "english": "pain",
+    "car": "chanöökö",
+    "category": "health_body",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_to_pain",
+    "english": "to pain / hurt",
+    "car": "chök",
+    "category": "health_body",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_skin",
+    "english": "skin",
+    "car": "uk alāha",
+    "category": "health_body",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_blood",
+    "english": "blood",
+    "car": "mahām",
+    "category": "health_body",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_sweat",
+    "english": "sweat",
+    "car": "vāng",
+    "category": "health_body",
+    "note": "Dictionary reference used when discussing fever/sweating",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_to_sweat",
+    "english": "to sweat",
+    "car": "föt-nyi vāng",
+    "category": "health_body",
+    "note": "Dictionary reference used when discussing fever/sweating",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_chest",
+    "english": "chest",
+    "car": "el ngôh",
+    "category": "health_body",
+    "note": "Key word used in breathing/chest triage questions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_nose",
+    "english": "nose",
+    "car": "el mëh",
+    "category": "health_body",
+    "note": "Key word used in breathing triage questions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_healer",
+    "english": "traditional healer",
+    "car": "tö-mi-lūönö",
+    "category": "health_body",
+    "note": "Recorded in historical dictionary gloss as 'witch doctor'",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_to_urinate",
+    "english": "to urinate",
+    "car": "ha-kön",
+    "category": "clinic_actions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_to_drink",
+    "english": "to drink",
+    "car": "òk",
+    "category": "clinic_actions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_drinking_water",
+    "english": "drinking water",
+    "car": "mak tö-ôkö",
+    "category": "clinic_actions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_to_bite",
+    "english": "to bite",
+    "car": "kap",
+    "category": "clinic_actions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_to_return",
+    "english": "to return",
+    "car": "ha-vān",
+    "category": "clinic_actions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_to_carry",
+    "english": "to carry by hand",
+    "car": "chit",
+    "category": "clinic_actions",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_village",
+    "english": "village",
+    "car": "el pin-nāmö",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_i",
+    "english": "I (first person)",
+    "car": "chin",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_good",
+    "english": "good / fine",
+    "car": "tö-löökö",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_young_boy",
+    "english": "young boy",
+    "car": "ṙālö ki-kōnyö",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_tree",
+    "english": "tree",
+    "car": "chōn",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_sand",
+    "english": "sand",
+    "car": "ku-yāyö",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_tusk",
+    "english": "tusk of pig",
+    "car": "kanēl",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_canoe_race",
+    "english": "canoe race",
+    "car": "in-sōlö āp",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_crab",
+    "english": "a kind of crab",
+    "car": "rāk ti-lī-i",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  },
+  {
+    "id": "dict_it",
+    "english": "it (third person, non-human)",
+    "car": "ngih",
+    "category": "village_everyday",
+    "dialect": "car",
+    "verification_status": "unverified",
+    "source": "Car Nicobarese dictionary reference — pending speaker & council verification"
+  }
+]

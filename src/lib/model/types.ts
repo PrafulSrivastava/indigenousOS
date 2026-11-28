@@ -113,6 +113,22 @@ export type VerificationStatus =
 
 export type Dialect = "car" | "nancowry" | "other" | "unspecified";
 
+export type CarDictionaryCategory =
+  | "health_body"
+  | "clinic_actions"
+  | "village_everyday";
+
+export interface CarDictionaryEntry {
+  id: string;
+  english: string;
+  car: string;
+  category: CarDictionaryCategory;
+  note?: string;
+  dialect: "car";
+  verification_status: "unverified";
+  source: string;
+}
+
 export interface PhraseEntry {
   id: string;
   domain: Domain;
