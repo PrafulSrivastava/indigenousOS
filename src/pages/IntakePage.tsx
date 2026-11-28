@@ -34,10 +34,13 @@ import type {
   ModelInput,
   Practice,
   PracticeType,
+  ProtocolBlock,
+  ProtocolCard,
   TranslationResult,
 } from "../lib/model/types";
 import { applySafetyRules, generateReferralNote } from "../lib/safety/rules";
 import { PhrasePanel } from "../components/PhrasePanel";
+import { ProtocolPanel } from "../components/ProtocolPanel";
 import { useSettings } from "../components/SettingsContext";
 import { UrgencyBadge } from "../components/UrgencyBadge";
 
@@ -155,6 +158,9 @@ export function IntakePage() {
   const [card, setCard] = useState<MeaningCard | null>(null);
   const [safetyOverrides, setSafetyOverrides] = useState<string[]>([]);
   const [reminders, setReminders] = useState<string[]>([]);
+  const [protocolMatches, setProtocolMatches] = useState<ProtocolCard[]>([]);
+  const [protocolBlocks, setProtocolBlocks] = useState<ProtocolBlock[]>([]);
+  const [hardStop, setHardStop] = useState(false);
   const [inboundTranslation, setInboundTranslation] =
     useState<TranslationResult | null>(null);
   const [outboundTranslation, setOutboundTranslation] =
@@ -353,6 +359,9 @@ export function IntakePage() {
       setCard(safety.card);
       setSafetyOverrides(safety.safetyOverrides);
       setReminders(safety.reminders);
+      setProtocolMatches(safety.protocolMatches);
+      setProtocolBlocks(safety.protocolBlocks);
+      setHardStop(safety.hardStop);
 
       if (
         safety.card.domain === "knowledge_practice" &&
@@ -376,6 +385,9 @@ export function IntakePage() {
       setLastInput(null);
       setSafetyOverrides([]);
       setReminders([]);
+      setProtocolMatches([]);
+      setProtocolBlocks([]);
+      setHardStop(false);
       setInboundTranslation(null);
       setOutboundTranslation(null);
     } finally {
@@ -905,6 +917,13 @@ export function IntakePage() {
             phraseId={effectiveCard.phrase_id}
             nicobareseDraft={outboundTranslation?.translatedText ?? null}
             nicobareseDraftMode={outboundTranslation?.mode}
+          />
+
+          {/* Applicable Official Protocols (Offline Registry) */}
+          <ProtocolPanel
+            protocols={protocolMatches}
+            blocks={protocolBlocks}
+            hardStop={hardStop}
           />
 
           {/* Optional Inline First Aid Protocol Drawer (never prescribes or doses) */}

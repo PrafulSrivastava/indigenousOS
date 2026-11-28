@@ -1,0 +1,295 @@
+[
+  {
+    "id": "proto_sentinelese_zero_contact",
+    "layer": "contact_access",
+    "severity": "hard_stop",
+    "title": "Sentinelese 'Eyes-On, Hands-Off' Zero-Contact Policy",
+    "shortCitation": "PIB / MHA Policy (5 km sea buffer)",
+    "jurisdiction": "North Sentinel Island (Out of Nicobar scope)",
+    "summary": "Strict zero-contact policy with a 5 km sea exclusion buffer around North Sentinel Island. TribalOS must never be used to initiate contact, enter the buffer, or collect data.",
+    "mustDo": [
+      "Stop immediately and do not approach within the 5 km sea buffer.",
+      "Report any unauthorized vessel or contact incident to the A&N Administration / Coast Guard."
+    ],
+    "mustNotDo": [
+      "Never initiate contact, attempt translation, or record/archive data regarding the Sentinelese.",
+      "Never photograph, film, or publish location details of individuals."
+    ],
+    "escalateTo": "A&N Administration / Police / Coast Guard",
+    "sources": [
+      {
+        "title": "Sentinelese 'eyes-on, hands-off' policy (PIB)",
+        "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1562728"
+      }
+    ]
+  },
+  {
+    "id": "proto_jarawa_2004_scope",
+    "layer": "contact_access",
+    "severity": "hard_stop",
+    "title": "Jarawa Policy 2004 & Buffer Zone Boundary",
+    "shortCitation": "Jarawa Policy 2004 / ANPATR Amendment 2012",
+    "jurisdiction": "South & Middle Andaman (Out of Nicobar scope)",
+    "summary": "Jarawa communities live in South/Middle Andaman under strict minimal-intervention protection and a 5 km buffer zone. TribalOS is scoped to Nicobar District only.",
+    "mustDo": [
+      "Treat any Jarawa-related request as out of scope for TribalOS.",
+      "Route any emergency or administrative matter exclusively to AAJVS / Directorate of Tribal Welfare."
+    ],
+    "mustNotDo": [
+      "Never initiate contact, distribute items, photograph, or log community data for Jarawa populations."
+    ],
+    "escalateTo": "AAJVS / Directorate of Tribal Welfare, A&N Administration",
+    "sources": [
+      {
+        "title": "Jarawa Policy 2004 (PIB summary)",
+        "url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1515002"
+      },
+      {
+        "title": "ANPATR Amendment 2012",
+        "url": "https://andamannicobar.gov.in/admin-pannel/pressupload/1793879453_The%20Andaman%20%26%20Nicobar%20Islands%5BProtection%20of%20Aborginal%20Tribes%29%20Amendment%20Regulation-2012.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_shompen_2015",
+    "layer": "contact_access",
+    "severity": "hard_stop",
+    "title": "Policy on Shompen Tribes of Great Nicobar Island (2015)",
+    "shortCitation": "A&N Gazette 22-05-2015 (MoTA)",
+    "jurisdiction": "Great Nicobar Island (PVTG)",
+    "summary": "Shompen are a Particularly Vulnerable Tribal Group (PVTG) on Great Nicobar protected under minimal-interference rules to prevent outside disease exposure and exploitation.",
+    "mustDo": [
+      "Route any health, welfare, or contact matter strictly through AAJVS and the Directorate of Tribal Welfare.",
+      "Follow strict infection-control precautions if authorized medical personnel are called."
+    ],
+    "mustNotDo": [
+      "Never initiate unauthorized contact, entry into Shompen reserve areas, photography, or audio/video recording.",
+      "Never collect or export Shompen traditional knowledge through field intake."
+    ],
+    "escalateTo": "AAJVS / Assistant Commissioner Campbell Bay / Tribal Welfare Dept",
+    "sources": [
+      {
+        "title": "Shompen Policy 2015 (A&N Gazette)",
+        "url": "https://tribal.nic.in/downloads/PVTG/The%20Andaman%20and%20Nicobar%20Gazette%20dated%2022-05-2015%20-%20Policy%20on%20Shompen%20Tribes%20of%20Great%20Nicobar%20Island.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_anpatr_1956_2012",
+    "layer": "contact_access",
+    "severity": "mandatory",
+    "title": "ANPATR 1956, Rules 1957 & Amendment 2012 (Entry & Access)",
+    "shortCitation": "ANPATR 1956 / Rules 1957 / Amendment 2012",
+    "jurisdiction": "All Reserved Tribal Areas, A&N Islands",
+    "summary": "Entry into reserved tribal areas by non-tribal persons requires a valid Tribal Pass from the Deputy Commissioner. Commercial tourism, photography, and unauthorized trade are prohibited.",
+    "mustDo": [
+      "Verify valid Tribal Pass / Deputy Commissioner authorization before any non-tribal entry.",
+      "Respect reserved-area boundaries and buffer-zone restrictions."
+    ],
+    "mustNotDo": [
+      "Do not allow unauthorized visitors, photography, filming, or commercial contact in tribal reserves."
+    ],
+    "escalateTo": "Deputy Commissioner (Nicobar) / Tribal Welfare Officer",
+    "sources": [
+      {
+        "title": "ANPATR 1956 (Gazette PDF)",
+        "url": "https://andamannicobar.gov.in/admin-pannel/pressupload/1774441311_THE%20A&N%20ISLANDS%20(PROTECTION%20OF%20ABORIGINAL%20TRIBES)%20REGULATION,%201956.pdf"
+      },
+      {
+        "title": "ANPATR Rules 1957",
+        "url": "https://andamannicobar.gov.in/admin-pannel/pressupload/1774441311_THE%20A%26N%20ISLANDS%20%5BPROTECTION%20OF%20ABORGINAL%20TRIBES%5D%20RULES%2C%201957.pdf"
+      },
+      {
+        "title": "ANPATR Amendment 2012",
+        "url": "https://andamannicobar.gov.in/admin-pannel/pressupload/1793879453_The%20Andaman%20%26%20Nicobar%20Islands%5BProtection%20of%20Aborginal%20Tribes%29%20Amendment%20Regulation-2012.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_tribal_councils_2009",
+    "layer": "contact_access",
+    "severity": "advisory",
+    "title": "A&N Islands (Tribal Councils) Regulation 2009",
+    "shortCitation": "Tribal Councils Regulation 2009 (Nicobar District)",
+    "jurisdiction": "Nicobar District (Car Nicobar, Nancowry, Katchal, Teressa, Great Nicobar)",
+    "summary": "Defines statutory Village Councils (1st/2nd/3rd Village Captains) and Island Tribal Councils in Nicobar District as the recognized authority for community consent, local governance, and public notices.",
+    "mustDo": [
+      "Obtain consent and verification from the relevant Village Captain or Island Tribal Council for community notices and archived knowledge.",
+      "Record which council authority approved or reviewed the notice/entry."
+    ],
+    "mustNotDo": [
+      "Do not publish unverified Nicobarese translations or bypass Island Tribal Council review."
+    ],
+    "escalateTo": "Village Captain / Island Tribal Council",
+    "sources": [
+      {
+        "title": "Tribal Councils Regulation 2009",
+        "url": "https://andamannicobar.gov.in/admin-pannel/pressupload/1-120-Andaman%20and%20Nicobar%20Islands%20Tribal%20Councils%20Regulation%202009.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_malaria_test_before_treat",
+    "layer": "health",
+    "severity": "mandatory",
+    "title": "National Malaria Test-Before-Treat & Frontline Protocol",
+    "shortCitation": "NCVBDC 2013 / NSP 2023–27 / MPHW Module 2025",
+    "jurisdiction": "All Health & Wellness Centres / Frontline Workers",
+    "summary": "Every suspected fever/malaria case must be tested by Rapid Diagnostic Test (RDT) or microscopy before any antimalarial is given. Severe malaria danger signs require immediate referral.",
+    "mustDo": [
+      "Perform RDT or blood slide microscopy before any antimalarial treatment.",
+      "Screen immediately for severe danger signs (convulsions, altered sensorium, unable to drink, severe anaemia, respiratory distress) and refer urgently."
+    ],
+    "mustNotDo": [
+      "Never dispense or prescribe antimalarials presumptively without a confirmed positive test.",
+      "Never use TribalOS to calculate drug doses."
+    ],
+    "escalateTo": "Medical Officer (PHC / CHC Nancowry / BJR Hospital)",
+    "sources": [
+      {
+        "title": "Malaria Diagnosis & Treatment Guidelines 2013",
+        "url": "https://ncvbdc.mohfw.gov.in/Doc/Diagnosis-Treatment-Malaria-2013.pdf"
+      },
+      {
+        "title": "Malaria Elimination Strategy 2023–27",
+        "url": "https://ncvbdc.mohfw.gov.in/Doc/National-Strategic-Plan-Malaria-2023-27.pdf"
+      },
+      {
+        "title": "Malaria Module for Frontline Workers (MPHW) 2025",
+        "url": "https://ncvbdc.mohfw.gov.in/Doc/Malaria-Training-Module-MPHW-2025.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_drugs_rules_schedule_k",
+    "layer": "health",
+    "severity": "mandatory",
+    "title": "Drugs Rules 1945 (Schedule K) — Non-Prescribing Boundary",
+    "shortCitation": "Drugs Rules 1945, Schedule K (CDSCO)",
+    "jurisdiction": "All Community Health Workers (CHO / ANM / MPHW)",
+    "summary": "Schedule K defines narrow exemptions for frontline health workers to distribute basic public-health supplies (e.g., ORS). Prescription-only drugs (Schedule H/H1/X) require a Registered Medical Practitioner (RMP).",
+    "mustDo": [
+      "Limit frontline action to approved Schedule K / CPHC public-health protocols (e.g., ORS, cooling, stabilization).",
+      "Refer to a Registered Medical Practitioner for any prescription medication or dosing decision."
+    ],
+    "mustNotDo": [
+      "Never prescribe, dose, or dispense Schedule H/H1/X medicines (antibiotics, antimalarials, injectables) autonomously through the app."
+    ],
+    "escalateTo": "Registered Medical Practitioner (RMP) / Medical Officer",
+    "sources": [
+      {
+        "title": "Drugs Rules 1945 (with Schedule K)",
+        "url": "https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules%2C%201945%20%281%29.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_telemedicine_2020",
+    "layer": "health",
+    "severity": "mandatory",
+    "title": "Telemedicine Practice Guidelines 2020 (Health Worker → RMP)",
+    "shortCitation": "MoHFW Telemedicine Guidelines 2020 (eSanjeevani)",
+    "jurisdiction": "HWC → RMP Remote Consultations & Referrals",
+    "summary": "Governs structured handoffs from a frontline Health Worker to a Registered Medical Practitioner. Telemedicine is NOT a substitute for emergency care: stabilize and evacuate immediately when danger signs are present.",
+    "mustDo": [
+      "In emergencies (critical/evacuation), stabilize and initiate physical referral/evacuation immediately rather than waiting for teleconsultation.",
+      "For non-emergency RMP handoff, include worker role, village/island, symptoms, duration, and explicit patient consent."
+    ],
+    "mustNotDo": [
+      "Do not delay emergency evacuation to wait for a remote teleconsult.",
+      "Do not treat AI summaries or unverified translations as a clinical diagnosis or prescription."
+    ],
+    "escalateTo": "Registered Medical Practitioner (eSanjeevani / BJR Hospital / CHC Nancowry)",
+    "sources": [
+      {
+        "title": "Telemedicine Practice Guidelines 2020 (Archived MoHFW PDF)",
+        "url": "https://web.archive.org/web/20200326120000/https://www.mohfw.gov.in/pdf/Telemedicine.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_nhsrc_stg_triage",
+    "layer": "health",
+    "severity": "advisory",
+    "title": "NHSRC Standard Treatment Guidelines & HWC Referral Ladder",
+    "shortCitation": "NHSRC 13 STGs / CPHC HWC Operational Guidelines",
+    "jurisdiction": "Primary Care (HWC → PHC → CHC / District Hospital)",
+    "summary": "Defines primary-care triage, IMNCI child danger signs, ORS diarrhoea care, stabilization, and the Nicobar referral ladder from Health & Wellness Centres to CHC Nancowry or BJR Hospital Car Nicobar.",
+    "mustDo": [
+      "Check IMNCI danger signs in children under 5 (unable to drink, vomiting everything, convulsions, lethargy/unconsciousness).",
+      "Use the printed referral summary to hand off to the nearest PHC, CHC Nancowry, or BJR Hospital."
+    ],
+    "mustNotDo": [
+      "Do not downgrade a code-enforced danger-sign escalation."
+    ],
+    "escalateTo": "Nearest PHC / CHC Nancowry / BJR Hospital Car Nicobar",
+    "sources": [
+      {
+        "title": "NHSRC Standard Treatment Guidelines",
+        "url": "https://qps.nhsrcindia.org/standard-treatment-guidelines/stg-guideline"
+      },
+      {
+        "title": "HWC Operational Guidelines (CPHC)",
+        "url": "https://nhm.gov.in/New_Updates_2018/NHM_Components/Health_System_Stregthening/Comprehensive_primary_health_care/letter/Operational_Guidelines_For_CPHC.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_bda_nagoya_abs",
+    "layer": "knowledge_data",
+    "severity": "mandatory",
+    "title": "Biological Diversity Act 2002/2023 & Nagoya Protocol (PIC / MAT)",
+    "shortCitation": "BDA 2002 / Amendment 2023 / Nagoya Protocol",
+    "jurisdiction": "Community Bio-Resources & Traditional Knowledge",
+    "summary": "Non-codified community traditional knowledge and local biological resources require Prior Informed Consent (PIC), Mutually Agreed Terms (MAT), and Biodiversity Management Committee (BMC) / SBB / NBA compliance before external research or commercial use.",
+    "mustDo": [
+      "Record explicit consent tier, who agreed, purpose, and benefit-sharing status before archiving.",
+      "Default to 'restricted' tier whenever sacred, secret, or sensitive medicinal cues appear."
+    ],
+    "mustNotDo": [
+      "Never export or share community plant/remedy knowledge with external researchers or commercial actors without PIC, MAT, and council/BMC approval."
+    ],
+    "escalateTo": "Island Tribal Council / Biodiversity Management Committee (BMC)",
+    "sources": [
+      {
+        "title": "Biological Diversity Act 2002",
+        "url": "https://www.nbaindia.nic.in/sites/default/files/2026-11/BD%20Act%202002%20-%20Gazette.pdf"
+      },
+      {
+        "title": "Biological Diversity Amendment 2023",
+        "url": "https://nbaindia.nic.in/sites/default/files/2026-11/BDAct_2023.pdf"
+      },
+      {
+        "title": "Nagoya Protocol (CBD)",
+        "url": "https://www.cbd.int/abs/doc/protocol/nagoya-protocol-en.pdf"
+      }
+    ]
+  },
+  {
+    "id": "proto_pbr_care_governance",
+    "layer": "knowledge_data",
+    "severity": "advisory",
+    "title": "People's Biodiversity Register (2013) & CARE Data Principles",
+    "shortCitation": "NBA PBR Format 2013 / GIDA CARE Principles",
+    "jurisdiction": "Community-Owned Knowledge Archive",
+    "summary": "Aligns archived remedies, recipes, and farming practices with NBA PBR documentation standards while upholding CARE (Collective Benefit, Authority to Control, Responsibility, Ethics).",
+    "mustDo": [
+      "Capture materials/plant part, traditional use, preparation, and knowledge-holder attribution per PBR format.",
+      "Keep community data offline-first under Island Tribal Council authority (CARE)."
+    ],
+    "mustNotDo": [
+      "Do not label synthetic or published stand-in demo entries as new community recordings."
+    ],
+    "escalateTo": "Village Council / Island Tribal Council Archive Steward",
+    "sources": [
+      {
+        "title": "People's Biodiversity Register Guidelines 2013",
+        "url": "https://www.nbaindia.nic.in/sites/default/files/2026-09/PBR%20Format%202013.pdf"
+      },
+      {
+        "title": "CARE Principles for Indigenous Data Governance",
+        "url": "https://www.gida-global.org/careprinciples"
+      }
+    ]
+  }
+]

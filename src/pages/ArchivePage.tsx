@@ -1165,7 +1165,6 @@ export function ArchivePage() {
             aria-label="Search archive entries"
             style={{
               border: 0,
-              outline: "none",
               width: "100%",
               background: "transparent",
               color: "var(--text-default)",

@@ -1,14 +1,79 @@
-# Tribal OS — Offline Meaning Layer
+# Tribal OS — Council-Governed Offline Meaning Layer
 
-Council-governed, offline-first meaning layer for Nicobar communities (Big Berlin Hack, 28–29 Nov 2026).
+Tribal OS is an offline-first communication, triage, and community-knowledge web app built for **Nicobar Islands** communities (Big Berlin Hack, 28–29 Nov 2026).
 
-- **No invented Nicobarese:** All phrases resolve from `src/data/phrase-bank.json` by `phrase_id`. Every `nicobarese` field is `PENDING_VERIFICATION` and displays a **"Pending council verification"** badge alongside English and Hindi glosses.
-- **Safety enforced in code:** Hard-coded danger-sign rules (`src/lib/safety/rules.ts`) can raise urgency and set `evacuation_flag: true`, and cannot be lowered by the model. The app never prescribes or dispenses medication.
-- **Zero cloud APIs on the hot path:** Runs in `mock` mode (in-browser) or `local` mode against an OpenAI-compatible server on `127.0.0.1` (`llama.cpp` or `Ollama`).
+It bridges two directions on a single offline backbone:
+- **Mainland → Community:** Official hazard alerts, health guidance, and welfare notices distilled into clear, high-contrast broadcasts and local-language drafts.
+- **Community → Mainland & Archive:** Field symptoms, hazard reports, and living remedies/recipes/farming practices translated and structured offline into clinical referrals or consent-tagged archive entries.
 
 ---
 
-## Quick start
+## Philosophy — Why Tribal OS
+
+1. **Offline is not a fallback; it is the baseline.**
+   Submarine cable faults and weekly-ship logistics mean remote islands cannot depend on cloud APIs during a medical emergency or tsunami warning. Tribal OS runs as a precached PWA with IndexedDB storage and local OpenAI-compatible inference (`LM Studio`, `llama.cpp`, or `Ollama`)—zero cloud calls on the hot path.
+2. **Council governance over machine invention.**
+   Low-resource languages like Nicobarese cannot safely rely on unchecked LLM output in life-critical situations. Verified phrases live in a human-curated phrase bank (`src/data/phrase-bank.json`). Any AI-generated Nicobarese draft is explicitly badged **"AI draft — pending council verification"** and never presented as council-approved. Vocabulary grows only through human verification.
+3. **Safety lives in deterministic code, not just model weights.**
+   Small local models can make mistakes. Hard-coded clinical safety rules (`src/lib/safety/rules.ts`) run after every model response: child and general danger signs automatically escalate urgency and set `evacuation_flag = true`, and the model can never lower a rule-raised urgency. The app never prescribes or calculates doses; fever cases always display a non-dismissible Malaria RDT test-first reminder.
+4. **Community ownership and informed consent (CARE principles).**
+   Traditional remedies, recipes, and farming practices belong to the community. No archive entry can be written without an explicit consent tier (`public`, `community`, or `restricted`). Sacred or restricted cues automatically lock the default tier to `restricted` and require a logged reason for any override.
+5. **Human-mediated, audit-first design.**
+   A local field worker (CHO/ANM/MPHW) or council volunteer operates the device—the patient never has to navigate software during an emergency. Every Nicobarese translation keeps both the original input and the English translation together for clinical and council auditability.
+
+---
+
+## Complete Feature Set
+
+### 1. Bidirectional Offline Translation & Meaning Extraction
+- **Nicobarese ↔ English Local Translator (`src/lib/model/translator.ts`):** Translates Nicobarese input to English before meaning extraction (`ncb → en`), and translates English alerts/phrases into Nicobarese AI drafts (`en → ncb`).
+- **Structured Meaning Extractor (`src/lib/model/local-client.ts`, `mock-client.ts`):** Produces a strict `TribalOSMeaningCard` JSON object (`domain`, `intent`, `urgency`, `evacuation_flag`, `entities`, `practice`, `phrase_id`, `needs_review`, `restricted_cue`) enforced via JSON Schema (`response_format: json_schema` + pure-TS validator + 1 repair retry).
+- **Swappable Modes (`VITE_MODEL_MODE` / `VITE_TRANSLATOR_MODE`):** Run `mock` (in-browser, zero dependencies) or `local` (LM Studio / `llama.cpp` / `Ollama` on LAN or `127.0.0.1`) independently.
+
+### 2. Hard-Coded Clinical & Governance Safety Layer (`src/lib/safety/rules.ts`)
+- **Child Danger-Sign Override:** Child + danger sign (`not drinking`, `unconscious`, `convulsion`, `lethargic`, Hindi equivalents) forces `urgency = critical` and `evacuation_flag = true`.
+- **General Danger-Sign Override:** Any-age `unconscious`, `convulsion`, `severe bleeding`, `difficulty breathing`, or `chest pain and breathless` raises urgency to at least `high` and sets `evacuation_flag = true`.
+- **Malaria RDT Reminder:** Non-dismissible test-first guidance on any `health` card mentioning fever.
+- **No Prescribing:** No prescribe/dispense actions; only named public protocol logging (`Log first aid (protocol)`) and printable one-page clinical English referral notes (including original Nicobarese text when translated).
+
+### 3. Five Offline Screens
+- **Screen 1 — Field Worker Intake (`/` & `/intake`):** Direction tabs (`To mainland` | `To tribe` | `Archive`), inline input language selector (`English` | `Hindi` | `Nicobarese (ncb → EN)`), 5 one-click demo chips, best-effort Web Speech API dictation (`en-IN` / `hi-IN`), Translation Bridge card, structured result card, Phrase Panel, safety callouts, and one-click actions (Confirm & log, Log first aid protocol, Start referral, Open in Announcer, Send to archive).
+- **Screen 2 — Council Announcer (`/announcer`):** Alert selector bound to non-retired phrase-bank entries, live English + Hindi preview, on-demand **"Translate to Nicobarese"** local draft generator, mandatory simulated-alert disclaimer, full-screen dark-mode **Broadcast** overlay readable from 2–3 metres, Hindi/English `speechSynthesis` playback, and IndexedDB broadcast logging.
+- **Screen 3 — Knowledge Archive (`/archive`):** Accepts handoffs from Intake or extracts new notes in English, Hindi, or Nicobarese (preserving both original Nicobarese and English translation). Mandatory consent form (`tier`, `DEMO`-prefixed operator tag, `purpose`, `reviewDate`, `sourceLabel`, demo checkbox, and required `overrideReason` if lowering `restricted`). Searchable and filterable master-detail viewer.
+- **Screen 4 — Island Dashboard (`/dashboard`):** Live IndexedDB encounter counts by island and domain, rule-based **Clusters** detector (3+ health cases in one village or 2+ hazards on one island within 7 days), static **Stock + Ship Supply** panel (`weeksLeft <= shipLeadTimeWeeks + safetyWeeks`), **Awaiting Medical Officer** review queue, and one-click JSON backup export.
+- **Screen 5 — Model Eval (`/eval`):** Dynamically renders `src/data/eval-results.json` (`pending` or `complete`) comparing Base vs. Tuned (and optional Cloud) on held-out metrics plus example failures.
+
+### 4. Offline PWA & Persistence
+- **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data, and locally bundled fonts (`Inter Variable` / `Geist` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
+- **IndexedDB (`tribal-os` v1 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, and `settings` locally on-device with JSON export/import.
+
+---
+
+## When to Use What
+
+### By User Scenario (Which Screen & Direction?)
+
+| Situation | Screen | Settings / Action | What Happens |
+| --- | --- | --- | --- |
+| **Villager reports a sick child or injury (in Nicobarese)** | `/intake` | Direction: **To mainland**, Language: **Nicobarese (ncb → EN)** | Translates Nicobarese → English, extracts symptoms/urgency, fires danger-sign safety rules, and lets you generate a printable **Clinical Referral Note** containing both languages. |
+| **Field worker logs a mild adult fever (in English/Hindi)** | `/intake` | Direction: **To mainland**, Language: **English** or **Hindi** (or Mic) | Extracts card (`medium` urgency, no evac), attaches non-dismissible **Malaria RDT reminder**, and logs offline via **Confirm and log** or **Log first aid (protocol)**. |
+| **Official tsunami / cyclone / ration notice arrives** | `/intake` → `/announcer` | Direction: **To tribe** → **Open in Announcer** → **Broadcast** | Extracts deadline/place/phrase ID, translates English → Nicobarese AI draft, and opens the full-screen 2–3m dark **Broadcast** view with Hindi/English audio. |
+| **Quickly broadcast a preset emergency alert** | `/announcer` | Select alert → **Translate to Nicobarese** (optional) → **Broadcast** | Skips intake extraction and broadcasts immediately from the phrase bank; logs broadcast offline. |
+| **Community member shares a remedy, recipe, or farming practice** | `/intake` (`Archive`) or `/archive` | Direction: **Archive** → **Send to archive** (or **New archive entry**) | Extracts structured `practice` fields, skips acute evacuation overrides, enforces mandatory **consent tier** (`restricted` if sacred/secret cue detected), and saves offline. |
+| **Review island load, outbreak clusters, or ship stock** | `/dashboard` | Open `/dashboard` → **Export JSON** for backup | Shows live island/domain counts, 7-day clusters, `REORDER` stock alerts vs. ship lead time, and the **Awaiting Medical Officer** queue. |
+| **Compare Base vs. Tuned model accuracy for judging** | `/eval` | Open `/eval` | Displays held-out metrics and failure examples directly from `src/data/eval-results.json`. |
+
+### By Runtime Mode (Mock vs. Local)
+
+| Need | `.env.local` Setting | When to Use |
+| --- | --- | --- |
+| **Zero-dependency offline demo / DevTools Offline test** | `VITE_MODEL_MODE=mock` and `VITE_TRANSLATOR_MODE=mock` | Rehearsing UI flows, testing PWA hard-reload with Wi-Fi off, or when no GPU/LM Studio server is running. |
+| **Live local inference on LM Studio / `llama.cpp` / Ollama** | `VITE_MODEL_MODE=local` and `VITE_TRANSLATOR_MODE=local` | Live demo with a local model server (e.g., `google/gemma-4-12b` or your Distil-tuned model) on `127.0.0.1` or LAN. |
+| **Hybrid (real translator + deterministic mock cards)** | `VITE_MODEL_MODE=mock` and `VITE_TRANSLATOR_MODE=local` | When your teammate's fine-tuned model is dedicated strictly to Nicobarese ↔ English translation. |
+
+---
+
+## Quick Start
 
 ```bash
 npm install
@@ -17,68 +82,54 @@ npm run dev
 
 Open `http://127.0.0.1:5173`.
 
-Run unit tests and typecheck:
+Run typecheck and unit tests:
 
 ```bash
-npm test
 npm run typecheck
+npm test
 ```
 
 ---
 
-## Offline PWA demo path (Wi-Fi off / DevTools Offline)
-
-To verify true offline operation with a hard reload:
+## Offline PWA Demo Path (Wi-Fi Off / DevTools Offline)
 
 ```bash
 npm run build
 npm run preview
 ```
 
-1. Visit `http://127.0.0.1:4173` once while online so the service worker (`vite-plugin-pwa`) precaches the app shell, fonts, phrase bank, mock cards, stock demo JSON, and eval JSON.
+1. Visit `http://127.0.0.1:4173` once while online so `dist/sw.js` precaches the app shell, fonts, and data files.
 2. Turn off OS Wi-Fi (airplane mode) **or** enable Chrome DevTools → Network → **Offline**.
 3. Hard reload (`Cmd+Shift+R`).
-4. Click any of the 4 demo utterance chips on `/intake`, click **Extract meaning**, log an encounter, and verify it persists in IndexedDB across reloads.
+4. Click any demo chip on `/intake`, extract meaning, log an encounter, and confirm it persists across reloads.
 
 ---
 
-## Switching to a local model (`VITE_MODEL_MODE=local` / `VITE_TRANSLATOR_MODE=local`)
+## Connecting a Local Model Server
 
 Edit `.env.local`:
 
 ```bash
 # Meaning extractor (mock or local)
-VITE_MODEL_MODE=mock
-VITE_MODEL_URL=http://127.0.0.1:8080
-VITE_MODEL_NAME=tribal-os
+VITE_MODEL_MODE=local
+VITE_MODEL_URL=http://192.168.99.79:1234
+VITE_MODEL_NAME=google/gemma-4-12b
 
 # Bidirectional Nicobarese <-> English translator (defaults to VITE_MODEL_* if omitted)
 VITE_TRANSLATOR_MODE=local
-VITE_TRANSLATOR_URL=http://127.0.0.1:11434
-VITE_TRANSLATOR_NAME=tribal-os-translator
+VITE_TRANSLATOR_URL=http://192.168.99.79:1234
+VITE_TRANSLATOR_NAME=google/gemma-4-12b
 ```
 
-You can run the **Nicobarese ↔ English translator** locally (`VITE_TRANSLATOR_MODE=local`) while keeping the meaning extractor in `mock` mode (`VITE_MODEL_MODE=mock`), or point both at local servers. Restart `npm run dev` (or rebuild with `npm run build && npm run preview`) after changing `.env.local`.
+- **LM Studio:** Enable CORS in Developer settings (default port `1234`). `LocalClient` sends `reasoning_effort: "none"` and strict `response_format: { type: "json_schema" }`.
+- **llama.cpp:** `llama-server -m /path/to/model.gguf --host 127.0.0.1 --port 8080 --alias tribal-os`
+- **Ollama:** `OLLAMA_ORIGINS=* ollama serve` (default port `11434`).
 
-### llama.cpp (`llama-server`)
-
-```bash
-llama-server -m /path/to/tribal-os.gguf --host 127.0.0.1 --port 8080 --alias tribal-os
-```
-
-### Ollama
-
-Because the Vite PWA calls `VITE_MODEL_URL` directly from the browser, allow localhost CORS:
-
-```bash
-OLLAMA_ORIGINS=* ollama serve
-```
-
-Then set `VITE_MODEL_URL=http://127.0.0.1:11434` and `VITE_MODEL_NAME=<your-model-name>`.
+Restart `npm run dev` (or re-run `npm run build && npm run preview`) after changing `.env.local`.
 
 ---
 
-## Updating eval results
+## Updating Eval Results
 
 Replace `src/data/eval-results.json` with your completed held-out eval JSON (`"status": "complete"`), rebuild (`npm run build`), and open `/eval`.
 

@@ -151,7 +151,8 @@ export class LocalTranslatorClient implements TranslatorClient {
         body: JSON.stringify({
           model: this.modelName,
           temperature: 0,
-          max_tokens: 512,
+          max_tokens: 1024,
+          reasoning_effort: "none",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: text.trim() },

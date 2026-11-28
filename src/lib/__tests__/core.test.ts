@@ -18,6 +18,11 @@ import {
   generateReferralNote,
   MALARIA_REMINDER,
 } from "../safety/rules";
+import {
+  getReferralFacilityForIsland,
+  matchProtocols,
+  PROTOCOLS,
+} from "../protocols/matcher";
 
 const VALID_CARD: MeaningCard = {
   domain: "health",
@@ -394,5 +399,125 @@ describe("Bidirectional Nicobarese <-> English translation pipeline", () => {
     expect(tr.direction).toBe("en_to_ncb");
     expect(tr.unverified).toBe(true);
     expect(tr.translatedText.length).toBeGreaterThan(10);
+  });
+});
+
+describe("Offline protocol registry & compliance guards", () => {
+  const baseInput: ModelInput = {
+    utterance: "",
+    direction: "to_mainland",
+    locale: "en",
+    context: { island: "car_nicobar", village: "Mus", role: "field_worker" },
+  };
+
+  it("loads curated offline protocol cards spanning all 3 layers", () => {
+    expect(PROTOCOLS.length).toBeGreaterThanOrEqual(11);
+    const layers = new Set(PROTOCOLS.map((p) => p.layer));
+    expect(layers.has("contact_access")).toBe(true);
+    expect(layers.has("health")).toBe(true);
+    expect(layers.has("knowledge_data")).toBe(true);
+  });
+
+  it("enforces hard stop for Sentinelese, Jarawa, and Shompen PVTG cues", () => {
+    const sentinelRes = applySafetyRules(
+      {
+        ...baseInput,
+        utterance: "Boat spotted near North Sentinel island, should we contact?",
+      },
+      { ...VALID_CARD, domain: "other", intent: "ask_help", urgency: "low", evacuation_flag: false }
+    );
+    expect(sentinelRes.hardStop).toBe(true);
+    expect(sentinelRes.card.needs_review).toBe(true);
+    expect(sentinelRes.card.restricted_cue).toBe(true);
+    expect(
+      sentinelRes.protocolMatches.some(
+        (p) => p.id === "proto_sentinelese_zero_contact"
+      )
+    ).toBe(true);
+
+    const shompenRes = applySafetyRules(
+      {
+        ...baseInput,
+        context: { island: "great_nicobar", village: "", role: "field_worker" },
+        utterance: "Visitor wants to photograph Shompen camp in Great Nicobar",
+      },
+      { ...VALID_CARD, domain: "other", intent: "other", urgency: "low", evacuation_flag: false }
+    );
+    expect(shompenRes.hardStop).toBe(true);
+    expect(
+      shompenRes.protocolMatches.some((p) => p.id === "proto_shompen_2015")
+    ).toBe(true);
+    expect(
+      shompenRes.protocolMatches.some((p) => p.id === "proto_anpatr_1956_2012")
+    ).toBe(true);
+
+    const jarawaRes = matchProtocols(
+      { ...baseInput, utterance: "Jarawa family near highway" },
+      { ...VALID_CARD, domain: "other", intent: "other", urgency: "low", evacuation_flag: false }
+    );
+    expect(jarawaRes.hardStop).toBe(true);
+    expect(
+      jarawaRes.matched.some((p) => p.id === "proto_jarawa_2004_scope")
+    ).toBe(true);
+  });
+
+  it("triggers Schedule K block on drug dosing cues and maps island referral facilities", () => {
+    const input: ModelInput = {
+      ...baseInput,
+      context: { island: "car_nicobar", village: "Mus", role: "field_worker" },
+      utterance: "3 year old boy with fever, not drinking, what antibiotic dosage should I prescribe?",
+    };
+    const res = applySafetyRules(input, VALID_CARD);
+    expect(res.hardStop).toBe(false);
+    expect(
+      res.protocolBlocks.some(
+        (b) => b.protocolId === "proto_drugs_rules_schedule_k"
+      )
+    ).toBe(true);
+    expect(
+      res.protocolMatches.some(
+        (p) => p.id === "proto_malaria_test_before_treat"
+      )
+    ).toBe(true);
+    expect(
+      res.protocolMatches.some((p) => p.id === "proto_telemedicine_2020")
+    ).toBe(true);
+
+    const note = generateReferralNote(input, res.card, res.safetyOverrides);
+    expect(note).toContain("BJR Hospital, Car Nicobar");
+    expect(note).toContain("Telemedicine Practice Guidelines 2020");
+    expect(note).toContain("Drugs Rules 1945 Schedule K");
+    expect(getReferralFacilityForIsland("katchal")).toContain("CHC Nancowry");
+    expect(getReferralFacilityForIsland("great_nicobar")).toContain(
+      "PHC Campbell Bay"
+    );
+  });
+
+  it("matches Tribal Councils 2009, BDA/Nagoya, and PBR/CARE for archive knowledge entries", () => {
+    const res = applySafetyRules(
+      {
+        ...baseInput,
+        direction: "archive",
+        utterance: "Local plant decoction for mild fever",
+      },
+      {
+        ...VALID_CARD,
+        domain: "knowledge_practice",
+        intent: "share_remedy",
+        urgency: "low",
+        evacuation_flag: false,
+        practice: {
+          type: "medicine",
+          materials: ["leaves", "water"],
+          use: "mild fever",
+          preparation: "boil",
+        },
+        phrase_id: null,
+      }
+    );
+    const ids = res.protocolMatches.map((p) => p.id);
+    expect(ids).toContain("proto_tribal_councils_2009");
+    expect(ids).toContain("proto_bda_nagoya_abs");
+    expect(ids).toContain("proto_pbr_care_governance");
   });
 });

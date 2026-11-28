@@ -5,6 +5,10 @@ import type {
   TranslationResult,
   Urgency,
 } from "../model/types";
+import {
+  getReferralFacilityForIsland,
+  matchProtocols,
+} from "../protocols/matcher";
 
 const URGENCY_RANK: Record<Urgency, number> = {
   low: 0,
@@ -173,10 +177,20 @@ export function applySafetyRules(
     }
   }
 
+  const { matched, blocks, hardStop } = matchProtocols(input, safeCard);
+
+  if (hardStop) {
+    safeCard.needs_review = true;
+    safeCard.restricted_cue = true;
+  }
+
   return {
     card: safeCard,
     safetyOverrides,
     reminders,
+    protocolMatches: matched,
+    protocolBlocks: blocks,
+    hardStop,
   };
 }
 
@@ -210,13 +224,22 @@ export function generateReferralNote(
     .filter((e) => e.type === "symptom" || e.type === "duration")
     .map((e) => `${e.type}: ${e.text}`);
 
+  const targetFacility = getReferralFacilityForIsland(input.context.island);
+  const isEmergency = card.evacuation_flag || card.urgency === "critical";
+
   const lines: string[] = [
     "TRIBAL OS — FIELD REFERRAL SUMMARY (DEMO)",
     `Suggested specialty: ${suggestedSpecialty}`,
+    `Target referral facility (HWC CPHC ladder): ${targetFacility}`,
     `Urgency: ${card.urgency.toUpperCase()}${card.evacuation_flag ? " — EVACUATION / URGENT REFERRAL FLAGGED" : ""}`,
     `Location: ${locationText}`,
     `Reported by role: ${input.context.role.replace(/_/g, " ")}`,
     `Domain / Intent: ${card.domain} / ${card.intent}`,
+    "",
+    "Telemedicine Practice Guidelines 2020 (Health Worker → RMP):",
+    isEmergency
+      ? "- EMERGENCY: Stabilize and initiate physical evacuation/referral immediately. Do NOT wait for remote teleconsultation."
+      : "- Non-emergency RMP handoff: Confirm explicit patient consent, record vitals, and attach RDT result if fever is present.",
     "",
     "Field note (English / processed):",
     input.utterance.trim(),
@@ -240,7 +263,8 @@ export function generateReferralNote(
 
   lines.push(
     "",
-    "Note: This referral summary is generated offline for triage handoff. The app does not prescribe medications or doses."
+    "Legal & clinical boundary (Drugs Rules 1945 Schedule K / NCVBDC 2023–27):",
+    "This referral summary is generated offline for triage handoff. The app does not prescribe medications or doses; test (RDT/microscopy) before any antimalarial."
   );
 
   return lines.join("\n");

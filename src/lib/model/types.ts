@@ -125,10 +125,42 @@ export interface PhraseEntry {
   dialect: Dialect;
 }
 
+export type ProtocolLayer = "contact_access" | "health" | "knowledge_data";
+
+export type ProtocolSeverity = "hard_stop" | "mandatory" | "advisory" | "info";
+
+export interface ProtocolSource {
+  title: string;
+  url: string;
+}
+
+export interface ProtocolCard {
+  id: string;
+  layer: ProtocolLayer;
+  severity: ProtocolSeverity;
+  title: string;
+  shortCitation: string;
+  jurisdiction: string;
+  summary: string;
+  mustDo: string[];
+  mustNotDo: string[];
+  escalateTo: string;
+  sources: ProtocolSource[];
+}
+
+export interface ProtocolBlock {
+  protocolId: string;
+  severity: "hard_stop" | "mandatory";
+  reason: string;
+}
+
 export interface SafetyResult {
   card: MeaningCard;
   safetyOverrides: string[];
   reminders: string[];
+  protocolMatches: ProtocolCard[];
+  protocolBlocks: ProtocolBlock[];
+  hardStop: boolean;
 }
 
 export type EncounterStatus = "draft" | "logged" | "referred" | "broadcast";

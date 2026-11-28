@@ -27,6 +27,101 @@ export function stripReasoningAndFences(raw: string): string {
   return cleaned;
 }
 
+function buildStructuredOutputSchema() {
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: [
+      "domain",
+      "intent",
+      "urgency",
+      "evacuation_flag",
+      "entities",
+      "practice",
+      "phrase_id",
+      "needs_review",
+      "restricted_cue",
+    ],
+    properties: {
+      domain: {
+        type: "string",
+        enum: ["health", "hazard", "legal_welfare", "knowledge_practice", "other"],
+      },
+      intent: {
+        type: "string",
+        enum: [
+          "symptom_report",
+          "evacuate",
+          "deadline_notice",
+          "ask_help",
+          "share_remedy",
+          "share_recipe",
+          "share_farming",
+          "other",
+        ],
+      },
+      urgency: {
+        type: "string",
+        enum: ["low", "medium", "high", "critical"],
+      },
+      evacuation_flag: { type: "boolean" },
+      entities: {
+        type: "array",
+        items: {
+          type: "object",
+          additionalProperties: false,
+          required: ["type", "text"],
+          properties: {
+            type: {
+              type: "string",
+              enum: [
+                "symptom",
+                "place",
+                "deadline",
+                "plant",
+                "ingredient",
+                "duration",
+                "people_count",
+              ],
+            },
+            text: { type: "string" },
+          },
+        },
+      },
+      practice: {
+        anyOf: [
+          { type: "null" },
+          {
+            type: "object",
+            additionalProperties: false,
+            required: ["type", "materials", "use", "preparation"],
+            properties: {
+              type: {
+                type: "string",
+                enum: ["medicine", "recipe", "farming", "craft", "cultural"],
+              },
+              materials: {
+                type: "array",
+                items: { type: "string" },
+              },
+              use: { type: "string" },
+              preparation: { type: "string" },
+            },
+          },
+        ],
+      },
+      phrase_id: {
+        anyOf: [
+          { type: "null" },
+          { type: "string", enum: Array.from(VALID_PHRASE_IDS) },
+        ],
+      },
+      needs_review: { type: "boolean" },
+      restricted_cue: { type: "boolean" },
+    },
+  };
+}
+
 export class LocalClient implements ModelClient {
   private readonly baseUrl: string;
   private readonly modelName: string;
@@ -52,6 +147,15 @@ export class LocalClient implements ModelClient {
           model: this.modelName,
           temperature: 0,
           max_tokens: 1024,
+          reasoning_effort: "none",
+          response_format: {
+            type: "json_schema",
+            json_schema: {
+              name: "TribalOSMeaningCard",
+              strict: true,
+              schema: buildStructuredOutputSchema(),
+            },
+          },
           messages,
         }),
         signal: controller.signal,
@@ -130,7 +234,7 @@ export class LocalClient implements ModelClient {
       { role: "assistant", content: firstRaw },
       {
         role: "user",
-        content: "Return only valid JSON matching the schema",
+        content: `Return only valid JSON matching the TribalOSMeaningCard schema. Fix these errors: ${firstResult.reason}`,
       },
     ];
 
