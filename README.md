@@ -53,7 +53,7 @@ It bridges two directions on a single offline backbone:
 - **Server-Side Gradium Proxy (`/api/gradium/tts`):** Vite dev/preview middleware reads `GRADIUM_API_KEY` from `.env.local` on the Node server only (never bundled into client JS) for live English **Clinical Referral Note read-aloud** on `/intake`, dictionary glosses on `/learn`, and experimental **"Gradium test"** Nicobarese previews — falling back automatically to browser `speechSynthesis` when offline.
 
 ### 5. Vonage Store-and-Forward SMS Bridge (`server/vonage-relay.mjs`, `src/lib/vonage/client.ts`)
-- **Offline-first outbox:** SMS referrals and verified council alerts always write to IndexedDB (`outbox` store) first. When offline or when **Pretend offline** is toggled, messages queue safely as `queued_offline` and flush once connectivity returns.
+- **Offline-first outbox:** SMS referrals and verified council alerts always write to IndexedDB (`outbox` store) first. When offline or when **Go Offline** is toggled, messages queue safely as `queued_offline` and flush once connectivity returns.
 - **Zero secrets in the browser:** A zero-dependency local Node relay (`npm run relay` on `127.0.0.1:8787`) reads `VONAGE_API_KEY` / `VONAGE_API_SECRET` from `.env.local` and dispatches via Vonage REST SMS API (or `dry_run` mode when `VONAGE_API_SECRET` is omitted).
 - **Protocol-safe payloads:** Referral SMS is blocked in code during a PVTG hard stop, capped at 360 chars, and stamped `"No drugs prescribed (Schedule K)"`. Announcer SMS sends only verified English/Hindi glosses (never unverified AI Nicobarese drafts).
 

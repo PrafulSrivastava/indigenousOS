@@ -91,7 +91,7 @@ export function Layout() {
               title="Simulate offline status for demo"
             >
               <WifiOff size={12} strokeWidth={1.5} aria-hidden="true" />
-              {pretendOffline ? "Pretend offline: on" : "Pretend offline"}
+              {pretendOffline ? "Go Offline: on" : "Go Offline"}
             </button>
 
             <button
