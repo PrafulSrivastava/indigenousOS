@@ -30,27 +30,35 @@ It bridges two directions on a single offline backbone:
 - **Structured Meaning Extractor (`src/lib/model/local-client.ts`, `mock-client.ts`):** Produces a strict `TribalOSMeaningCard` JSON object (`domain`, `intent`, `urgency`, `evacuation_flag`, `entities`, `practice`, `phrase_id`, `needs_review`, `restricted_cue`) enforced via JSON Schema (`response_format: json_schema` + pure-TS validator + 1 repair retry).
 - **Swappable Modes (`VITE_MODEL_MODE` / `VITE_TRANSLATOR_MODE`):** Run `mock` (in-browser, zero dependencies) or `local` (LM Studio / `llama.cpp` / `Ollama` on LAN or `127.0.0.1`) independently.
 
-### 2. Hard-Coded Clinical & Governance Safety Layer (`src/lib/safety/rules.ts`)
+### 2. Hard-Coded Clinical, Legal & Governance Safety Layer (`src/lib/safety/rules.ts`, `src/lib/protocols/matcher.ts`)
 - **Child Danger-Sign Override:** Child + danger sign (`not drinking`, `unconscious`, `convulsion`, `lethargic`, Hindi equivalents) forces `urgency = critical` and `evacuation_flag = true`.
 - **General Danger-Sign Override:** Any-age `unconscious`, `convulsion`, `severe bleeding`, `difficulty breathing`, or `chest pain and breathless` raises urgency to at least `high` and sets `evacuation_flag = true`.
-- **Malaria RDT Reminder:** Non-dismissible test-first guidance on any `health` card mentioning fever.
-- **No Prescribing:** No prescribe/dispense actions; only named public protocol logging (`Log first aid (protocol)`) and printable one-page clinical English referral notes (including original Nicobarese text when translated).
+- **Offline Official Protocol Registry (`src/data/protocols.json`):** Deterministically matches every intake against 11 curated Protocol Cards distilled from **19 official Indian legal, clinical, and indigenous-data sources** across three layers:
+  - *Contact & Access:* Non-overridable **PVTG hard stops** (*Sentinelese 5 km sea buffer*, *Jarawa Policy 2004*, *Shompen Policy 2015*), permit/no-photography checks (*ANPATR 1956, Rules 1957, Amendment 2012*), and community consent authority (*Tribal Councils Regulation 2009*).
+  - *Health:* Mandatory test-before-treat reminders (*Malaria Guidelines 2013, Elimination Strategy 2023–27, MPHW Module 2025*), non-prescribing boundary (*Drugs Rules 1945 Schedule K*), *Telemedicine Practice Guidelines 2020*, and *NHSRC STGs / HWC CPHC* island referral ladder (`BJR Hospital Car Nicobar`, `CHC Nancowry`, `PHC Campbell Bay`).
+  - *Knowledge & Data:* *Biological Diversity Act 2002/2023*, *Nagoya Protocol (PIC/MAT)*, *People's Biodiversity Register 2013*, and *CARE Principles*.
+- **No Prescribing:** No prescribe/dispense actions; only named public protocol logging (`Log first aid (protocol)`) and printable **Telemedicine-2020-compliant** clinical English referral notes (including original Nicobarese text when translated).
 
 ### 3. Six Offline Screens
-- **Screen 1 — Field Worker Intake (`/` & `/intake`):** Direction tabs (`To mainland` | `To tribe` | `Archive`), inline input language selector (`English` | `Hindi` | `Nicobarese (ncb → EN)`), 5 one-click demo chips, best-effort Web Speech API dictation (`en-IN` / `hi-IN`), Translation Bridge card, structured result card, Phrase Panel, safety callouts, and one-click actions (Confirm & log, Log first aid protocol, Start referral, Open in Announcer, Send to archive).
-- **Screen 2 — Council Announcer (`/announcer`):** Alert selector bound to non-retired phrase-bank entries, live English + Hindi preview, on-demand **"Translate to Nicobarese"** local draft generator, mandatory simulated-alert disclaimer, full-screen dark-mode **Broadcast** overlay readable from 2–3 metres, Hindi/English `speechSynthesis` playback, and IndexedDB broadcast logging.
+- **Screen 1 — Field Worker Intake (`/` & `/intake`):** Direction tabs (`To mainland` | `To tribe` | `Archive`), inline input language selector (`English` | `Hindi` | `Nicobarese (ncb → EN)`), 5 one-click demo chips, best-effort Web Speech API dictation (`en-IN` / `hi-IN`), Translation Bridge card, structured result card, Phrase Panel, cited **Applicable Official Protocols** cards, safety callouts, and one-click actions (Confirm & log, Log first aid protocol, Start referral + **Vonage SMS dispatch**, Open in Announcer, Send to archive).
+- **Screen 2 — Council Announcer (`/announcer`):** Alert selector bound to non-retired phrase-bank entries, live English + Hindi preview, on-demand **"Translate to Nicobarese"** local draft generator, mandatory simulated-alert disclaimer, full-screen dark-mode **Broadcast** overlay readable from 2–3 metres, Gradium / `speechSynthesis` audio playback, **Vonage Verified Alert SMS** dispatch, and IndexedDB broadcast logging.
 - **Screen 3 — Knowledge Archive (`/archive`):** Accepts handoffs from Intake or extracts new notes in English, Hindi, or Nicobarese (preserving both original Nicobarese and English translation). Mandatory consent form (`tier`, `DEMO`-prefixed operator tag, `purpose`, `reviewDate`, `sourceLabel`, demo checkbox, and required `overrideReason` if lowering `restricted`). Searchable and filterable master-detail viewer.
 - **Screen 4 — Learn Nicobarese (`/learn`):** Offline language-learning companion for newly posted field workers, doctors, and volunteers. Includes a deck switcher between **Car Dictionary (27 verified reference words)** (`Car ↔ English`) and **Field Protocol Phrases (8)**, a 4-option **Quick Quiz** with streak & mastery tracking, and a **Phrase Sandbox** to translate everyday English phrases and save personal study cards offline.
-- **Screen 5 — Island Dashboard (`/dashboard`):** Live IndexedDB encounter counts by island and domain, rule-based **Clusters** detector (3+ health cases in one village or 2+ hazards on one island within 7 days), static **Stock + Ship Supply** panel (`weeksLeft <= shipLeadTimeWeeks + safetyWeeks`), **Awaiting Medical Officer** review queue, and one-click JSON backup export.
+- **Screen 5 — Island Dashboard (`/dashboard`):** Live IndexedDB encounter counts by island and domain, rule-based **Clusters** detector (3+ health cases in one village or 2+ hazards on one island within 7 days), static **Stock + Ship Supply** panel (`weeksLeft <= shipLeadTimeWeeks + safetyWeeks`), **Awaiting Medical Officer** review queue, **Vonage SMS Outbox** with one-click **Flush Outbox**, and JSON backup export.
 - **Screen 6 — Model Eval (`/eval`):** Dynamically renders `src/data/eval-results.json` (currently populated with real `Iteration 2b` Car Nicobarese eval results: `n = 606`, `54.3%` single-word recall, `51.5%` full / `87.1%` any-credit protocol key-word sentences, plus hallucination failure cases).
 
 ### 4. Voice (Gradium HD + Offline Audio)
 - **Offline Precached Gradium WAVs (`public/audio/en/*.wav`):** All 8 phrase-bank English glosses are pre-rendered via `npm run generate:audio` and precached by `vite-plugin-pwa`, so Gradium HD English voice plays **100% offline in airplane mode** on `/announcer` and `/learn`.
 - **Server-Side Gradium Proxy (`/api/gradium/tts`):** Vite dev/preview middleware reads `GRADIUM_API_KEY` from `.env.local` on the Node server only (never bundled into client JS) for live English **Clinical Referral Note read-aloud** on `/intake`, dictionary glosses on `/learn`, and experimental **"Gradium test"** Nicobarese previews — falling back automatically to browser `speechSynthesis` when offline.
 
-### 5. Offline PWA & Persistence
-- **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data, offline Gradium WAVs, and locally bundled fonts (`Geist` / `Inter Variable` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
-- **IndexedDB (`tribal-os` v2 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, `settings`, `learningProgress`, and `customStudyCards` locally on-device with JSON export/import.
+### 5. Vonage Store-and-Forward SMS Bridge (`server/vonage-relay.mjs`, `src/lib/vonage/client.ts`)
+- **Offline-first outbox:** SMS referrals and verified council alerts always write to IndexedDB (`outbox` store) first. When offline or when **Pretend offline** is toggled, messages queue safely as `queued_offline` and flush once connectivity returns.
+- **Zero secrets in the browser:** A zero-dependency local Node relay (`npm run relay` on `127.0.0.1:8787`) reads `VONAGE_API_KEY` / `VONAGE_API_SECRET` from `.env.local` and dispatches via Vonage REST SMS API (or `dry_run` mode when `VONAGE_API_SECRET` is omitted).
+- **Protocol-safe payloads:** Referral SMS is blocked in code during a PVTG hard stop, capped at 360 chars, and stamped `"No drugs prescribed (Schedule K)"`. Announcer SMS sends only verified English/Hindi glosses (never unverified AI Nicobarese drafts).
+
+### 6. Offline PWA & Persistence
+- **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data (including `protocols.json`), offline Gradium WAVs, and locally bundled fonts (`Geist` / `Inter Variable` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
+- **IndexedDB (`tribal-os` v3 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, `settings`, `learningProgress`, `customStudyCards`, and `outbox` locally on-device with JSON export/import.
 
 ---
 
@@ -87,6 +95,18 @@ npm run dev
 ```
 
 Open `http://127.0.0.1:5173`.
+
+Optional — start the local **Vonage SMS relay** in a second terminal (reads `VONAGE_API_KEY` and optional `VONAGE_API_SECRET` from `.env.local`; runs in `dry_run` mode if `VONAGE_API_SECRET` is omitted):
+
+```bash
+npm run relay
+```
+
+Optional — regenerate offline **Gradium** English phrase audio clips (requires `GRADIUM_API_KEY` in `.env.local`):
+
+```bash
+npm run generate:audio
+```
 
 Run typecheck and unit tests:
 
