@@ -25,6 +25,11 @@ export interface UseCase {
   blurb: string;
   /** "everyday" tasks are shown first; "staff" tasks are for officers and reviewers. */
   group: "everyday" | "staff";
+  /** Home card: the title and one line. Kept short on purpose. */
+  cardTitle: string;
+  cardLine: string;
+  /** Home card treatment, so tasks can be told apart at a glance. */
+  tone: "primary" | "dark" | "blue" | "dictionary" | "green" | "paper" | "photo" | "staff";
 }
 
 export const USE_CASES: UseCase[] = [
@@ -35,6 +40,9 @@ export const USE_CASES: UseCase[] = [
     action: "Report an illness or injury",
     blurb: "Write what the person said. See how urgent it is and what to do.",
     group: "everyday",
+    cardTitle: "Report an illness or injury",
+    cardLine: "See how urgent it is and what to do.",
+    tone: "primary",
   },
   {
     id: "notice",
@@ -43,6 +51,9 @@ export const USE_CASES: UseCase[] = [
     action: "Pass on an official notice",
     blurb: "Turn a government notice or warning into a short message for the village.",
     group: "everyday",
+    cardTitle: "Pass on a notice",
+    cardLine: "From an official source.",
+    tone: "blue",
   },
   {
     id: "alert",
@@ -51,6 +62,9 @@ export const USE_CASES: UseCase[] = [
     action: "Show an alert to the village",
     blurb: "Pick a ready-made alert and show it full screen in English and Hindi.",
     group: "everyday",
+    cardTitle: "Show an alert",
+    cardLine: "Full screen, to the village.",
+    tone: "dark",
   },
   {
     id: "practice",
@@ -59,6 +73,9 @@ export const USE_CASES: UseCase[] = [
     action: "Save a remedy, recipe or practice",
     blurb: "Keep community knowledge on this device, with the owner's permission.",
     group: "everyday",
+    cardTitle: "Save a practice",
+    cardLine: "Remedies, recipes, farming.",
+    tone: "paper",
   },
   {
     id: "words",
@@ -67,6 +84,9 @@ export const USE_CASES: UseCase[] = [
     action: "Find Nicobarese words",
     blurb: "Type an English sentence and see which words are in the dictionary.",
     group: "everyday",
+    cardTitle: "Find Nicobarese words",
+    cardLine: "From the dictionary.",
+    tone: "dictionary",
   },
   {
     id: "learn",
@@ -75,6 +95,9 @@ export const USE_CASES: UseCase[] = [
     action: "Learn Nicobarese phrases",
     blurb: "Flashcards and a short quiz for new workers and volunteers.",
     group: "everyday",
+    cardTitle: "Learn Nicobarese",
+    cardLine: "Flashcards and a quiz.",
+    tone: "green",
   },
   {
     id: "market",
@@ -83,6 +106,9 @@ export const USE_CASES: UseCase[] = [
     action: "Sell island goods to the mainland",
     blurb: "List coconut oil, mats and crafts for mainland buyers, with community safeguards.",
     group: "everyday",
+    cardTitle: "Sell island goods",
+    cardLine: "To mainland buyers.",
+    tone: "photo",
   },
   {
     id: "overview",
@@ -91,6 +117,9 @@ export const USE_CASES: UseCase[] = [
     action: "See reports across the island",
     blurb: "Saved reports, possible outbreaks and supplies. For medical officers.",
     group: "staff",
+    cardTitle: "Island overview",
+    cardLine: "Reports, outbreaks, texts waiting.",
+    tone: "staff",
   },
   {
     id: "model-check",
@@ -99,6 +128,9 @@ export const USE_CASES: UseCase[] = [
     action: "Check the language model",
     blurb: "Accuracy of the on-device model. For reviewers and developers.",
     group: "staff",
+    cardTitle: "Model check",
+    cardLine: "Base and tuned model results.",
+    tone: "staff",
   },
 ];
 

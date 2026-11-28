@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig, loadEnv, type Connect, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
@@ -183,6 +184,10 @@ export default defineConfig(({ mode }) => {
     preview: {
       host: "127.0.0.1",
       port: 4173,
+    },
+    test: {
+      // Unit tests only; the browser tests in e2e/ run with Playwright.
+      include: ["src/**/*.test.ts"],
     },
   };
 });

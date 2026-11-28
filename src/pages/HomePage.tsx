@@ -1,34 +1,47 @@
 import { Link } from "react-router-dom";
 import {
-  BarChart3,
-  BookOpen,
   ChevronRight,
-  ClipboardList,
   FileText,
   GraduationCap,
-  LayoutDashboard,
   Leaf,
   Megaphone,
-  Store,
+  Plus,
+  Search,
   type LucideIcon,
 } from "lucide-react";
-import { USE_CASES, lastUseCase, type UseCaseId } from "../lib/usecases";
+import { USE_CASES, lastUseCase, type UseCase, type UseCaseId } from "../lib/usecases";
 
-const ICONS: Record<UseCaseId, LucideIcon> = {
-  report: ClipboardList,
-  notice: FileText,
+const ICONS: Partial<Record<UseCaseId, LucideIcon>> = {
+  report: Plus,
   alert: Megaphone,
-  practice: Leaf,
-  words: BookOpen,
+  notice: FileText,
+  words: Search,
   learn: GraduationCap,
-  market: Store,
-  overview: LayoutDashboard,
-  "model-check": BarChart3,
+  practice: Leaf,
 };
+
+/** Home grid order: the most urgent tasks first. */
+const HOME_ORDER: UseCaseId[] = ["report", "alert", "notice", "words", "learn", "practice", "market"];
+
+const MARKET_THUMB = "/images/marketplace/pandanus-mat.jpg";
+
+function CardIcon({ task }: { task: UseCase }) {
+  if (task.tone === "photo") {
+    return <img className="home-card-icon" src={MARKET_THUMB} alt="" />;
+  }
+  const Icon = ICONS[task.id];
+  return (
+    <span className="home-card-icon" aria-hidden="true">
+      {Icon ? <Icon size={22} strokeWidth={1.6} /> : null}
+    </span>
+  );
+}
 
 export function HomePage() {
   const last = lastUseCase();
-  const everyday = USE_CASES.filter((u) => u.group === "everyday");
+  const everyday = HOME_ORDER.map((id) => USE_CASES.find((u) => u.id === id)).filter(
+    (u): u is UseCase => Boolean(u)
+  );
   const staff = USE_CASES.filter((u) => u.group === "staff");
 
   return (
@@ -42,43 +55,38 @@ export function HomePage() {
         </div>
       </div>
 
-      <nav className="task-grid" aria-label="Tasks">
-        {everyday.map((u) => {
-          const Icon = ICONS[u.id];
-          return (
-            <Link key={u.id} to={u.path} className="task-card">
-              <span className="task-card-icon" aria-hidden="true">
-                <Icon size={22} strokeWidth={1.6} />
-              </span>
-              <span className="task-card-text">
-                <span className="task-card-title">{u.action}</span>
-                <span className="task-card-blurb">{u.blurb}</span>
-                {last?.id === u.id && <span className="task-card-last">Last used</span>}
-              </span>
-              <ChevronRight size={20} strokeWidth={1.6} aria-hidden="true" />
-            </Link>
-          );
-        })}
+      <nav className="home-cards" aria-label="Tasks">
+        {everyday.map((u) => (
+          <Link
+            key={u.id}
+            to={u.path}
+            className={`home-card home-card--${u.tone}`}
+            data-task={u.id}
+          >
+            <CardIcon task={u} />
+            <span className="home-card-text">
+              <span className="home-card-title">{u.cardTitle}</span>
+              <span className="home-card-line">{u.cardLine}</span>
+            </span>
+            {last?.id === u.id && <span className="home-card-last">Last used</span>}
+          </Link>
+        ))}
       </nav>
 
       <section className="stack-sm" aria-label="For staff">
-        <span className="field-label">For medical officers and reviewers</span>
-        <nav className="task-list-compact" aria-label="Staff tasks">
-          {staff.map((u) => {
-            const Icon = ICONS[u.id];
-            return (
-              <Link key={u.id} to={u.path} className="task-row">
-                <Icon size={18} strokeWidth={1.6} aria-hidden="true" />
-                <span className="task-row-text">
-                  <span className="task-row-title">{u.action}</span>
-                  <span className="task-card-blurb">{u.blurb}</span>
-                </span>
-                <ChevronRight size={18} strokeWidth={1.6} aria-hidden="true" />
-              </Link>
-            );
-          })}
+        <span className="home-staff-label">For medical officers and reviewers</span>
+        <nav className="home-staff" aria-label="Staff tasks">
+          {staff.map((u) => (
+            <Link key={u.id} to={u.path} className="home-staff-link" data-task={u.id}>
+              <span>
+                {u.cardTitle} <span className="home-staff-line">· {u.cardLine}</span>
+              </span>
+              <ChevronRight size={18} strokeWidth={1.6} aria-hidden="true" />
+            </Link>
+          ))}
         </nav>
       </section>
+
     </div>
   );
 }

@@ -195,56 +195,6 @@
   border-radius: var(--radius-pill);
   font-weight: 500;
 }
-.task-grid { display: flex; flex-direction: column; gap: 10px; }
-.task-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-height: 76px;
-  padding: 14px 16px;
-  border: 1px solid var(--ds-hairline);
-  border-radius: var(--radius-card);
-  background-color: var(--card);
-  color: var(--card-foreground);
-  box-shadow: var(--shadow-card);
-  text-decoration: none;
-  transition: transform var(--duration-fast) var(--ease-out);
-}
-.task-card:hover { transform: translateY(-1px); }
-.task-card-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  border-radius: var(--radius-md);
-  background-color: var(--secondary);
-  color: var(--foreground);
-}
-.task-card-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
-.task-card-title { font-size: 17px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
-.task-card-blurb { font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
-.task-card-last {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--primary);
-}
-.task-list-compact { display: flex; flex-direction: column; }
-.task-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 60px;
-  padding: 8px 4px;
-  border-top: 1px solid var(--divider);
-  color: var(--foreground);
-  text-decoration: none;
-}
-.task-row-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
-.task-row-title { font-size: 15px; font-weight: 500; }
 
 /* ---------- phone ---------- */
 @media (max-width: 700px) {
@@ -289,16 +239,6 @@
   .app-footer-inner { max-width: 76rem; }
   .app-main { padding-top: calc(var(--spacing) * 6); }
   .home-layout { max-width: none; }
-  .task-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .task-list-compact {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-  }
 
   /* note on the left, result on the right: no scrolling to see what happened */
   .split-layout {
@@ -326,4 +266,107 @@
   .t-mono-12uc,
   .field-label { font-size: 12px; }
   .chip { font-size: 12px; height: 26px; }
+}
+
+/* ---------- home: one distinct card per task ---------- */
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.home-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 92px;
+  padding: 18px 20px;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--radius-xl);
+  background-color: var(--card);
+  color: var(--foreground);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+}
+.home-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-card); }
+.home-card:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+.home-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--secondary);
+  color: var(--foreground);
+  object-fit: cover;
+}
+.home-card-text { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0; }
+.home-card-title { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.12; letter-spacing: -0.02em; }
+.home-card-line { margin: 0; font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
+.home-card-last {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.home-card--primary { grid-column: span 2; box-shadow: var(--shadow-card); }
+.home-card--primary .home-card-title { font-size: 24px; }
+.home-card--primary .home-card-line { font-size: 15px; }
+.home-card--primary .home-card-icon { background-color: var(--status-critical-bg); color: var(--destructive); }
+
+.home-card--dark { background-color: var(--foreground); color: var(--background); border-color: var(--foreground); }
+.home-card--dark .home-card-line { color: color-mix(in oklch, var(--background) 72%, var(--foreground)); }
+.home-card--dark .home-card-icon { background-color: var(--destructive); color: #ffffff; }
+.home-card--dark .home-card-last { color: var(--background); }
+
+.home-card--blue .home-card-icon { background-color: var(--ds-primary-wash); color: var(--primary); }
+.home-card--dictionary { border: 1.5px dashed var(--ds-input); }
+.home-card--green { background-color: var(--status-low-bg); }
+.home-card--green .home-card-icon { background-color: var(--card); color: var(--status-low-text); }
+.home-card--green .home-card-line { color: color-mix(in oklch, var(--status-low-text) 80%, var(--foreground)); }
+.home-card--paper { background-color: var(--secondary); }
+.home-card--paper .home-card-icon { background-color: var(--card); }
+
+.home-staff-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.home-staff { display: flex; gap: 16px; }
+.home-staff-link {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--radius-pill);
+  color: var(--foreground);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+.home-staff-link:hover { background-color: var(--card); }
+.home-staff-line { font-weight: 400; color: var(--muted-foreground); font-size: 14px; }
+
+@media (max-width: 1023px) {
+  .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .home-cards { grid-template-columns: minmax(0, 1fr); }
+  .home-card--primary { grid-column: auto; }
+  .home-staff { flex-direction: column; }
+  .home-staff-line { display: none; }
+}
+@media (max-width: 640px) {
+  .home-card--primary .home-card-title { font-size: 20px; }
 }
