@@ -40,12 +40,16 @@ It bridges two directions on a single offline backbone:
 - **Screen 1 — Field Worker Intake (`/` & `/intake`):** Direction tabs (`To mainland` | `To tribe` | `Archive`), inline input language selector (`English` | `Hindi` | `Nicobarese (ncb → EN)`), 5 one-click demo chips, best-effort Web Speech API dictation (`en-IN` / `hi-IN`), Translation Bridge card, structured result card, Phrase Panel, safety callouts, and one-click actions (Confirm & log, Log first aid protocol, Start referral, Open in Announcer, Send to archive).
 - **Screen 2 — Council Announcer (`/announcer`):** Alert selector bound to non-retired phrase-bank entries, live English + Hindi preview, on-demand **"Translate to Nicobarese"** local draft generator, mandatory simulated-alert disclaimer, full-screen dark-mode **Broadcast** overlay readable from 2–3 metres, Hindi/English `speechSynthesis` playback, and IndexedDB broadcast logging.
 - **Screen 3 — Knowledge Archive (`/archive`):** Accepts handoffs from Intake or extracts new notes in English, Hindi, or Nicobarese (preserving both original Nicobarese and English translation). Mandatory consent form (`tier`, `DEMO`-prefixed operator tag, `purpose`, `reviewDate`, `sourceLabel`, demo checkbox, and required `overrideReason` if lowering `restricted`). Searchable and filterable master-detail viewer.
-- **Screen 4 — Learn Nicobarese (`/learn`):** Offline language-learning companion for newly posted field workers, doctors, and volunteers. Includes topic-filtered **Flashcards** (with `en-IN`/`hi-IN` audio and on-demand AI study drafts badged *"AI study draft — pending council verification"*), a 4-option **Quick Quiz** with streak & mastery tracking, and a **Phrase Sandbox** to translate everyday English phrases and save personal study cards offline.
+- **Screen 4 — Learn Nicobarese (`/learn`):** Offline language-learning companion for newly posted field workers, doctors, and volunteers. Includes a deck switcher between **Car Dictionary (27 verified reference words)** (`Car ↔ English`) and **Field Protocol Phrases (8)**, a 4-option **Quick Quiz** with streak & mastery tracking, and a **Phrase Sandbox** to translate everyday English phrases and save personal study cards offline.
 - **Screen 5 — Island Dashboard (`/dashboard`):** Live IndexedDB encounter counts by island and domain, rule-based **Clusters** detector (3+ health cases in one village or 2+ hazards on one island within 7 days), static **Stock + Ship Supply** panel (`weeksLeft <= shipLeadTimeWeeks + safetyWeeks`), **Awaiting Medical Officer** review queue, and one-click JSON backup export.
-- **Screen 6 — Model Eval (`/eval`):** Dynamically renders `src/data/eval-results.json` (`pending` or `complete`) comparing Base vs. Tuned (and optional Cloud) on held-out metrics plus example failures.
+- **Screen 6 — Model Eval (`/eval`):** Dynamically renders `src/data/eval-results.json` (currently populated with real `Iteration 2b` Car Nicobarese eval results: `n = 606`, `54.3%` single-word recall, `51.5%` full / `87.1%` any-credit protocol key-word sentences, plus hallucination failure cases).
 
-### 4. Offline PWA & Persistence
-- **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data, and locally bundled fonts (`Geist` / `Inter Variable` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
+### 4. Voice (Gradium HD + Offline Audio)
+- **Offline Precached Gradium WAVs (`public/audio/en/*.wav`):** All 8 phrase-bank English glosses are pre-rendered via `npm run generate:audio` and precached by `vite-plugin-pwa`, so Gradium HD English voice plays **100% offline in airplane mode** on `/announcer` and `/learn`.
+- **Server-Side Gradium Proxy (`/api/gradium/tts`):** Vite dev/preview middleware reads `GRADIUM_API_KEY` from `.env.local` on the Node server only (never bundled into client JS) for live English **Clinical Referral Note read-aloud** on `/intake`, dictionary glosses on `/learn`, and experimental **"Gradium test"** Nicobarese previews — falling back automatically to browser `speechSynthesis` when offline.
+
+### 5. Offline PWA & Persistence
+- **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data, offline Gradium WAVs, and locally bundled fonts (`Geist` / `Inter Variable` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
 - **IndexedDB (`tribal-os` v2 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, `settings`, `learningProgress`, and `customStudyCards` locally on-device with JSON export/import.
 
 ---
@@ -121,6 +125,15 @@ VITE_MODEL_NAME=google/gemma-4-12b
 VITE_TRANSLATOR_MODE=local
 VITE_TRANSLATOR_URL=http://192.168.99.79:1234
 VITE_TRANSLATOR_NAME=google/gemma-4-12b
+
+# Server-side only (never exposed to browser): Gradium HD voice proxy & offline audio generator
+GRADIUM_API_KEY=your_gradium_api_key
+```
+
+Regenerate offline Gradium WAVs for all phrase-bank entries (requires `GRADIUM_API_KEY` in `.env.local`):
+
+```bash
+npm run generate:audio
 ```
 
 - **LM Studio:** Enable CORS in Developer settings (default port `1234`). `LocalClient` sends `reasoning_effort: "none"` and strict `response_format: { type: "json_schema" }`.
