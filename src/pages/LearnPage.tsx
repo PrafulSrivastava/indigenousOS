@@ -25,6 +25,12 @@ import {
 } from "../lib/db";
 import { getTranslatorClient } from "../lib/model/client";
 import { PHRASE_BANK } from "../lib/model/phrase-bank";
+import {
+  speakEnglish,
+  speakHindi,
+  speakNicobareseExperimental,
+  stopAllSpeech,
+} from "../lib/voice/gradium";
 import type {
   CarDictionaryEntry,
   CustomStudyCard,
@@ -72,17 +78,28 @@ function makeCardId(): string {
   return `card_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
 }
 
-function playSpeech(text: string, lang: "en-IN" | "hi-IN") {
-  if (typeof window !== "undefined" && "speechSynthesis" in window) {
-    try {
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = lang;
-      window.speechSynthesis.speak(utterance);
-    } catch {
-      // SpeechSynthesis may be blocked or unavailable offline in some environments
-    }
+function playSpeech(
+  text: string,
+  lang: "en-IN" | "hi-IN" | "ncb-test",
+  phraseId?: string
+) {
+  const offline = typeof navigator !== "undefined" ? !navigator.onLine : false;
+  if (lang === "en-IN") {
+    void speakEnglish({
+      text,
+      phraseId,
+      isOffline: offline,
+    });
+    return;
   }
+  if (lang === "ncb-test") {
+    void speakNicobareseExperimental({
+      text,
+      isOffline: offline,
+    });
+    return;
+  }
+  speakHindi({ text });
 }
 
 export function LearnPage() {
@@ -159,13 +176,7 @@ export function LearnPage() {
     setDictQuizQuestions(buildDictionaryQuizQuestions(CAR_DICTIONARY));
     setQuizQuestions(buildQuizQuestions(PHRASE_BANK));
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {
-          // ignore
-        }
-      }
+      stopAllSpeech();
     };
   }, []);
 
@@ -820,6 +831,23 @@ export function LearnPage() {
                             <p className="t-display-32" style={{ margin: "8px 0" }}>
                               {currentDictEntry.car}
                             </p>
+                            <div
+                              className="row-wrap"
+                              style={{ justifyContent: "center", marginTop: "6px" }}
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <button
+                                type="button"
+                                className="btn btn-xs btn-secondary"
+                                onClick={() =>
+                                  playSpeech(currentDictEntry.car, "ncb-test")
+                                }
+                                title="Experimental Gradium TTS preview of Car Nicobarese text"
+                              >
+                                <Volume2 size={12} strokeWidth={1.5} />
+                                Listen Nicobarese (Gradium test)
+                              </button>
+                            </div>
                             <div>
                               <span
                                 className="chip chip-warn"
@@ -911,6 +939,23 @@ export function LearnPage() {
                               <p className="t-display-32" style={{ margin: "4px 0" }}>
                                 {currentDictEntry.car}
                               </p>
+                              <div
+                                className="row-wrap"
+                                style={{ justifyContent: "center", marginTop: "6px" }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <button
+                                  type="button"
+                                  className="btn btn-xs btn-secondary"
+                                  onClick={() =>
+                                    playSpeech(currentDictEntry.car, "ncb-test")
+                                  }
+                                  title="Experimental Gradium TTS preview of Car Nicobarese text"
+                                >
+                                  <Volume2 size={12} strokeWidth={1.5} />
+                                  Listen Nicobarese (Gradium test)
+                                </button>
+                              </div>
                               <div>
                                 <span
                                   className="chip chip-warn"
@@ -1121,7 +1166,13 @@ export function LearnPage() {
                             <button
                               type="button"
                               className="btn btn-xs btn-secondary"
-                              onClick={() => playSpeech(currentPhrase.english_gloss, "en-IN")}
+                              onClick={() =>
+                                playSpeech(
+                                  currentPhrase.english_gloss,
+                                  "en-IN",
+                                  currentPhrase.id
+                                )
+                              }
                               title="Listen to English gloss (en-IN)"
                             >
                               <Volume2 size={12} strokeWidth={1.5} />

@@ -7,10 +7,11 @@ import type {
   EncounterRecord,
   Island,
   LearningProgressRecord,
+  OutboxMessage,
 } from "../model/types";
 
 const DB_NAME = "tribal-os";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const SETTINGS_KEY = "singleton";
 
 interface TribalOSDB extends DBSchema {
@@ -37,6 +38,10 @@ interface TribalOSDB extends DBSchema {
   customStudyCards: {
     key: string;
     value: CustomStudyCard;
+  };
+  outbox: {
+    key: string;
+    value: OutboxMessage;
   };
 }
 
@@ -79,6 +84,9 @@ function getDb(): Promise<IDBPDatabase<TribalOSDB>> {
         }
         if (!db.objectStoreNames.contains("customStudyCards")) {
           db.createObjectStore("customStudyCards", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("outbox")) {
+          db.createObjectStore("outbox", { keyPath: "id" });
         }
       },
     });
@@ -187,6 +195,31 @@ export async function deleteCustomStudyCard(id: string): Promise<void> {
   await db.delete("customStudyCards", id);
 }
 
+export async function saveOutboxMessage(
+  message: OutboxMessage
+): Promise<void> {
+  const db = await getDb();
+  await db.put("outbox", message);
+}
+
+export async function listOutboxMessages(): Promise<OutboxMessage[]> {
+  const db = await getDb();
+  const all = await db.getAll("outbox");
+  return sortNewestFirst(all);
+}
+
+export async function updateOutboxMessage(
+  id: string,
+  patch: Partial<OutboxMessage>
+): Promise<OutboxMessage | null> {
+  const db = await getDb();
+  const existing = await db.get("outbox", id);
+  if (!existing) return null;
+  const updated: OutboxMessage = { ...existing, ...patch, id: existing.id };
+  await db.put("outbox", updated);
+  return updated;
+}
+
 interface ExportPayload {
   version: number;
   exportedAt: string;
@@ -196,18 +229,27 @@ interface ExportPayload {
   settings: AppSettings;
   learningProgress?: LearningProgressRecord[];
   customStudyCards?: CustomStudyCard[];
+  outbox?: OutboxMessage[];
 }
 
 export async function exportAllData(): Promise<string> {
-  const [encounters, broadcasts, archiveEntries, settings, learningProgress, customStudyCards] =
-    await Promise.all([
-      listEncounters(),
-      listBroadcasts(),
-      listArchiveEntries(),
-      getSettings(),
-      listLearningProgress(),
-      listCustomStudyCards(),
-    ]);
+  const [
+    encounters,
+    broadcasts,
+    archiveEntries,
+    settings,
+    learningProgress,
+    customStudyCards,
+    outbox,
+  ] = await Promise.all([
+    listEncounters(),
+    listBroadcasts(),
+    listArchiveEntries(),
+    getSettings(),
+    listLearningProgress(),
+    listCustomStudyCards(),
+    listOutboxMessages(),
+  ]);
 
   const payload: ExportPayload = {
     version: DB_VERSION,
@@ -218,6 +260,7 @@ export async function exportAllData(): Promise<string> {
     settings,
     learningProgress,
     customStudyCards,
+    outbox,
   };
 
   return JSON.stringify(payload, null, 2);
@@ -229,6 +272,7 @@ export async function importAllData(json: string): Promise<{
   archiveEntries: number;
   learningProgress?: number;
   customStudyCards?: number;
+  outbox?: number;
 }> {
   const parsed = JSON.parse(json) as Partial<ExportPayload>;
   if (!parsed || typeof parsed !== "object") {
@@ -241,6 +285,7 @@ export async function importAllData(json: string): Promise<{
   let archiveCount = 0;
   let learningCount = 0;
   let customCardsCount = 0;
+  let outboxCount = 0;
 
   if (Array.isArray(parsed.encounters)) {
     for (const enc of parsed.encounters) {
@@ -277,6 +322,13 @@ export async function importAllData(json: string): Promise<{
     }
   }
 
+  if (Array.isArray(parsed.outbox)) {
+    for (const msg of parsed.outbox) {
+      await db.put("outbox", msg);
+      outboxCount += 1;
+    }
+  }
+
   if (parsed.settings && typeof parsed.settings === "object") {
     await saveSettings({ ...DEFAULT_SETTINGS, ...parsed.settings });
   }
@@ -287,5 +339,6 @@ export async function importAllData(json: string): Promise<{
     archiveEntries: archiveCount,
     learningProgress: learningCount,
     customStudyCards: customCardsCount,
+    outbox: outboxCount,
   };
 }

@@ -23,6 +23,14 @@ import {
   matchProtocols,
   PROTOCOLS,
 } from "../protocols/matcher";
+import {
+  dispatchSmsToRelay,
+  flushOutbox,
+  formatBroadcastSms,
+  formatReferralSms,
+  queueAndDispatchSms,
+} from "../vonage/client";
+import type { OutboxMessage, PhraseEntry } from "../model/types";
 
 const VALID_CARD: MeaningCard = {
   domain: "health",
@@ -521,3 +529,224 @@ describe("Offline protocol registry & compliance guards", () => {
     expect(ids).toContain("proto_pbr_care_governance");
   });
 });
+
+describe("Vonage Store-and-Forward SMS Bridge", () => {
+  const sampleInput: ModelInput = {
+    utterance: "Child has high fever and convulsions in Mus village",
+    direction: "to_mainland",
+    locale: "en",
+    context: {
+      island: "car_nicobar",
+      village: "Mus",
+      role: "field_worker",
+    },
+  };
+
+  const sampleCard: MeaningCard = {
+    domain: "health",
+    intent: "symptom_report",
+    urgency: "critical",
+    evacuation_flag: true,
+    entities: [
+      { type: "symptom", text: "high fever" },
+      { type: "symptom", text: "convulsions" },
+      { type: "place", text: "Mus" },
+    ],
+    practice: null,
+    phrase_id: null,
+    needs_review: false,
+    restricted_cue: false,
+  };
+
+  it("formatReferralSms: throws when hardStop is true (PVTG policy)", () => {
+    expect(() =>
+      formatReferralSms(sampleInput, sampleCard, [], true)
+    ).toThrow(/PVTG hard-stop active/);
+  });
+
+  it("formatReferralSms: formats concise SMS with urgency, facility, symptoms, location, and Schedule K notice", () => {
+    const sms = formatReferralSms(sampleInput, sampleCard, [], false);
+    expect(sms).toContain("[TRIBAL-OS REFERRAL]");
+    expect(sms).toContain("Urgency: CRITICAL");
+    expect(sms).toContain("Facility: BJR Hospital, Car Nicobar");
+    expect(sms).toContain("Location: Mus, Car Nicobar");
+    expect(sms).toContain("high fever, convulsions");
+    expect(sms).toContain("No drugs prescribed (Schedule K)");
+    expect(sms.length).toBeLessThanOrEqual(360);
+  });
+
+  it("formatBroadcastSms: formats alert with verified glosses and never includes unverified Nicobarese", () => {
+    const samplePhrase: PhraseEntry = {
+      id: "ph_hazard_tsunami_warning",
+      domain: "hazard",
+      intent: "evacuate",
+      english_gloss: "Tsunami warning. Move immediately to high ground.",
+      hindi: "सुनामी की चेतावनी। तुरंत ऊंचे स्थान पर जाएं।",
+      nicobarese: "PENDING_VERIFICATION",
+      source: "demo",
+      verification_status: "verified",
+      dialect: "car",
+    };
+
+    const sms = formatBroadcastSms(samplePhrase, "car_nicobar");
+    expect(sms).toContain("[TRIBAL-OS ALERT: Car Nicobar]");
+    expect(sms).toContain("Ref: ph_hazard_tsunami_warning");
+    expect(sms).toContain("EN: Tsunami warning. Move immediately to high ground.");
+    expect(sms).toContain("HI: सुनामी की चेतावनी। तुरंत ऊंचे स्थान पर जाएं।");
+    expect(sms).not.toContain("PENDING_VERIFICATION");
+    expect(sms.length).toBeLessThanOrEqual(360);
+  });
+
+  it("dispatchSmsToRelay: dispatches live or dry_run payloads via relay", async () => {
+    const mockLiveFetch = (async () => ({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        mode: "live",
+        messageId: "test-msg-12345",
+      }),
+    })) as unknown as typeof fetch;
+
+    const liveRes = await dispatchSmsToRelay(
+      "+919876543210",
+      "Test SMS",
+      "http://127.0.0.1:8787",
+      mockLiveFetch
+    );
+    expect(liveRes.ok).toBe(true);
+    expect(liveRes.mode).toBe("live");
+    expect(liveRes.messageId).toBe("test-msg-12345");
+
+    const mockDryRunFetch = (async () => ({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        mode: "dry_run",
+        messageId: "dryrun_1234567890",
+        note: "Simulated Vonage SMS dispatch",
+      }),
+    })) as unknown as typeof fetch;
+
+    const dryRes = await dispatchSmsToRelay(
+      "+919876543210",
+      "Test Dry Run",
+      "http://127.0.0.1:8787",
+      mockDryRunFetch
+    );
+    expect(dryRes.ok).toBe(true);
+    expect(dryRes.mode).toBe("dry_run");
+    expect(dryRes.messageId).toContain("dryrun_");
+  });
+
+  it("queueAndDispatchSms: handles online send and offline fallback gracefully", async () => {
+    const memoryStore = new Map<string, OutboxMessage>();
+    const mockDeps = {
+      saveMessage: async (msg: OutboxMessage) => {
+        memoryStore.set(msg.id, { ...msg });
+      },
+      updateMessage: async (id: string, patch: Partial<OutboxMessage>) => {
+        const item = memoryStore.get(id);
+        if (!item) return null;
+        const updated = { ...item, ...patch };
+        memoryStore.set(id, updated);
+        return updated;
+      },
+      listMessages: async () => Array.from(memoryStore.values()),
+    };
+
+    // Scenario A: Online success
+    const mockSuccessFetch = (async () => ({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        mode: "live",
+        messageId: "online-msg-1",
+      }),
+    })) as unknown as typeof fetch;
+
+    const sentMsg = await queueAndDispatchSms(
+      {
+        to: "+919876543210",
+        text: "Urgent referral",
+        kind: "referral",
+      },
+      { ...mockDeps, fetchImpl: mockSuccessFetch }
+    );
+
+    expect(sentMsg.status).toBe("sent");
+    expect(sentMsg.messageId).toBe("online-msg-1");
+    expect(memoryStore.get(sentMsg.id)?.status).toBe("sent");
+
+    // Scenario B: Offline / Network failure
+    const mockOfflineFetch = (async () => {
+      throw new Error("Network unreachable");
+    }) as unknown as typeof fetch;
+
+    const offlineMsg = await queueAndDispatchSms(
+      {
+        to: "+919876543211",
+        text: "Offline referral",
+        kind: "referral",
+      },
+      { ...mockDeps, fetchImpl: mockOfflineFetch }
+    );
+
+    expect(offlineMsg.status).toBe("queued_offline");
+    expect(offlineMsg.error).toContain("Network unreachable");
+    expect(memoryStore.get(offlineMsg.id)?.status).toBe("queued_offline");
+
+    // Scenario C: Flush outbox when connectivity returns
+    const flushResult = await flushOutbox({
+      ...mockDeps,
+      fetchImpl: mockSuccessFetch,
+    });
+
+    expect(flushResult.sent).toBe(1);
+    expect(flushResult.failed).toBe(0);
+    expect(flushResult.remaining).toBe(0);
+    expect(memoryStore.get(offlineMsg.id)?.status).toBe("sent");
+  });
+
+  it("rejects invalid phone numbers before queuing and respects isOffline mode", async () => {
+    const memoryStore = new Map<string, OutboxMessage>();
+    let fetchCalled = false;
+    const mockDeps = {
+      saveMessage: async (msg: OutboxMessage) => {
+        memoryStore.set(msg.id, msg);
+      },
+      updateMessage: async (id: string, patch: Partial<OutboxMessage>) => {
+        const item = memoryStore.get(id);
+        if (!item) return null;
+        const updated = { ...item, ...patch };
+        memoryStore.set(id, updated);
+        return updated;
+      },
+      fetchImpl: (async () => {
+        fetchCalled = true;
+        return { ok: true, json: async () => ({ ok: true }) };
+      }) as unknown as typeof fetch,
+    };
+
+    await expect(
+      queueAndDispatchSms(
+        { to: "+91", text: "Invalid number", kind: "broadcast" },
+        mockDeps
+      )
+    ).rejects.toThrow("valid E.164 phone number");
+    expect(memoryStore.size).toBe(0);
+    expect(fetchCalled).toBe(false);
+
+    const queued = await queueAndDispatchSms(
+      {
+        to: "+919876543212",
+        text: "Queued in pretend-offline mode",
+        kind: "referral",
+        isOffline: true,
+      },
+      mockDeps
+    );
+    expect(queued.status).toBe("queued_offline");
+    expect(fetchCalled).toBe(false);
+  });
+});
+

@@ -11,9 +11,12 @@ import {
   Mic,
   MicOff,
   Printer,
+  Send,
   ShieldAlert,
   Sparkles,
+  Square,
   Stethoscope,
+  Volume2,
   X,
 } from "lucide-react";
 import { DEMO_CHIPS } from "../data/demo-chips";
@@ -39,6 +42,8 @@ import type {
   TranslationResult,
 } from "../lib/model/types";
 import { applySafetyRules, generateReferralNote } from "../lib/safety/rules";
+import { speakEnglish, stopAllSpeech } from "../lib/voice/gradium";
+import { formatReferralSms, queueAndDispatchSms } from "../lib/vonage/client";
 import { PhrasePanel } from "../components/PhrasePanel";
 import { ProtocolPanel } from "../components/ProtocolPanel";
 import { useSettings } from "../components/SettingsContext";
@@ -144,7 +149,7 @@ interface EditablePracticeState {
 
 export function IntakePage() {
   const navigate = useNavigate();
-  const { settings, updateSettings } = useSettings();
+  const { settings, updateSettings, isOffline } = useSettings();
 
   const [direction, setDirection] = useState<Direction>("to_mainland");
   const [utterance, setUtterance] = useState("");
@@ -187,6 +192,52 @@ export function IntakePage() {
   const [referralSheetText, setReferralSheetText] = useState<string | null>(
     null
   );
+  const [isSpeakingReferral, setIsSpeakingReferral] = useState(false);
+
+  const [recipientPhone, setRecipientPhone] = useState("+91");
+  const [isSendingSms, setIsSendingSms] = useState(false);
+  const [smsStatus, setSmsStatus] = useState<{
+    type: "success" | "error" | "offline";
+    text: string;
+  } | null>(null);
+
+  const handleSendReferralSms = async () => {
+    if (!lastInput || !card || hardStop) return;
+    setIsSendingSms(true);
+    setSmsStatus(null);
+    try {
+      const smsText = formatReferralSms(
+        lastInput,
+        card,
+        safetyOverrides,
+        hardStop
+      );
+      const result = await queueAndDispatchSms({
+        to: recipientPhone.trim(),
+        text: smsText,
+        kind: "referral",
+        isOffline,
+      });
+      if (result.status === "sent") {
+        setSmsStatus({
+          type: "success",
+          text: `SMS dispatched via Vonage (${result.mode || "live"}). Message ID: ${result.messageId || result.id}`,
+        });
+      } else {
+        setSmsStatus({
+          type: "offline",
+          text: `Device offline or relay unreachable. Message queued in Outbox (${result.id}).`,
+        });
+      }
+    } catch (err) {
+      setSmsStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Failed to queue/send SMS",
+      });
+    } finally {
+      setIsSendingSms(false);
+    }
+  };
 
   // Web Speech API (best-effort, English or Hindi only)
   const speechCtor = useMemo(() => getSpeechRecognitionCtor(), []);
@@ -1053,6 +1104,37 @@ export function IntakePage() {
               <div className="row-wrap no-print">
                 <button
                   type="button"
+                  className={`btn btn-sm ${
+                    isSpeakingReferral ? "btn-highlight" : "btn-secondary"
+                  }`}
+                  onClick={() => {
+                    if (isSpeakingReferral) {
+                      stopAllSpeech();
+                      setIsSpeakingReferral(false);
+                      return;
+                    }
+                    setIsSpeakingReferral(true);
+                    void speakEnglish({
+                      text: referralSheetText,
+                      isOffline,
+                      onEnd: () => setIsSpeakingReferral(false),
+                    });
+                  }}
+                >
+                  {isSpeakingReferral ? (
+                    <>
+                      <Square size={14} strokeWidth={1.5} aria-hidden="true" />
+                      Stop audio
+                    </>
+                  ) : (
+                    <>
+                      <Volume2 size={14} strokeWidth={1.5} aria-hidden="true" />
+                      Read aloud (Gradium)
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
                   className="btn btn-primary btn-sm"
                   onClick={() => window.print()}
                 >
@@ -1062,7 +1144,11 @@ export function IntakePage() {
                 <button
                   type="button"
                   className="btn btn-secondary btn-sm"
-                  onClick={() => setReferralSheetText(null)}
+                  onClick={() => {
+                    stopAllSpeech();
+                    setIsSpeakingReferral(false);
+                    setReferralSheetText(null);
+                  }}
                 >
                   <X size={14} strokeWidth={1.5} aria-hidden="true" />
                   Close
@@ -1071,6 +1157,82 @@ export function IntakePage() {
             </div>
 
             <pre className="referral-pre">{referralSheetText}</pre>
+
+            {/* Vonage Store-and-Forward SMS Bridge */}
+            <div className="card stack-sm no-print" style={{ margin: "1rem 0" }}>
+              <div className="row-between">
+                <div className="row-wrap" style={{ alignItems: "center", gap: "0.5rem" }}>
+                  <Send size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <span className="t-mono-12uc">Vonage Store-and-Forward SMS Bridge</span>
+                </div>
+                {hardStop ? (
+                  <span className="chip chip-critical">PVTG Hard Stop Active</span>
+                ) : (
+                  <span className="chip chip-neutral">Max 360 chars</span>
+                )}
+              </div>
+
+              {hardStop ? (
+                <div className="callout callout-critical">
+                  <div className="row-wrap">
+                    <ShieldAlert size={16} strokeWidth={1.5} aria-hidden="true" />
+                    <span className="t-sans-14">
+                      SMS dispatch blocked under PVTG protection protocol (Sentinelese / Jarawa / Shompen policy).
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p className="t-sans-12 muted" style={{ margin: 0 }}>
+                    Dispatch concise clinical referral notice to facility MO via Vonage SMS. Queued offline if connectivity is unavailable.
+                  </p>
+                  <div className="row-wrap" style={{ alignItems: "flex-end", gap: "0.5rem" }}>
+                    <label className="stack-xs" style={{ flex: "1 1 12rem" }}>
+                      <span className="field-label">Recipient Phone (E.164 format)</span>
+                      <input
+                        type="tel"
+                        className="input"
+                        placeholder="+919876543210"
+                        value={recipientPhone}
+                        onChange={(e) => setRecipientPhone(e.target.value)}
+                        disabled={isSendingSms}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => void handleSendReferralSms()}
+                      disabled={isSendingSms || !recipientPhone.trim() || hardStop}
+                    >
+                      <Send size={14} strokeWidth={1.5} aria-hidden="true" />
+                      {isSendingSms ? "Dispatching…" : "Queue / Send via Vonage SMS"}
+                    </button>
+                  </div>
+
+                  {smsStatus && (
+                    <div
+                      className={`callout ${
+                        smsStatus.type === "success"
+                          ? "callout-low"
+                          : smsStatus.type === "offline"
+                          ? "callout-warn"
+                          : "callout-critical"
+                      }`}
+                      role="status"
+                    >
+                      <div className="row-wrap">
+                        {smsStatus.type === "success" ? (
+                          <CheckCircle2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                        ) : (
+                          <AlertCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+                        )}
+                        <span className="t-sans-14">{smsStatus.text}</span>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
 
             <span className="t-sans-12 muted">
               Demo referral summary only. Not a medical device or prescription.

@@ -6,6 +6,7 @@ import {
   Clock,
   Languages,
   Megaphone,
+  Send,
   Square,
   Volume2,
   X,
@@ -14,6 +15,13 @@ import { ISLAND_LABELS, saveBroadcast } from "../lib/db/index";
 import { getTranslatorClient } from "../lib/model/client";
 import { getBroadcastablePhrases } from "../lib/model/phrase-bank";
 import type { BroadcastRecord, PhraseEntry } from "../lib/model/types";
+import { formatBroadcastSms, queueAndDispatchSms } from "../lib/vonage/client";
+import {
+  speakEnglish,
+  speakHindi,
+  speakNicobareseExperimental,
+  stopAllSpeech,
+} from "../lib/voice/gradium";
 import { useSettings } from "../components/SettingsContext";
 
 const PRIMARY_ALERT_ORDER = [
@@ -48,7 +56,7 @@ function makeBroadcastId(): string {
 
 export function AnnouncerPage() {
   const location = useLocation();
-  const { settings } = useSettings();
+  const { settings, isOffline } = useSettings();
 
   const phrases = useMemo(() => {
     const all = getBroadcastablePhrases();
@@ -94,31 +102,62 @@ export function AnnouncerPage() {
 
   const [isBroadcasting, setIsBroadcasting] = useState(false);
   const [lastLoggedAt, setLastLoggedAt] = useState<string | null>(null);
-  const [speakingLang, setSpeakingLang] = useState<"hi" | "en" | null>(null);
+  const [speakingLang, setSpeakingLang] = useState<"hi" | "en" | "ncb" | null>(
+    null
+  );
+
+  const [smsRecipientPhone, setSmsRecipientPhone] = useState("+91");
+  const [isSendingSms, setIsSendingSms] = useState(false);
+  const [smsStatus, setSmsStatus] = useState<{
+    type: "success" | "error" | "offline";
+    text: string;
+  } | null>(null);
+
+  const handleSendBroadcastSms = async () => {
+    if (!selectedPhrase) return;
+    setIsSendingSms(true);
+    setSmsStatus(null);
+    try {
+      const smsText = formatBroadcastSms(selectedPhrase, settings.island);
+      const result = await queueAndDispatchSms({
+        to: smsRecipientPhone.trim(),
+        text: smsText,
+        kind: "broadcast",
+        isOffline,
+      });
+      if (result.status === "sent") {
+        setSmsStatus({
+          type: "success",
+          text: `Alert SMS dispatched via Vonage (${result.mode || "live"}). Message ID: ${result.messageId || result.id}`,
+        });
+      } else {
+        setSmsStatus({
+          type: "offline",
+          text: `Device offline or relay unreachable. Alert queued in Outbox (${result.id}).`,
+        });
+      }
+    } catch (err) {
+      setSmsStatus({
+        type: "error",
+        text: err instanceof Error ? err.message : "Failed to queue/send Alert SMS",
+      });
+    } finally {
+      setIsSendingSms(false);
+    }
+  };
 
   const canSpeak =
-    typeof window !== "undefined" && "speechSynthesis" in window;
+    typeof window !== "undefined" &&
+    (typeof Audio !== "undefined" || "speechSynthesis" in window);
 
   const stopSpeech = () => {
-    if (canSpeak) {
-      try {
-        window.speechSynthesis.cancel();
-      } catch {
-        // ignore
-      }
-    }
+    stopAllSpeech();
     setSpeakingLang(null);
   };
 
   useEffect(() => {
     return () => {
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.cancel();
-        } catch {
-          // ignore
-        }
-      }
+      stopAllSpeech();
     };
   }, []);
 
@@ -188,20 +227,37 @@ export function AnnouncerPage() {
     setIsBroadcasting(false);
   };
 
-  const handleSpeak = (lang: "hi" | "en") => {
+  const handleSpeak = (lang: "hi" | "en" | "ncb") => {
     if (!canSpeak || !selectedPhrase) return;
     stopSpeech();
 
-    const text =
-      lang === "hi" ? selectedPhrase.hindi : selectedPhrase.english_gloss;
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.lang = lang === "hi" ? "hi-IN" : "en-IN";
-    utter.rate = 0.92;
-    utter.onend = () => setSpeakingLang(null);
-    utter.onerror = () => setSpeakingLang(null);
+    if (lang === "en") {
+      setSpeakingLang("en");
+      void speakEnglish({
+        text: selectedPhrase.english_gloss,
+        phraseId: selectedPhrase.id,
+        isOffline,
+        onEnd: () => setSpeakingLang(null),
+      });
+      return;
+    }
 
-    setSpeakingLang(lang);
-    window.speechSynthesis.speak(utter);
+    if (lang === "ncb") {
+      if (!nicobareseDraft) return;
+      setSpeakingLang("ncb");
+      void speakNicobareseExperimental({
+        text: nicobareseDraft,
+        isOffline,
+        onEnd: () => setSpeakingLang(null),
+      });
+      return;
+    }
+
+    setSpeakingLang("hi");
+    speakHindi({
+      text: selectedPhrase.hindi,
+      onEnd: () => setSpeakingLang(null),
+    });
   };
 
   const isHazardAlert = selectedPhrase?.domain === "hazard";
@@ -356,6 +412,75 @@ export function AnnouncerPage() {
                 </div>
               )}
 
+              {/* Vonage Store-and-Forward Alert SMS Bridge */}
+              <div
+                className="card stack-sm"
+                style={{
+                  marginTop: "0.5rem",
+                  padding: "0.875rem",
+                  border: "1px solid var(--border)",
+                  borderRadius: "var(--radius-lg)",
+                  backgroundColor: "var(--background)",
+                }}
+              >
+                <div className="row-between">
+                  <div className="row-wrap" style={{ alignItems: "center", gap: "0.5rem" }}>
+                    <Send size={14} strokeWidth={1.5} aria-hidden="true" />
+                    <span className="t-mono-12uc">Vonage Alert SMS Bridge</span>
+                  </div>
+                  <span className="chip chip-neutral">Verified Glosses Only</span>
+                </div>
+
+                <p className="t-sans-12 muted" style={{ margin: 0 }}>
+                  Dispatches verified English and Hindi glosses via SMS. Never includes unverified Nicobarese drafts.
+                </p>
+
+                <div className="row-wrap" style={{ alignItems: "flex-end", gap: "0.5rem" }}>
+                  <label className="stack-xs" style={{ flex: "1 1 12rem" }}>
+                    <span className="field-label">Recipient Phone (E.164 format)</span>
+                    <input
+                      type="tel"
+                      className="input"
+                      placeholder="+919876543210"
+                      value={smsRecipientPhone}
+                      onChange={(e) => setSmsRecipientPhone(e.target.value)}
+                      disabled={isSendingSms}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => void handleSendBroadcastSms()}
+                    disabled={isSendingSms || !smsRecipientPhone.trim() || !selectedPhrase}
+                  >
+                    <Send size={14} strokeWidth={1.5} aria-hidden="true" />
+                    {isSendingSms ? "Dispatching…" : "Queue / Send Alert SMS"}
+                  </button>
+                </div>
+
+                {smsStatus && (
+                  <div
+                    className={`callout ${
+                      smsStatus.type === "success"
+                        ? "callout-low"
+                        : smsStatus.type === "offline"
+                        ? "callout-warn"
+                        : "callout-critical"
+                    }`}
+                    role="status"
+                  >
+                    <div className="row-wrap">
+                      {smsStatus.type === "success" ? (
+                        <CheckCircle2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                      ) : (
+                        <AlertTriangle size={16} strokeWidth={1.5} aria-hidden="true" />
+                      )}
+                      <span className="t-sans-14">{smsStatus.text}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               <div className="action-row">
                 <button
                   type="button"
@@ -475,6 +600,20 @@ export function AnnouncerPage() {
                       <Volume2 size={16} strokeWidth={1.5} aria-hidden="true" />
                       Play English audio
                     </button>
+
+                    {nicobareseDraft && (
+                      <button
+                        type="button"
+                        className={`btn ${
+                          speakingLang === "ncb" ? "btn-highlight" : "btn-secondary"
+                        }`}
+                        onClick={() => handleSpeak("ncb")}
+                        title="Experimental Gradium TTS preview of Nicobarese draft"
+                      >
+                        <Volume2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                        Play Nicobarese (Gradium test)
+                      </button>
+                    )}
 
                     {speakingLang && (
                       <button

@@ -1,5 +1,6 @@
-import { Clock, Languages, ShieldAlert, Sparkles } from "lucide-react";
+import { Clock, Languages, ShieldAlert, Sparkles, Volume2 } from "lucide-react";
 import { getPhraseById } from "../lib/model/phrase-bank";
+import { speakNicobareseExperimental } from "../lib/voice/gradium";
 
 interface PhrasePanelProps {
   phraseId: string | null;
@@ -79,9 +80,28 @@ export function PhrasePanel({
               : ""}
           </span>
           {nicobareseDraft ? (
-            <p className="t-display-18" style={{ margin: 0 }}>
-              {nicobareseDraft}
-            </p>
+            <div className="stack-xs">
+              <p className="t-display-18" style={{ margin: 0 }}>
+                {nicobareseDraft}
+              </p>
+              <div>
+                <button
+                  type="button"
+                  className="btn btn-xs btn-secondary"
+                  onClick={() =>
+                    void speakNicobareseExperimental({
+                      text: nicobareseDraft,
+                      isOffline:
+                        typeof navigator !== "undefined" ? !navigator.onLine : false,
+                    })
+                  }
+                  title="Experimental Gradium TTS preview of Nicobarese draft"
+                >
+                  <Volume2 size={12} strokeWidth={1.5} aria-hidden="true" />
+                  Listen Nicobarese (Gradium test)
+                </button>
+              </div>
+            </div>
           ) : (
             <span className="t-sans-12 muted">
               Held until approved by a Nicobarese speaker and the Tribal Council

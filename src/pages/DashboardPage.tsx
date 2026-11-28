@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
+  CheckCircle2,
   Download,
   Package,
   Radio,
   RefreshCw,
+  Send,
   Ship,
   Stethoscope,
 } from "lucide-react";
@@ -14,6 +16,7 @@ import type {
   Domain,
   EncounterRecord,
   Island,
+  OutboxMessage,
   StockDemoData,
 } from "../lib/model/types";
 import {
@@ -21,7 +24,9 @@ import {
   ISLAND_LABELS,
   listBroadcasts,
   listEncounters,
+  listOutboxMessages,
 } from "../lib/db";
+import { flushOutbox } from "../lib/vonage/client";
 import { UrgencyBadge } from "../components/UrgencyBadge";
 import rawStockDemo from "../data/stock-demo.json";
 
@@ -139,20 +144,44 @@ function truncateExcerpt(text: string, maxLen = 140): string {
 export function DashboardPage() {
   const [encounters, setEncounters] = useState<EncounterRecord[]>([]);
   const [broadcasts, setBroadcasts] = useState<BroadcastRecord[]>([]);
+  const [outbox, setOutbox] = useState<OutboxMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [exporting, setExporting] = useState(false);
+  const [isFlushing, setIsFlushing] = useState(false);
+  const [flushStatus, setFlushStatus] = useState<string | null>(null);
 
   const loadData = async () => {
     setLoading(true);
     try {
-      const [encList, bcastList] = await Promise.all([
+      const [encList, bcastList, outboxList] = await Promise.all([
         listEncounters(),
         listBroadcasts(),
+        listOutboxMessages(),
       ]);
       setEncounters(encList);
       setBroadcasts(bcastList);
+      setOutbox(outboxList);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleFlushOutbox = async () => {
+    setIsFlushing(true);
+    setFlushStatus(null);
+    try {
+      const res = await flushOutbox();
+      setFlushStatus(
+        `Outbox flushed: ${res.sent} sent, ${res.failed} failed (${res.remaining} remaining).`
+      );
+      const updated = await listOutboxMessages();
+      setOutbox(updated);
+    } catch (err) {
+      setFlushStatus(
+        err instanceof Error ? err.message : "Failed to flush outbox"
+      );
+    } finally {
+      setIsFlushing(false);
     }
   };
 
@@ -219,6 +248,14 @@ export function DashboardPage() {
           (e.card.domain === "health" && e.card.urgency === "critical")
       ),
     [encounters]
+  );
+
+  const pendingOutboxCount = useMemo(
+    () =>
+      outbox.filter(
+        (m) => m.status === "queued_offline" || m.status === "failed"
+      ).length,
+    [outbox]
   );
 
   const reorderThreshold = stockData.shipLeadTimeWeeks + stockData.safetyWeeks;
@@ -306,6 +343,27 @@ export function DashboardPage() {
           >
             <span>{broadcasts.length}</span>
             <Radio size={20} strokeWidth={1.5} style={{ color: "var(--text-muted)" }} />
+          </div>
+        </div>
+        <div className="card" style={{ padding: "1.25rem" }}>
+          <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
+            SMS Outbox
+          </span>
+          <div
+            className="t-mono-32"
+            style={{
+              marginTop: "0.5rem",
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+            }}
+          >
+            <span>{outbox.length}</span>
+            {pendingOutboxCount > 0 && (
+              <span className="chip chip-warn" style={{ fontSize: "0.75rem" }}>
+                {pendingOutboxCount} queued
+              </span>
+            )}
           </div>
         </div>
         <div className="card" style={{ padding: "1.25rem" }}>
@@ -699,6 +757,136 @@ export function DashboardPage() {
                 <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
                   Logged {new Date(enc.createdAt).toLocaleString()}
                 </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* Vonage Store-and-Forward SMS Outbox Section */}
+      <section className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "0.5rem",
+            flexWrap: "wrap",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <Send size={18} strokeWidth={1.5} />
+            <h2 className="t-display-20" style={{ margin: 0 }}>
+              Vonage SMS Outbox
+            </h2>
+          </div>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+            <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
+              {pendingOutboxCount > 0
+                ? `${pendingOutboxCount} pending / ${outbox.length} total`
+                : `${outbox.length} messages`}
+            </span>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => void handleFlushOutbox()}
+              disabled={isFlushing || pendingOutboxCount === 0}
+            >
+              <RefreshCw size={14} strokeWidth={1.5} />
+              {isFlushing ? "Flushing…" : "Flush Outbox"}
+            </button>
+          </div>
+        </div>
+
+        {flushStatus && (
+          <div className="callout callout-low" role="status">
+            <div className="row-wrap">
+              <CheckCircle2 size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span className="t-sans-14">{flushStatus}</span>
+            </div>
+          </div>
+        )}
+
+        {outbox.length === 0 ? (
+          <p className="t-sans-14" style={{ margin: 0, color: "var(--text-muted)" }}>
+            No SMS messages queued or dispatched yet.
+          </p>
+        ) : (
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+            {outbox.map((msg) => (
+              <div
+                key={msg.id}
+                style={{
+                  padding: "0.875rem 1rem",
+                  borderRadius: "var(--radius-xl)",
+                  backgroundColor: "var(--background)",
+                  border: "1px solid var(--divider)",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.5rem",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "0.5rem",
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                    <span
+                      className={`chip ${
+                        msg.status === "sent"
+                          ? "chip-low"
+                          : msg.status === "queued_offline"
+                          ? "chip-warn"
+                          : "chip-critical"
+                      }`}
+                    >
+                      {msg.status === "sent"
+                        ? "SENT"
+                        : msg.status === "queued_offline"
+                        ? "QUEUED OFFLINE"
+                        : "FAILED"}
+                    </span>
+                    <span className="chip">{msg.kind.toUpperCase()}</span>
+                    {msg.mode && (
+                      <span className="chip chip-neutral">{msg.mode.toUpperCase()}</span>
+                    )}
+                    <span className="t-mono-12uc" style={{ fontWeight: 600 }}>
+                      To: {msg.to}
+                    </span>
+                  </div>
+                  <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
+                    {new Date(msg.createdAt).toLocaleString()}
+                  </span>
+                </div>
+
+                <p
+                  className="t-mono-12"
+                  style={{
+                    margin: 0,
+                    whiteSpace: "pre-wrap",
+                    backgroundColor: "var(--surface)",
+                    padding: "0.5rem 0.75rem",
+                    borderRadius: "var(--radius-md)",
+                  }}
+                >
+                  {truncateExcerpt(msg.text, 240)}
+                </p>
+
+                {msg.error && (
+                  <span className="t-sans-12" style={{ color: "var(--color-critical)" }}>
+                    Error: {msg.error}
+                  </span>
+                )}
+                {msg.messageId && (
+                  <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
+                    Vonage Message ID: {msg.messageId}
+                  </span>
+                )}
               </div>
             ))}
           </div>

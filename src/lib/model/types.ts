@@ -301,3 +301,20 @@ export interface CustomStudyCard {
   notes: string;
 }
 
+export type OutboxStatus = "queued_offline" | "sent" | "failed";
+export type OutboxKind = "referral" | "broadcast";
+
+export interface OutboxMessage {
+  id: string;
+  createdAt: string;
+  to: string;
+  text: string;
+  kind: OutboxKind;
+  status: OutboxStatus;
+  sentAt?: string;
+  messageId?: string;
+  mode?: "live" | "dry_run";
+  error?: string;
+}
+
+
