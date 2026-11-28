@@ -1,0 +1,3180 @@
+{
+"source": "V. R. Rajasingh (2019), Nicobarese-Hindi-English Dictionary. Pū (Car Nicobarese) headwords only. Machine-parsed from the PDF; not checked by a Nicobarese speaker.",
+"count": 529,
+"entries": [
+{
+"en": "level tide",
+"car": "a-keūch",
+"pos": "n",
+"page": 1
+},
+{
+"en": "pork",
+"car": "alāha ha-ūn",
+"pos": "n",
+"page": 1
+},
+{
+"en": "coconut kernel drying floor",
+"car": "ali-fū",
+"pos": "n",
+"page": 1
+},
+{
+"en": "grave",
+"car": "anūlö ku-pah",
+"pos": "n",
+"page": 1
+},
+{
+"en": "giant clam shell",
+"car": "a-ngeh",
+"pos": "n",
+"page": 1
+},
+{
+"en": "bitter",
+"car": "a-ngū-ö-vö",
+"pos": "adj",
+"page": 2
+},
+{
+"en": "cheek",
+"car": "a-rë-kūö",
+"pos": "n",
+"page": 2
+},
+{
+"en": "to interrupt",
+"car": "a-sān-ngĕn",
+"pos": "v",
+"page": 2
+},
+{
+"en": "to race in canoes",
+"car": "a-sōl āp",
+"pos": "v",
+"page": 2
+},
+{
+"en": "stomach",
+"car": "aich",
+"pos": "n",
+"page": 2
+},
+{
+"en": "dog",
+"car": "am",
+"pos": "n",
+"page": 2
+},
+{
+"en": "land crab",
+"car": "aṅ el ta-nyô",
+"pos": "n",
+"page": 3
+},
+{
+"en": "to awake",
+"car": "aṅh-ĕn",
+"pos": "v",
+"page": 3
+},
+{
+"en": "the Nicobarese person of Kondul, Pulomilo, Little Nicobar and Great Nicobar nativity",
+"car": "aṅ lông",
+"pos": "n",
+"page": 3
+},
+{
+"en": "the Nicobarese person of Teressa nativity",
+"car": "aṅ lu-röö",
+"pos": "n",
+"page": 3
+},
+{
+"en": "the Nicobarese person of Nancowry nativity",
+"car": "aṅ mūöt",
+"pos": "n",
+"page": 3
+},
+{
+"en": "the Nicobarese person of Car Nicobar nativity",
+"car": "aṅ pū",
+"pos": "n",
+"page": 3
+},
+{
+"en": "the Nicobarese person of Chowra nativity",
+"car": "aṅ sanënyö",
+"pos": "n",
+"page": 3
+},
+{
+"en": "the non-Nicobarese person of foreign nativity",
+"car": "aṅ ta-hëng",
+"pos": "n",
+"page": 3
+},
+{
+"en": "H-An, canoe",
+"car": "āp",
+"pos": "n",
+"page": 4
+},
+{
+"en": "to bark",
+"car": "āv",
+"pos": "v",
+"page": 4
+},
+{
+"en": "we (dl-excl), first person dual exclusive pronoun",
+"car": "āyö",
+"pos": "pron",
+"page": 4
+},
+{
+"en": "forest",
+"car": "el inchōn",
+"pos": "n",
+"page": 4
+},
+{
+"en": "nose",
+"car": "el mëh",
+"pos": "n",
+"page": 4
+},
+{
+"en": "chest",
+"car": "el ngôh",
+"pos": "n",
+"page": 4
+},
+{
+"en": "floor of house",
+"car": "el patī",
+"pos": "n",
+"page": 5
+},
+{
+"en": "village",
+"car": "el pin-nāmö",
+"pos": "n",
+"page": 5
+},
+{
+"en": "palm",
+"car": "el tī",
+"pos": "n",
+"page": 5
+},
+{
+"en": "mouth",
+"car": "el vāng",
+"pos": "n",
+"page": 5
+},
+{
+"en": "to cough",
+"car": "ë-he",
+"pos": "v",
+"page": 5
+},
+{
+"en": "stone",
+"car": "i-hōng",
+"pos": "n",
+"page": 6
+},
+{
+"en": "net for deep sea fishing",
+"car": "in-hāṅl kāḵ",
+"pos": "n",
+"page": 6
+},
+{
+"en": "indigenous window",
+"car": "in-kūp",
+"pos": "n",
+"page": 6
+},
+{
+"en": "ordinal number, second",
+"car": "in-nētö",
+"pos": "adj",
+"page": 6
+},
+{
+"en": "wedding",
+"car": "in-pīhö",
+"pos": "n",
+"page": 7
+},
+{
+"en": "thirst",
+"car": "in-ṙē-hĕ nômö",
+"pos": "n",
+"page": 7
+},
+{
+"en": "hermit crab with shell",
+"car": "in-ṙūi",
+"pos": "n",
+"page": 7
+},
+{
+"en": "interruption",
+"car": "in-sān-ngö",
+"pos": "n",
+"page": 7
+},
+{
+"en": "a kind of eatable fruit",
+"car": "in-sëny",
+"pos": "n",
+"page": 7
+},
+{
+"en": "canoe race",
+"car": "in-sōlö āp",
+"pos": "n",
+"page": 8
+},
+{
+"en": "pillar for roof from floor",
+"car": "in-söök",
+"pos": "n",
+"page": 8
+},
+{
+"en": "sail",
+"car": "in-tēh",
+"pos": "n",
+"page": 8
+},
+{
+"en": "hermit crab that lives in cast-off shell",
+"car": "in-yīv",
+"pos": "n",
+"page": 8
+},
+{
+"en": "upper garment",
+"car": "in-yūt",
+"pos": "n",
+"page": 8
+},
+{
+"en": "to buy",
+"car": "i-nyīh",
+"pos": "v",
+"page": 9
+},
+{
+"en": "to sell",
+"car": "i-nyīh-hang",
+"pos": "v",
+"page": 9
+},
+{
+"en": "to defecate",
+"car": "i-sôḵ",
+"pos": "v",
+"page": 9
+},
+{
+"en": "to stay, to halt",
+"car": "i-yööng",
+"pos": "v",
+"page": 9
+},
+{
+"en": "we (pl-excl), first person plual exclusive pronoun",
+"car": "ī-hö",
+"pos": "pron",
+"page": 9
+},
+{
+"en": "to break wooden piece",
+"car": "oh-ngö",
+"pos": "v",
+"page": 9
+},
+{
+"en": "to drink",
+"car": "òk",
+"pos": "v",
+"page": 10
+},
+{
+"en": "tender coconut",
+"car": "òk",
+"pos": "n",
+"page": 10
+},
+{
+"en": "custard apple",
+"car": "ôl kā",
+"pos": "n",
+"page": 10
+},
+{
+"en": "accidental burn",
+"car": "ök-ngö",
+"pos": "n",
+"page": 10
+},
+{
+"en": "egg",
+"car": "u-hööḵ",
+"pos": "n",
+"page": 10
+},
+{
+"en": "ordinal number, first",
+"car": "u-reh",
+"pos": "adj",
+"page": 11
+},
+{
+"en": "to chew",
+"car": "u-ṙāḵ",
+"pos": "v",
+"page": 11
+},
+{
+"en": "to sit",
+"car": "ūch-ngö-rĕ",
+"pos": "v",
+"page": 11
+},
+{
+"en": "skin",
+"car": "uk alāha",
+"pos": "n",
+"page": 11
+},
+{
+"en": "to dig earth",
+"car": "ul-lö",
+"pos": "v",
+"page": 11
+},
+{
+"en": "they (hu-pl), third person human plural pronoun",
+"car": "cha-ā",
+"pos": "pron",
+"page": 12
+},
+{
+"en": "pain",
+"car": "chanöökö",
+"pos": "n",
+"page": 12
+},
+{
+"en": "circular house, bee hive house",
+"car": "chan-vī pa-tī",
+"pos": "n",
+"page": 12
+},
+{
+"en": "thin",
+"car": "chëṅn",
+"pos": "adj",
+"page": 12
+},
+{
+"en": "I, first person singular pronoun",
+"car": "chin",
+"pos": "pron",
+"page": 13
+},
+{
+"en": "moon",
+"car": "chi-ngëṅt",
+"pos": "n",
+"page": 13
+},
+{
+"en": "to carry by hand",
+"car": "chit",
+"pos": "v",
+"page": 13
+},
+{
+"en": "to get up",
+"car": "chohōl-rĕ",
+"pos": "v",
+"page": 13
+},
+{
+"en": "tree",
+"car": "chōn",
+"pos": "n",
+"page": 14
+},
+{
+"en": "ship",
+"car": "chōng",
+"pos": "n",
+"page": 14
+},
+{
+"en": "arrow",
+"car": "chòk",
+"pos": "n",
+"page": 14
+},
+{
+"en": "barbed fishing arrow",
+"car": "chòk",
+"pos": "n",
+"page": 14
+},
+{
+"en": "to pain",
+"car": "chök",
+"pos": "v",
+"page": 14
+},
+{
+"en": "eastern",
+"car": "chu-höt",
+"pos": "adv",
+"page": 15
+},
+{
+"en": "to go",
+"car": "chuh",
+"pos": "v",
+"page": 15
+},
+{
+"en": "coconut shell",
+"car": "chuk ngöm",
+"pos": "n",
+"page": 15
+},
+{
+"en": "playground",
+"car": "chuök mum-nyām",
+"pos": "n",
+"page": 16
+},
+{
+"en": "area for house construction",
+"car": "chuök vinīḵ-i pa-tī",
+"pos": "n",
+"page": 16
+},
+{
+"en": "short (in terms of height)",
+"car": "chin cheū-eu-lòng",
+"pos": "adj",
+"page": 16
+},
+{
+"en": "short (in terms of length)",
+"car": "cheū-ta",
+"pos": "adj",
+"page": 16
+},
+{
+"en": "singeing person",
+"car": "famööng",
+"pos": "n",
+"page": 16
+},
+{
+"en": "coconut oil for bath and massage: the coconut oil that is meant for applying on the head before bathing and also for massaging the body",
+"car": "fanôh",
+"pos": "n",
+"page": 17
+},
+{
+"en": "to clap",
+"car": "fatāk",
+"pos": "v",
+"page": 17
+},
+{
+"en": "to run",
+"car": "fal",
+"pos": "v",
+"page": 17
+},
+{
+"en": "to kill",
+"car": "fel-ha-nga",
+"pos": "v",
+"page": 17
+},
+{
+"en": "to apply coconut oil on head and body: the action of applying coconut oil on head before bathing and on body for massaging (cf. f anôh)",
+"car": "fôh",
+"pos": "v",
+"page": 17
+},
+{
+"en": "to sweat",
+"car": "föt-nyi vāng",
+"pos": "v",
+"page": 17
+},
+{
+"en": "domestic pig",
+"car": "ha-ūn",
+"pos": "n",
+"page": 18
+},
+{
+"en": "to hunger for",
+"car": "ha-eūk",
+"pos": "v",
+"page": 18
+},
+{
+"en": "to hunt",
+"car": "ha-cheūḵ",
+"pos": "v",
+"page": 18
+},
+{
+"en": "to urinate",
+"car": "ha-kön",
+"pos": "v",
+"page": 18
+},
+{
+"en": "urine",
+"car": "ha-kön",
+"pos": "n",
+"page": 18
+},
+{
+"en": "to learn",
+"car": "ha-köp",
+"pos": "v",
+"page": 18
+},
+{
+"en": "to teach",
+"car": "ha-köp-hö-ti",
+"pos": "v",
+"page": 19
+},
+{
+"en": "sky",
+"car": "halīöngö",
+"pos": "n",
+"page": 19
+},
+{
+"en": "to lift volley ball with hands",
+"car": "ha-löök nyām",
+"pos": "v",
+"page": 19
+},
+{
+"en": "to gather",
+"car": "ha-mūl",
+"pos": "v",
+"page": 19
+},
+{
+"en": "axe",
+"car": "hanīöng",
+"pos": "n",
+"page": 20
+},
+{
+"en": "coconut shell made use of for bathing",
+"car": "hanòk mak",
+"pos": "n",
+"page": 20
+},
+{
+"en": "boar",
+"car": "han-chōn ha-ūn",
+"pos": "n",
+"page": 20
+},
+{
+"en": "lightning",
+"car": "ha-nyālö",
+"pos": "n",
+"page": 20
+},
+{
+"en": "to wed",
+"car": "ha-pīhö",
+"pos": "v",
+"page": 20
+},
+{
+"en": "evening",
+"car": "ha-rap",
+"pos": "adv",
+"page": 20
+},
+{
+"en": "to adopt",
+"car": "ha-rūk",
+"pos": "v",
+"page": 21
+},
+{
+"en": "to be of thirst",
+"car": "ha-ṙē-hĕ nômö",
+"pos": "v",
+"page": 21
+},
+{
+"en": "to barter",
+"car": "ha-ṙī",
+"pos": "v",
+"page": 21
+},
+{
+"en": "to sleep",
+"car": "ha-ṙôh",
+"pos": "v",
+"page": 21
+},
+{
+"en": "to borrow for a shorter period",
+"car": "ha-ṙūöng",
+"pos": "v",
+"page": 21
+},
+{
+"en": "to sail",
+"car": "ha-tēh",
+"pos": "v",
+"page": 21
+},
+{
+"en": "to return",
+"car": "ha-vān",
+"pos": "v",
+"page": 22
+},
+{
+"en": "to kiss",
+"car": "hām-kūö",
+"pos": "v",
+"page": 22
+},
+{
+"en": "we (dl-incl), first person dual inclusive pronoun",
+"car": "hāṅ",
+"pos": "pron",
+"page": 22
+},
+{
+"en": "cardinal number, one (non.hu)",
+"car": "hĕng nòng",
+"pos": "adj",
+"page": 23
+},
+{
+"en": "cardinal numeral, one (hu)",
+"car": "hĕng tak",
+"pos": "adj",
+"page": 23
+},
+{
+"en": "sour",
+"car": "hi-kīöl-hu",
+"pos": "adj",
+"page": 23
+},
+{
+"en": "lungi for women",
+"car": "hi-lā ki-kānö",
+"pos": "n",
+"page": 23
+},
+{
+"en": "T öka",
+"car": "lôöi",
+"pos": "",
+"page": 23
+},
+{
+"en": "we (pl-incl), first person plural inclusive pronoun",
+"car": "hī",
+"pos": "pron",
+"page": 24
+},
+{
+"en": "interval",
+"car": "hôi haneūheu",
+"pos": "n",
+"page": 24
+},
+{
+"en": "to kick with heel",
+"car": "hön-heūl",
+"pos": "v",
+"page": 25
+},
+{
+"en": "to borrow for longer period",
+"car": "höt-ṙeh",
+"pos": "v",
+"page": 25
+},
+{
+"en": "old (non.hu)",
+"car": "höt-ṙeh",
+"pos": "adj",
+"page": 25
+},
+{
+"en": "small clam shell",
+"car": "höt-vich",
+"pos": "n",
+"page": 25
+},
+{
+"en": "thin (non.hu)",
+"car": "hööi",
+"pos": "adj",
+"page": 25
+},
+{
+"en": "coconut shell for water collection and storage",
+"car": "hu-kā",
+"pos": "n",
+"page": 26
+},
+{
+"en": "tomorrow",
+"car": "hu-ṙöich",
+"pos": "adv",
+"page": 26
+},
+{
+"en": "coconut shell for toddy storing",
+"car": "heun",
+"pos": "n",
+"page": 26
+},
+{
+"en": "to dream",
+"car": "heūv",
+"pos": "v",
+"page": 26
+},
+{
+"en": "dream",
+"car": "heūvö",
+"pos": "n",
+"page": 26
+},
+{
+"en": "toddy",
+"car": "ka-eūt",
+"pos": "n",
+"page": 26
+},
+{
+"en": "younger sister",
+"car": "ka-hem kanānö",
+"pos": "n",
+"page": 26
+},
+{
+"en": "younger brother",
+"car": "ka-hem ki-kōnyö",
+"pos": "n",
+"page": 27
+},
+{
+"en": "few (non.hu)",
+"car": "ka-heng nòng",
+"pos": "adj",
+"page": 27
+},
+{
+"en": "cardinal numeral, one",
+"car": "ka-hōk",
+"pos": "n",
+"page": 27
+},
+{
+"en": "to cook non-meat items in water",
+"car": "ka-hūl",
+"pos": "v",
+"page": 27
+},
+{
+"en": "to count",
+"car": "ka-heūk",
+"pos": "v",
+"page": 27
+},
+{
+"en": "strong",
+"car": "ka-lēḵ",
+"pos": "adj",
+"page": 28
+},
+{
+"en": "calm sea",
+"car": "ka-lūöng mai",
+"pos": "n",
+"page": 28
+},
+{
+"en": "leg",
+"car": "kal-röön",
+"pos": "n",
+"page": 28
+},
+{
+"en": "great grand daughter, great great grand daughter",
+"car": "kal-vī nyiö ki-kānö",
+"pos": "n",
+"page": 28
+},
+{
+"en": "great grand son, great great grand son",
+"car": "kal-vī nyiö ki-kōnyö",
+"pos": "n",
+"page": 28
+},
+{
+"en": "great grand mother, great great grand mother",
+"car": "kal-vī tö-kööny ki-kānö",
+"pos": "n",
+"page": 28
+},
+{
+"en": "great grand father, great great grand father",
+"car": "kal-vī tö-kööny ki-kōnyö",
+"pos": "n",
+"page": 28
+},
+{
+"en": "hair-dresser",
+"car": "kama-möp",
+"pos": "n",
+"page": 29
+},
+{
+"en": "to dress hair",
+"car": "ka-möp",
+"pos": "v",
+"page": 29
+},
+{
+"en": "the person who carries objects at both ends of a yoke",
+"car": "kameūn",
+"pos": "n",
+"page": 29
+},
+{
+"en": "earthworm",
+"car": "kam-lök ta-ṙeūḵ",
+"pos": "n",
+"page": 29
+},
+{
+"en": "tooth",
+"car": "kanap",
+"pos": "n",
+"page": 29
+},
+{
+"en": "mast",
+"car": "kanāmö",
+"pos": "n",
+"page": 30
+},
+{
+"en": "chisel",
+"car": "kanehĕ",
+"pos": "n",
+"page": 30
+},
+{
+"en": "tusk of pig",
+"car": "kanēl",
+"pos": "n",
+"page": 30
+},
+{
+"en": "wealth",
+"car": "kanôlò",
+"pos": "n",
+"page": 30
+},
+{
+"en": "bud",
+"car": "kanöök",
+"pos": "n",
+"page": 30
+},
+{
+"en": "yoke for carrying objects",
+"car": "kaneūn",
+"pos": "n",
+"page": 30
+},
+{
+"en": "fixed paddle",
+"car": "kaneūt",
+"pos": "n",
+"page": 30
+},
+{
+"en": "northern",
+"car": "ka-pā",
+"pos": "adv",
+"page": 31
+},
+{
+"en": "to carry at one end of a yoke",
+"car": "ka-pōt",
+"pos": "v",
+"page": 31
+},
+{
+"en": "coffin",
+"car": "ka-sòng ku-pah",
+"pos": "n",
+"page": 31
+},
+{
+"en": "flying lizard",
+"car": "katamëṅ-hĕ",
+"pos": "n",
+"page": 31
+},
+{
+"en": "to assert with hand",
+"car": "katān",
+"pos": "v",
+"page": 31
+},
+{
+"en": "a kind of predatory mollusc",
+"car": "ka-yān",
+"pos": "n",
+"page": 32
+},
+{
+"en": "to eat meat",
+"car": "kā",
+"pos": "v",
+"page": 32
+},
+{
+"en": "fish",
+"car": "kāḵ",
+"pos": "n",
+"page": 32
+},
+{
+"en": "hen",
+"car": "kān ha-yööm",
+"pos": "n",
+"page": 32
+},
+{
+"en": "to bite",
+"car": "kap",
+"pos": "v",
+"page": 32
+},
+{
+"en": "turtle",
+"car": "kap",
+"pos": "n",
+"page": 33
+},
+{
+"en": "monitor lizard",
+"car": "kāv",
+"pos": "n",
+"page": 33
+},
+{
+"en": "to catch",
+"car": "kē",
+"pos": "v",
+"page": 33
+},
+{
+"en": "to lend for shorter period",
+"car": "kĕ-ĕ-kūö",
+"pos": "v",
+"page": 33
+},
+{
+"en": "to fight with pig",
+"car": "kĕ-ĕ nāng ha-ūn",
+"pos": "v",
+"page": 33
+},
+{
+"en": "to receive",
+"car": "kĕ-ĕ-ti",
+"pos": "v",
+"page": 34
+},
+{
+"en": "to borrow for longer period",
+"car": "kĕ-ĕ-ti höt-ṙeh",
+"pos": "v",
+"page": 34
+},
+{
+"en": "to shake hand",
+"car": "kĕ ēl ti",
+"pos": "v",
+"page": 34
+},
+{
+"en": "to lift volley ball with fore arms",
+"car": "kē nyām",
+"pos": "v",
+"page": 34
+},
+{
+"en": "arm",
+"car": "kël",
+"pos": "n",
+"page": 34
+},
+{
+"en": "to shake liquid",
+"car": "ki-chāv",
+"pos": "v",
+"page": 35
+},
+{
+"en": "to paddle with loose paddle",
+"car": "ki-chūt",
+"pos": "v",
+"page": 35
+},
+{
+"en": "feminine gender",
+"car": "ki-kānö",
+"pos": "adj",
+"page": 35
+},
+{
+"en": "masculine gender",
+"car": "ki-kōnyö",
+"pos": "adj",
+"page": 35
+},
+{
+"en": "to crush paper",
+"car": "ki-lūm-ha-nga",
+"pos": "v",
+"page": 35
+},
+{
+"en": "coconut husk",
+"car": "kil-tôch-ö",
+"pos": "n",
+"page": 35
+},
+{
+"en": "pig fighting",
+"car": "kinē-ĕ nāng ha-ūn",
+"pos": "n",
+"page": 36
+},
+{
+"en": "canoe launching festival",
+"car": "kinē-tĕn āp",
+"pos": "n",
+"page": 36
+},
+{
+"en": "initiation ceremony",
+"car": "kinē-tĕn-i kin-kānö",
+"pos": "n",
+"page": 36
+},
+{
+"en": "lungi for men",
+"car": "kin-fān",
+"pos": "n",
+"page": 36
+},
+{
+"en": "creek",
+"car": "kin-liv-höt",
+"pos": "n",
+"page": 37
+},
+{
+"en": "detaining cage for pigs",
+"car": "kin-lōngö ha-ūn",
+"pos": "n",
+"page": 37
+},
+{
+"en": "metal coconut scraper",
+"car": "kahin-lôngö kin-riök kuk",
+"pos": "n",
+"page": 37
+},
+{
+"en": "crushing plastic bottle",
+"car": "kin-röich",
+"pos": "n",
+"page": 37
+},
+{
+"en": "nail",
+"car": "kin-sôh",
+"pos": "n",
+"page": 38
+},
+{
+"en": "fishing net for shallow water",
+"car": "kin-val kāḵ",
+"pos": "n",
+"page": 38
+},
+{
+"en": "toddy tapping knife",
+"car": "kin-vëh",
+"pos": "n",
+"page": 38
+},
+{
+"en": "metal coconut scraper",
+"car": "kin-viöt kuk",
+"pos": "n",
+"page": 39
+},
+{
+"en": "fish poison",
+"car": "kin-yāv",
+"pos": "n",
+"page": 39
+},
+{
+"en": "anchor",
+"car": "ki-rāp",
+"pos": "n",
+"page": 39
+},
+{
+"en": "to crush plastic bottle",
+"car": "ki-röich",
+"pos": "v",
+"page": 39
+},
+{
+"en": "to walk",
+"car": "ki-röön",
+"pos": "v",
+"page": 39
+},
+{
+"en": "big",
+"car": "ki-rööng",
+"pos": "adj",
+"page": 39
+},
+{
+"en": "loin cloth",
+"car": "ki-sāt",
+"pos": "n",
+"page": 40
+},
+{
+"en": "sea shore crab",
+"car": "ki-tūlö",
+"pos": "n",
+"page": 40
+},
+{
+"en": "to shake tree or a branch there of",
+"car": "ki-yīn",
+"pos": "v",
+"page": 40
+},
+{
+"en": "big nail",
+"car": "kīny",
+"pos": "n",
+"page": 40
+},
+{
+"en": "cock",
+"car": "kōny ha-yööm",
+"pos": "n",
+"page": 40
+},
+{
+"en": "to pluck fruit or flower or leaf",
+"car": "köich",
+"pos": "v",
+"page": 41
+},
+{
+"en": "saliva",
+"car": "köh",
+"pos": "n",
+"page": 41
+},
+{
+"en": "to spit",
+"car": "kös-nyö-kūö-rĕ",
+"pos": "v",
+"page": 42
+},
+{
+"en": "sweetpotato",
+"car": "ku-chô-òṅ",
+"pos": "n",
+"page": 42
+},
+{
+"en": "thick",
+"car": "ku-fëi",
+"pos": "adj",
+"page": 42
+},
+{
+"en": "toward west",
+"car": "ku-hēt",
+"pos": "loc prep",
+"page": 42
+},
+{
+"en": "heel",
+"car": "ku-lôich röön",
+"pos": "n",
+"page": 42
+},
+{
+"en": "toward north",
+"car": "ku-löng",
+"pos": "loc prep",
+"page": 42
+},
+{
+"en": "pig fighter",
+"car": "kumĕ-ĕ nāng ha-ūn",
+"pos": "n",
+"page": 43
+},
+{
+"en": "rat",
+"car": "kumit",
+"pos": "n",
+"page": 43
+},
+{
+"en": "rain",
+"car": "kum-ṙāh",
+"pos": "n",
+"page": 43
+},
+{
+"en": "toddy tapper",
+"car": "kum-vëh",
+"pos": "n",
+"page": 43
+},
+{
+"en": "wooden coconut scrapper",
+"car": "kun-hiöṅl kuk",
+"pos": "n",
+"page": 43
+},
+{
+"en": "file",
+"car": "kun-hiöṅl vët",
+"pos": "n",
+"page": 44
+},
+{
+"en": "toward east",
+"car": "ku-nyī",
+"pos": "loc prep",
+"page": 44
+},
+{
+"en": "corpse",
+"car": "ku-pah",
+"pos": "n",
+"page": 44
+},
+{
+"en": "to plait",
+"car": "ku-pāt",
+"pos": "v",
+"page": 44
+},
+{
+"en": "boat",
+"car": "ku-pòk",
+"pos": "n",
+"page": 44
+},
+{
+"en": "to lick",
+"car": "ku-rāk",
+"pos": "v",
+"page": 44
+},
+{
+"en": "to kick with sides of foot",
+"car": "ku-rān",
+"pos": "v",
+"page": 45
+},
+{
+"en": "toward south",
+"car": "ku-tī",
+"pos": "loc prep",
+"page": 45
+},
+{
+"en": "to vomit",
+"car": "ku-vāv",
+"pos": "v",
+"page": 45
+},
+{
+"en": "to tap toddy",
+"car": "ku-vëh",
+"pos": "v",
+"page": 45
+},
+{
+"en": "multi-purpose basket",
+"car": "ku-vôkö",
+"pos": "n",
+"page": 45
+},
+{
+"en": "pandanus tree",
+"car": "ku-vöiny",
+"pos": "n",
+"page": 45
+},
+{
+"en": "sand",
+"car": "ku-yāyö",
+"pos": "n",
+"page": 46
+},
+{
+"en": "a kind of yam",
+"car": "kuö a-nīöp",
+"pos": "n",
+"page": 46
+},
+{
+"en": "daughter",
+"car": "kuön ki-kānö",
+"pos": "n",
+"page": 46
+},
+{
+"en": "son",
+"car": "kuön ki-kōnyö",
+"pos": "n",
+"page": 46
+},
+{
+"en": "orphan",
+"car": "kuön yōich",
+"pos": "n",
+"page": 47
+},
+{
+"en": "copra",
+"car": "kuk tö-ha-īngö",
+"pos": "n",
+"page": 47
+},
+{
+"en": "island",
+"car": "kun panām",
+"pos": "n",
+"page": 47
+},
+{
+"en": "toe",
+"car": "kun röön",
+"pos": "n",
+"page": 47
+},
+{
+"en": "thunder",
+"car": "kun ṙôkö",
+"pos": "n",
+"page": 47
+},
+{
+"en": "finger",
+"car": "kun tī",
+"pos": "n",
+"page": 47
+},
+{
+"en": "head",
+"car": "kui",
+"pos": "n",
+"page": 48
+},
+{
+"en": "cemetery",
+"car": "kui ku-pah",
+"pos": "n",
+"page": 48
+},
+{
+"en": "small",
+"car": "kūön-ö",
+"pos": "adj",
+"page": 48
+},
+{
+"en": "some (non.hu)",
+"car": "kūön-nĕn",
+"pos": "adj",
+"page": 48
+},
+{
+"en": "church",
+"car": "keu-röö-cha",
+"pos": "n",
+"page": 49
+},
+{
+"en": "to carry on shoulder",
+"car": "keun",
+"pos": "v",
+"page": 49
+},
+{
+"en": "to carry at both ends of a yoke",
+"car": "keun",
+"pos": "v",
+"page": 49
+},
+{
+"en": "to carry at the middle of a yoke",
+"car": "keun-hö-kūö-rĕ",
+"pos": "v",
+"page": 49
+},
+{
+"en": "to paddle with fixed paddle",
+"car": "keūt",
+"pos": "v",
+"page": 49
+},
+{
+"en": "hair",
+"car": "keūyö",
+"pos": "n",
+"page": 49
+},
+{
+"en": "bachelor",
+"car": "lamôk",
+"pos": "n",
+"page": 50
+},
+{
+"en": "skewer",
+"car": "lanāchö",
+"pos": "n",
+"page": 50
+},
+{
+"en": "right",
+"car": "la hāmö",
+"pos": "adj",
+"page": 50
+},
+{
+"en": "harpoon for pig hunting",
+"car": "lāk",
+"pos": "n",
+"page": 50
+},
+{
+"en": "tail",
+"car": "lam rit",
+"pos": "n",
+"page": 50
+},
+{
+"en": "breakage",
+"car": "li-köl",
+"pos": "n",
+"page": 51
+},
+{
+"en": "to break glass",
+"car": "li-kuk",
+"pos": "v",
+"page": 51
+},
+{
+"en": "ordinal numeral, third",
+"car": "linūöyö",
+"pos": "adj",
+"page": 51
+},
+{
+"en": "Mūö t,",
+"car": "linūöyö",
+"pos": "",
+"page": 51
+},
+{
+"en": "ankle",
+"car": "lin-köl-ngö kal-röön",
+"pos": "n",
+"page": 51
+},
+{
+"en": "wrist",
+"car": "lin-köl-ngö kël",
+"pos": "n",
+"page": 51
+},
+{
+"en": "bow",
+"car": "lin-reny",
+"pos": "n",
+"page": 51
+},
+{
+"en": "blue",
+"car": "li-ngū",
+"pos": "adj",
+"page": 52
+},
+{
+"en": "a kind of crab",
+"car": "li-peūng",
+"pos": "n",
+"page": 52
+},
+{
+"en": "tongue",
+"car": "li-köl li-tāk",
+"pos": "n",
+"page": 52
+},
+{
+"en": "south",
+"car": "lòh-ngö",
+"pos": "adv",
+"page": 52
+},
+{
+"en": "modern window",
+"car": "lök-höt ku-föt",
+"pos": "n",
+"page": 52
+},
+{
+"en": "to close door outward",
+"car": "löp-ngö-kūö",
+"pos": "v",
+"page": 53
+},
+{
+"en": "to open box",
+"car": "löp-nyö-kūö",
+"pos": "v",
+"page": 53
+},
+{
+"en": "to close box inward",
+"car": "löp-tö-kūö",
+"pos": "v",
+"page": 53
+},
+{
+"en": "a kind of crab",
+"car": "lum-rūm",
+"pos": "n",
+"page": 53
+},
+{
+"en": "cardinal numeral, thirty",
+"car": "luöi a-nāi",
+"pos": "n",
+"page": 53
+},
+{
+"en": "cardinal numeral, thirteen",
+"car": "luöi sīön",
+"pos": "n",
+"page": 53
+},
+{
+"en": "to scoop",
+"car": "lūlö",
+"pos": "v",
+"page": 54
+},
+{
+"en": "cardinal numeral, three",
+"car": "lūöi",
+"pos": "n",
+"page": 54
+},
+{
+"en": "to peel banana",
+"car": "leūich",
+"pos": "v",
+"page": 54
+},
+{
+"en": "interrupter",
+"car": "ma-a-sān-ngĕn",
+"pos": "n",
+"page": 54
+},
+{
+"en": "canoe racer",
+"car": "ma-a-sōl āp",
+"pos": "n",
+"page": 54
+},
+{
+"en": "five headed barbed spear",
+"car": "ma-āṅḵ",
+"pos": "n",
+"page": 54
+},
+{
+"en": "pillar for floor",
+"car": "ma-chööḵ-lö",
+"pos": "n",
+"page": 55
+},
+{
+"en": "a kind of predatory mollusc",
+"car": "ma-chööṅḵ",
+"pos": "n",
+"page": 55
+},
+{
+"en": "hunter",
+"car": "ma-ha-cheūḵ",
+"pos": "n",
+"page": 55
+},
+{
+"en": "student, learner",
+"car": "ma-ha-köp",
+"pos": "n",
+"page": 55
+},
+{
+"en": "teacher",
+"car": "ma-ha-köp-hö-ti",
+"pos": "n",
+"page": 55
+},
+{
+"en": "blood",
+"car": "mahām",
+"pos": "n",
+"page": 56
+},
+{
+"en": "sterile or barren pig",
+"car": "ma-hūṅ",
+"pos": "n",
+"page": 56
+},
+{
+"en": "wave",
+"car": "ma-hūṅvö",
+"pos": "n",
+"page": 56
+},
+{
+"en": "to play stick fight",
+"car": "ma-lāng",
+"pos": "v",
+"page": 56
+},
+{
+"en": "stick fighter",
+"car": "mama-lāng",
+"pos": "n",
+"page": 56
+},
+{
+"en": "last",
+"car": "manā-aṅ",
+"pos": "adj",
+"page": 56
+},
+{
+"en": "youngest sister",
+"car": "manā-ngö kanānö",
+"pos": "n",
+"page": 57
+},
+{
+"en": "youngest brother",
+"car": "panā-ngö ki-kōnyö",
+"pos": "n",
+"page": 57
+},
+{
+"en": "nostril",
+"car": "manē-ngö el mēh",
+"pos": "n",
+"page": 57
+},
+{
+"en": "yellow",
+"car": "manūl",
+"pos": "adj",
+"page": 57
+},
+{
+"en": "candle",
+"car": "ma-nyak",
+"pos": "n",
+"page": 58
+},
+{
+"en": "tall",
+"car": "ma-rô-lòng",
+"pos": "adj",
+"page": 58
+},
+{
+"en": "streaked lizard",
+"car": "ma-ṙôngö",
+"pos": "n",
+"page": 58
+},
+{
+"en": "eldest sister",
+"car": "ma-ṙöiny-lö kanānö",
+"pos": "n",
+"page": 58
+},
+{
+"en": "eldest brother",
+"car": "ma-ṙöiny-lö ki-kōnyö",
+"pos": "n",
+"page": 58
+},
+{
+"en": "spider conch shell",
+"car": "mat-vôt",
+"pos": "n",
+"page": 59
+},
+{
+"en": "divorced woman",
+"car": "ma-yūḵ ki-kānö",
+"pos": "n",
+"page": 59
+},
+{
+"en": "divorced man",
+"car": "ma-yūḵ ki-kōnyö",
+"pos": "n",
+"page": 59
+},
+{
+"en": "elderly person",
+"car": "mā",
+"pos": "n",
+"page": 59
+},
+{
+"en": "drinking water",
+"car": "mak tö-ôkö",
+"pos": "n",
+"page": 59
+},
+{
+"en": "eye",
+"car": "mat",
+"pos": "n",
+"page": 59
+},
+{
+"en": "sea",
+"car": "mai",
+"pos": "n",
+"page": 60
+},
+{
+"en": "you (sg), second person singular pronoun",
+"car": "mĕ-ĕṅ",
+"pos": "pron",
+"page": 60
+},
+{
+"en": "elder sister",
+"car": "mēm kanānö",
+"pos": "n",
+"page": 60
+},
+{
+"en": "elder brother",
+"car": "mēm ki-kōnyö",
+"pos": "n",
+"page": 60
+},
+{
+"en": "house lizard",
+"car": "mi-chākö",
+"pos": "n",
+"page": 61
+},
+{
+"en": "to sermonize",
+"car": "mi-kāh-tĕn",
+"pos": "v",
+"page": 61
+},
+{
+"en": "a kind of crab",
+"car": "mi-kōng",
+"pos": "n",
+"page": 61
+},
+{
+"en": "beak",
+"car": "minuh che-he chōn",
+"pos": "n",
+"page": 61
+},
+{
+"en": "tomb",
+"car": "min-kāh-ngö",
+"pos": "n",
+"page": 62
+},
+{
+"en": "sermon",
+"car": "min-kāh-tĕn",
+"pos": "n",
+"page": 62
+},
+{
+"en": "stick fight",
+"car": "min-lāngö",
+"pos": "n",
+"page": 62
+},
+{
+"en": "mosquito",
+"car": "mi-sôkö",
+"pos": "n",
+"page": 62
+},
+{
+"en": "hammer",
+"car": "mör tūl",
+"pos": "n",
+"page": 63
+},
+{
+"en": "sermonizer",
+"car": "mum-kāh-tĕn",
+"pos": "n",
+"page": 63
+},
+{
+"en": "they (dl), third person dual pronoun",
+"car": "nā",
+"pos": "pron",
+"page": 63
+},
+{
+"en": "you (dl), second person dual pronoun",
+"car": "nā-aṅ",
+"pos": "pron",
+"page": 64
+},
+{
+"en": "ear",
+"car": "nāng",
+"pos": "n",
+"page": 64
+},
+{
+"en": "outrigger",
+"car": "nāṙö",
+"pos": "n",
+"page": 64
+},
+{
+"en": "they (non.hu.pl), third person non-human plural pronoun",
+"car": "në",
+"pos": "pron",
+"page": 64
+},
+{
+"en": "cardinal numeral, two",
+"car": "nët",
+"pos": "n",
+"page": 64
+},
+{
+"en": "cardinal numeral, twenty",
+"car": "nët anāi",
+"pos": "n",
+"page": 64
+},
+{
+"en": "two (hu)",
+"car": "nët minū-hu",
+"pos": "adj",
+"page": 64
+},
+{
+"en": "two (non.hu)",
+"car": "nët nông",
+"pos": "adj",
+"page": 65
+},
+{
+"en": "cardinal numeral, twelve",
+"car": "nët sīön",
+"pos": "n",
+"page": 65
+},
+{
+"en": "hunger",
+"car": "neūkö",
+"pos": "n",
+"page": 65
+},
+{
+"en": "low tide",
+"car": "ngah",
+"pos": "n",
+"page": 65
+},
+{
+"en": "coconut shell for collecting toddy in the tree",
+"car": "ngan",
+"pos": "n",
+"page": 65
+},
+{
+"en": "red",
+"car": "ngāṅv",
+"pos": "adj",
+"page": 65
+},
+{
+"en": "it, third person singular non-human pronoun",
+"car": "ngih",
+"pos": "pron",
+"page": 66
+},
+{
+"en": "he or she, third person singular human pronoun",
+"car": "ngòh",
+"pos": "pron",
+"page": 66
+},
+{
+"en": "firewood",
+"car": "ngòh",
+"pos": "n",
+"page": 66
+},
+{
+"en": "carrier for the to be slaughtered pig",
+"car": "i-yööng ngööngö",
+"pos": "n",
+"page": 66
+},
+{
+"en": "to eat",
+"car": "nyā",
+"pos": "v",
+"page": 66
+},
+{
+"en": "child",
+"car": "nyīö",
+"pos": "n",
+"page": 67
+},
+{
+"en": "a kind of predatory mollusc",
+"car": "nyôṅt",
+"pos": "n",
+"page": 68
+},
+{
+"en": "plank",
+"car": "pa-lāng",
+"pos": "n",
+"page": 68
+},
+{
+"en": "garden",
+"car": "panô-òṅ",
+"pos": "n",
+"page": 68
+},
+{
+"en": "mallet",
+"car": "panông",
+"pos": "n",
+"page": 69
+},
+{
+"en": "high tide",
+"car": "pa-ṙūi",
+"pos": "n",
+"page": 69
+},
+{
+"en": "house",
+"car": "pa-tī",
+"pos": "n",
+"page": 69
+},
+{
+"en": "delivery house",
+"car": "pa-tī kam-yôḵ",
+"pos": "n",
+"page": 69
+},
+{
+"en": "the loose paddle",
+"car": "pa-yūh",
+"pos": "n",
+"page": 69
+},
+{
+"en": "address term for human masculine nouns",
+"car": "pā",
+"pos": "n",
+"page": 70
+},
+{
+"en": "small nail",
+"car": "pĕ-rēk",
+"pos": "n",
+"page": 70
+},
+{
+"en": "bottle",
+"car": "pi-lön",
+"pos": "n",
+"page": 70
+},
+{
+"en": "butterfly",
+"car": "pi-tīòng",
+"pos": "n",
+"page": 70
+},
+{
+"en": "wife",
+"car": "pīhö ki-kānö",
+"pos": "n",
+"page": 70
+},
+{
+"en": "husband",
+"car": "pīhö ki-kōnyö",
+"pos": "n",
+"page": 70
+},
+{
+"en": "address term for human feminine nouns",
+"car": "pō",
+"pos": "n",
+"page": 70
+},
+{
+"en": "much",
+"car": "pō-yĕn",
+"pos": "adj",
+"page": 71
+},
+{
+"en": "flower",
+"car": "pūl",
+"pos": "n",
+"page": 71
+},
+{
+"en": "morning",
+"car": "peu-heū",
+"pos": "adv",
+"page": 71
+},
+{
+"en": "to climb up hill",
+"car": "peūḵ-lö-rĕ",
+"pos": "v",
+"page": 71
+},
+{
+"en": "to climb down hill",
+"car": "peūḵ-tö-rĕ",
+"pos": "v",
+"page": 71
+},
+{
+"en": "to cry",
+"car": "peūiny",
+"pos": "v",
+"page": 71
+},
+{
+"en": "ordinal numeral, ever first",
+"car": "raneh",
+"pos": "adj",
+"page": 71
+},
+{
+"en": "a kind of crab",
+"car": "rāk ti-lī-i",
+"pos": "n",
+"page": 72
+},
+{
+"en": "pandanus root",
+"car": "rĕh ku-vööny",
+"pos": "n",
+"page": 72
+},
+{
+"en": "spinster",
+"car": "rēlö",
+"pos": "n",
+"page": 72
+},
+{
+"en": "leaf",
+"car": "rōi chōn",
+"pos": "n",
+"page": 72
+},
+{
+"en": "leaf of pandanus tree",
+"car": "rōi ku-vööny",
+"pos": "n",
+"page": 72
+},
+{
+"en": "leaf of areca tree",
+"car": "rōi ti-sā-a",
+"pos": "n",
+"page": 73
+},
+{
+"en": "long",
+"car": "rô-ta",
+"pos": "adj",
+"page": 73
+},
+{
+"en": "to cut into big pieces",
+"car": "rök",
+"pos": "v",
+"page": 73
+},
+{
+"en": "to kick with front of sole",
+"car": "röm",
+"pos": "v",
+"page": 73
+},
+{
+"en": "to assert with foot",
+"car": "röm-lö-rĕ",
+"pos": "v",
+"page": 73
+},
+{
+"en": "to kick with sole",
+"car": "röön",
+"pos": "v",
+"page": 74
+},
+{
+"en": "sea-shell",
+"car": "rūk",
+"pos": "n",
+"page": 74
+},
+{
+"en": "sea shore",
+"car": "rung ku-yāyö",
+"pos": "n",
+"page": 74
+},
+{
+"en": "saw",
+"car": "ṙanāt",
+"pos": "n",
+"page": 74
+},
+{
+"en": "youth",
+"car": "ṙālö",
+"pos": "n",
+"page": 74
+},
+{
+"en": "young girl",
+"car": "ṙālö ki-kānö",
+"pos": "n",
+"page": 75
+},
+{
+"en": "young boy",
+"car": "ṙālö ki-kōnyö",
+"pos": "n",
+"page": 75
+},
+{
+"en": "to cut into small pieces",
+"car": "ṙāt",
+"pos": "v",
+"page": 75
+},
+{
+"en": "crocodile",
+"car": "ṙēv",
+"pos": "n",
+"page": 75
+},
+{
+"en": "many (non.hu)",
+"car": "ṙōl nòng",
+"pos": "adj",
+"page": 75
+},
+{
+"en": "pandanus fruit",
+"car": "ṙòng ku-vööny",
+"pos": "n",
+"page": 75
+},
+{
+"en": "papaya",
+"car": "ṙòng sam-pēt",
+"pos": "n",
+"page": 76
+},
+{
+"en": "coconut",
+"car": "ṙòng tāòk-ö",
+"pos": "n",
+"page": 76
+},
+{
+"en": "areanut",
+"car": "ṙòng ti-sā-a",
+"pos": "n",
+"page": 76
+},
+{
+"en": "to pluck coconut",
+"car": "ṙôt kuk",
+"pos": "v",
+"page": 77
+},
+{
+"en": "black",
+"car": "sāh",
+"pos": "adj",
+"page": 77
+},
+{
+"en": "washer",
+"car": "samöichö",
+"pos": "n",
+"page": 77
+},
+{
+"en": "papaya tree",
+"car": "sam-pĕt",
+"pos": "n",
+"page": 77
+},
+{
+"en": "pickaxe",
+"car": "sanòk",
+"pos": "n",
+"page": 78
+},
+{
+"en": "line for cloth",
+"car": "saneūṙö",
+"pos": "n",
+"page": 78
+},
+{
+"en": "to become dark",
+"car": "sa-ngūl",
+"pos": "v",
+"page": 78
+},
+{
+"en": "cap for stick fight",
+"car": "sa-pīöv",
+"pos": "n",
+"page": 79
+},
+{
+"en": "bud for coconut",
+"car": "sēt",
+"pos": "n",
+"page": 79
+},
+{
+"en": "honey",
+"car": "sēt māk",
+"pos": "n",
+"page": 79
+},
+{
+"en": "short",
+"car": "sëny",
+"pos": "adj",
+"page": 79
+},
+{
+"en": "a kind of tuber",
+"car": "sine-mĕn",
+"pos": "n",
+"page": 80
+},
+{
+"en": "washing",
+"car": "sinöich-ö",
+"pos": "n",
+"page": 80
+},
+{
+"en": "darkness",
+"car": "sin-ngūl-ö",
+"pos": "n",
+"page": 80
+},
+{
+"en": "line for coconut",
+"car": "sin-pāk-ö",
+"pos": "n",
+"page": 80
+},
+{
+"en": "stove",
+"car": "sin-pāi",
+"pos": "n",
+"page": 80
+},
+{
+"en": "bigger turbo shell",
+"car": "si-pī",
+"pos": "n",
+"page": 81
+},
+{
+"en": "Satan",
+"car": "sī-ö",
+"pos": "n",
+"page": 81
+},
+{
+"en": "festival cap",
+"car": "sīn",
+"pos": "n",
+"page": 81
+},
+{
+"en": "to peck",
+"car": "sôk",
+"pos": "v",
+"page": 81
+},
+{
+"en": "excreta",
+"car": "sôḵ",
+"pos": "n",
+"page": 81
+},
+{
+"en": "storage for farm products",
+"car": "sök",
+"pos": "n",
+"page": 81
+},
+{
+"en": "to stand",
+"car": "sök-lö-rĕ",
+"pos": "v",
+"page": 82
+},
+{
+"en": "cardinal numeral, ten",
+"car": "söm",
+"pos": "n",
+"page": 82
+},
+{
+"en": "to wash",
+"car": "söich",
+"pos": "v",
+"page": 83
+},
+{
+"en": "to cook meat items in water",
+"car": "sum",
+"pos": "v",
+"page": 83
+},
+{
+"en": "western",
+"car": "sūng",
+"pos": "adv",
+"page": 83
+},
+{
+"en": "to kick with front of foot",
+"car": "sut",
+"pos": "v",
+"page": 83
+},
+{
+"en": "cooking stand",
+"car": "ta-chök-lö",
+"pos": "n",
+"page": 83
+},
+{
+"en": "widow",
+"car": "ta-fiösö ki-kānö",
+"pos": "n",
+"page": 83
+},
+{
+"en": "widower",
+"car": "ta-fiösi ki-kōnyö",
+"pos": "n",
+"page": 84
+},
+{
+"en": "Nicobarese cot",
+"car": "ta-hāk-lö",
+"pos": "n",
+"page": 84
+},
+{
+"en": "to become low tide",
+"car": "ta-höt",
+"pos": "v",
+"page": 84
+},
+{
+"en": "the past time of today",
+"car": "ta-heūi",
+"pos": "adv",
+"page": 84
+},
+{
+"en": "chameleon",
+"car": "ta-kūṅang",
+"pos": "n",
+"page": 84
+},
+{
+"en": "to join coconuts in pair",
+"car": "ta-lëp",
+"pos": "v",
+"page": 84
+},
+{
+"en": "a kind of Nicobarese house",
+"car": "ta-līkö",
+"pos": "n",
+"page": 85
+},
+{
+"en": "road",
+"car": "ta-löökö",
+"pos": "n",
+"page": 85
+},
+{
+"en": "fishing basket",
+"car": "ta-mātu",
+"pos": "n",
+"page": 85
+},
+{
+"en": "person who peels coconut",
+"car": "tamôich-ö",
+"pos": "n",
+"page": 85
+},
+{
+"en": "fire",
+"car": "tameūiyö",
+"pos": "n",
+"page": 85
+},
+{
+"en": "earthern pot",
+"car": "ta-nīöyö",
+"pos": "n",
+"page": 85
+},
+{
+"en": "bridge",
+"car": "ta-nūönö",
+"pos": "n",
+"page": 86
+},
+{
+"en": "star",
+"car": "taneusö māt",
+"pos": "n",
+"page": 86
+},
+{
+"en": "banana",
+"car": "ta-nyūk-ngö",
+"pos": "n",
+"page": 86
+},
+{
+"en": "aluminum vessel",
+"car": "ta-pē lī",
+"pos": "n",
+"page": 86
+},
+{
+"en": "short-legged frog",
+"car": "ta-rôṅt",
+"pos": "n",
+"page": 86
+},
+{
+"en": "long-legged frog",
+"car": "ta-rôṅt chāl",
+"pos": "n",
+"page": 86
+},
+{
+"en": "to become high tide",
+"car": "ta-ṙöich",
+"pos": "v",
+"page": 87
+},
+{
+"en": "cloud",
+"car": "ta-ṙūl",
+"pos": "n",
+"page": 87
+},
+{
+"en": "agricultural land",
+"car": "ta-ṙeūḵ",
+"pos": "n",
+"page": 87
+},
+{
+"en": "rainbow",
+"car": "ta-sēkö",
+"pos": "n",
+"page": 87
+},
+{
+"en": "left",
+"car": "ta-vēḵ",
+"pos": "adj",
+"page": 87
+},
+{
+"en": "coconut oil",
+"car": "ta-vī-i",
+"pos": "n",
+"page": 87
+},
+{
+"en": "sun",
+"car": "ta-vūöi",
+"pos": "n",
+"page": 88
+},
+{
+"en": "to cut into pieces",
+"car": "tal",
+"pos": "v",
+"page": 88
+},
+{
+"en": "a kind of predatory mollusc",
+"car": "tam chāh",
+"pos": "n",
+"page": 88
+},
+{
+"en": "tuna fish",
+"car": "tām pōl",
+"pos": "n",
+"page": 88
+},
+{
+"en": "to catch ball",
+"car": "tāi",
+"pos": "v",
+"page": 89
+},
+{
+"en": "coconut tree",
+"car": "tāòk-ö",
+"pos": "n",
+"page": 89
+},
+{
+"en": "the non-Nicobarese person of Indian nativity",
+"car": "tāṅòny",
+"pos": "n",
+"page": 89
+},
+{
+"en": "God",
+"car": "Tēv",
+"pos": "n",
+"page": 89
+},
+{
+"en": "to sing",
+"car": "ti-kök-ṙô-rĕ",
+"pos": "v",
+"page": 89
+},
+{
+"en": "to boil",
+"car": "ti-līḵ",
+"pos": "v",
+"page": 89
+},
+{
+"en": "mud",
+"car": "ti-lin",
+"pos": "n",
+"page": 89
+},
+{
+"en": "song",
+"car": "tin-köökö",
+"pos": "n",
+"page": 89
+},
+{
+"en": "fish basket",
+"car": "tin-keūnö",
+"pos": "n",
+"page": 90
+},
+{
+"en": "spectacles",
+"car": "tin-mēl māt",
+"pos": "n",
+"page": 90
+},
+{
+"en": "the bud for toddy tapping",
+"car": "ti-ṙūöt",
+"pos": "n",
+"page": 90
+},
+{
+"en": "to jump",
+"car": "ti-sôk",
+"pos": "v",
+"page": 90
+},
+{
+"en": "to peel coconut",
+"car": "tôich",
+"pos": "v",
+"page": 90
+},
+{
+"en": "white",
+"car": "tö-i-sōh",
+"pos": "adj",
+"page": 90
+},
+{
+"en": "human being of thin size",
+"car": "tö-chëṅn",
+"pos": "pcpl n",
+"page": 90
+},
+{
+"en": "rough sea",
+"car": "tö-chōch māi",
+"pos": "n",
+"page": 91
+},
+{
+"en": "pained animate being",
+"car": "tö-chök",
+"pos": "pcpl n",
+"page": 91
+},
+{
+"en": "non-human object of lesser height",
+"car": "tö-cheū-eu-lòng",
+"pos": "pcpl n",
+"page": 91
+},
+{
+"en": "noun of less length",
+"car": "tö-cheū-ta",
+"pos": "pcpl n",
+"page": 91
+},
+{
+"en": "hunted animal",
+"car": "tö-ha-cheūḵ",
+"pos": "pcpl n",
+"page": 91
+},
+{
+"en": "bride",
+"car": "tö-ha-pīhö ki-kānö",
+"pos": "pcpl n",
+"page": 91
+},
+{
+"en": "bridegroom",
+"car": "tö-ha-pīhö ki-kōnyö",
+"pos": "pcpl n",
+"page": 92
+},
+{
+"en": "pet pig",
+"car": "tö-ha-rūkö ha-ūn",
+"pos": "pcpl n",
+"page": 92
+},
+{
+"en": "giant taro",
+"car": "tö-hā-ngĕn",
+"pos": "n",
+"page": 92
+},
+{
+"en": "river",
+"car": "tö-hëm mak",
+"pos": "n",
+"page": 92
+},
+{
+"en": "thin object (non.hu)",
+"car": "tö-hööi",
+"pos": "pcpl n",
+"page": 92
+},
+{
+"en": "pan basket",
+"car": "tö-ka-ëpö",
+"pos": "n",
+"page": 93
+},
+{
+"en": "trough",
+"car": "tö-ka-chāvö",
+"pos": "n",
+"page": 93
+},
+{
+"en": "strong person or object",
+"car": "tö-ka-lēḵ",
+"pos": "pcpl n",
+"page": 93
+},
+{
+"en": "jack fruit",
+"car": "tö-ka-vôkö",
+"pos": "n",
+"page": 93
+},
+{
+"en": "a kind of yam",
+"car": "tö-kinīö-öṅ",
+"pos": "n",
+"page": 93
+},
+{
+"en": "non-human object of bigger size",
+"car": "tö-ki-rööng",
+"pos": "pcpl n",
+"page": 94
+},
+{
+"en": "tidal wave",
+"car": "tö-ki-rööng ma-hūṅvö",
+"pos": "n",
+"page": 94
+},
+{
+"en": "kingshell",
+"car": "tö-ki-rööng rūk",
+"pos": "n",
+"page": 94
+},
+{
+"en": "wealthy person",
+"car": "tö-kô-lò",
+"pos": "pcpl n",
+"page": 94
+},
+{
+"en": "aged human being",
+"car": "tö-köiny",
+"pos": "n",
+"page": 95
+},
+{
+"en": "thick object (non.hu)",
+"car": "tö-ku-fëi",
+"pos": "pcpl n",
+"page": 95
+},
+{
+"en": "garden lizard",
+"car": "tö-ku-lôk",
+"pos": "n",
+"page": 95
+},
+{
+"en": "tortoise",
+"car": "tö-ku-röp",
+"pos": "n",
+"page": 95
+},
+{
+"en": "object of smaller size",
+"car": "tö-kūönö",
+"pos": "pcpl n",
+"page": 95
+},
+{
+"en": "object in blue colour",
+"car": "tö-li-ngū",
+"pos": "pcpl n",
+"page": 96
+},
+{
+"en": "good",
+"car": "tö-löökö",
+"pos": "adj",
+"page": 96
+},
+{
+"en": "object in yellow colour",
+"car": "tö-manūl",
+"pos": "pcpl n",
+"page": 96
+},
+{
+"en": "object of greater height",
+"car": "tö-ma-rô-lòng",
+"pos": "pcpl n",
+"page": 96
+},
+{
+"en": "noun of greater length",
+"car": "tö-ma-rô-ta",
+"pos": "pcpl n",
+"page": 96
+},
+{
+"en": "witch doctor",
+"car": "tö-mi-lūönö",
+"pos": "n",
+"page": 97
+},
+{
+"en": "present and future time of today",
+"car": "tö-nga-mūh",
+"pos": "adv",
+"page": 97
+},
+{
+"en": "noun in red colour",
+"car": "tö-ngāṅv",
+"pos": "pcpl n",
+"page": 97
+},
+{
+"en": "tied coconut leaf",
+"car": "tö-nyūkö",
+"pos": "n",
+"page": 97
+},
+{
+"en": "object in black colour",
+"car": "tö-sāh",
+"pos": "pcpl n",
+"page": 97
+},
+{
+"en": "human being of lesser height",
+"car": "tö-sëny",
+"pos": "pcpl n",
+"page": 97
+},
+{
+"en": "weak",
+"car": "töt ka-lēḵ-ĕn",
+"pos": "adj",
+"page": 98
+},
+{
+"en": "sterile man or barren woman",
+"car": "töt mi-kūön-lö",
+"pos": "n",
+"page": 99
+},
+{
+"en": "new",
+"car": "tu-föm-ngö-rĕ",
+"pos": "adj",
+"page": 99
+},
+{
+"en": "python",
+"car": "tu-lān",
+"pos": "n",
+"page": 99
+},
+{
+"en": "singer",
+"car": "tumi-köök-ṙô-rĕ",
+"pos": "n",
+"page": 99
+},
+{
+"en": "soil",
+"car": "tum-lāt",
+"pos": "n",
+"page": 99
+},
+{
+"en": "to plant",
+"car": "teūich",
+"pos": "v",
+"page": 100
+},
+{
+"en": "to pluck plant",
+"car": "teūk",
+"pos": "v",
+"page": 100
+},
+{
+"en": "yesterday",
+"car": "va-hë",
+"pos": "adv",
+"page": 100
+},
+{
+"en": "fear",
+"car": "vanöörö",
+"pos": "n",
+"page": 100
+},
+{
+"en": "sweat",
+"car": "vāng",
+"pos": "n",
+"page": 100
+},
+{
+"en": "single headed spear",
+"car": "veny",
+"pos": "n",
+"page": 100
+},
+{
+"en": "to read",
+"car": "vë-ĕ-kūö līpö-rĕ",
+"pos": "v",
+"page": 101
+},
+{
+"en": "to pray",
+"car": "vë-ĕ-kūö Tēv",
+"pos": "v",
+"page": 101
+},
+{
+"en": "prayer",
+"car": "vinë-ĕ-kūö Tēv",
+"pos": "n",
+"page": 101
+},
+{
+"en": "to bathe",
+"car": "vōk",
+"pos": "v",
+"page": 101
+},
+{
+"en": "to fear",
+"car": "vöö",
+"pos": "v",
+"page": 102
+},
+{
+"en": "fishing hook",
+"car": "vöök",
+"pos": "n",
+"page": 102
+},
+{
+"en": "single headed barbed spear",
+"car": "vöi",
+"pos": "n",
+"page": 102
+},
+{
+"en": "to singe",
+"car": "vūp",
+"pos": "v",
+"page": 103
+},
+{
+"en": "trochus shell",
+"car": "veūl",
+"pos": "n",
+"page": 103
+},
+{
+"en": "Mūö t,",
+"car": "vēl",
+"pos": "",
+"page": 103
+},
+{
+"en": "light",
+"car": "yanāngö",
+"pos": "n",
+"page": 103
+},
+{
+"en": "tobacco leaf",
+"car": "yāṅng",
+"pos": "n",
+"page": 103
+},
+{
+"en": "to come",
+"car": "yih",
+"pos": "v",
+"page": 103
+},
+{
+"en": "you (pl), second person plural pronoun",
+"car": "yīö",
+"pos": "pron",
+"page": 103
+},
+{
+"en": "grand daughter",
+"car": "yōm kuön ki-kānö",
+"pos": "n",
+"page": 104
+},
+{
+"en": "grand son",
+"car": "yōm kuön ki-kōnyö",
+"pos": "n",
+"page": 104
+},
+{
+"en": "grand mother",
+"car": "yōm yööng ki-kānö",
+"pos": "n",
+"page": 104
+},
+{
+"en": "grand father",
+"car": "yōm yööng ki-kōnyö",
+"pos": "n",
+"page": 104
+},
+{
+"en": "to climb up ladder",
+"car": "yôh-lö",
+"pos": "v",
+"page": 104
+},
+{
+"en": "to climb down ladder",
+"car": "yôh-ti",
+"pos": "v",
+"page": 105
+},
+{
+"en": "to climb up tree",
+"car": "yôn-lö",
+"pos": "v",
+"page": 105
+},
+{
+"en": "to climb down tree",
+"car": "yôn-ti",
+"pos": "v",
+"page": 105
+},
+{
+"en": "to swim",
+"car": "yöö",
+"pos": "v",
+"page": 105
+},
+{
+"en": "mother, female parent",
+"car": "yööng ki-kānö",
+"pos": "n",
+"page": 105
+},
+{
+"en": "father, male parent",
+"car": "yööng ki-kōnyö",
+"pos": "n",
+"page": 105
+}
+]
+}

@@ -1,22 +1,11 @@
-import { useState } from "react";
-import { NavLink, Outlet, useLocation } from "react-router-dom";
-import {
-  Archive,
-  BarChart3,
-  ClipboardList,
-  Cpu,
-  GraduationCap,
-  LayoutDashboard,
-  Megaphone,
-  SlidersHorizontal,
-  Store,
-  WifiOff,
-  X,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { ChevronLeft, Cpu, SlidersHorizontal, WifiOff, X } from "lucide-react";
 import { getModelConfig, getModelMode } from "../lib/model/client";
 import { ISLAND_LABELS } from "../lib/db/index";
 import type { Island, Locale, UserRole } from "../lib/model/types";
 import { useSettings } from "./SettingsContext";
+import { USE_CASES, rememberUseCase, useCaseForPath } from "../lib/usecases";
 
 const ROLE_LABELS: Record<UserRole, string> = {
   field_worker: "Field worker (CHO / ANM)",
@@ -35,14 +24,18 @@ export function Layout() {
 
   const modelMode = getModelMode();
   const modelConfig = getModelConfig();
-  const isIntakeActive =
-    location.pathname === "/" || location.pathname === "/intake";
+  const navigate = useNavigate();
+  const currentTask = useCaseForPath(location.pathname);
+
+  useEffect(() => {
+    if (currentTask) rememberUseCase(currentTask.id);
+  }, [currentTask]);
 
   return (
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header-inner">
-          <NavLink to="/intake" className="brand-link" aria-label="Tribal OS home">
+          <NavLink to="/" className="brand-link" aria-label="Tribal OS, all tasks">
             <span className="brand-icon" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
                 <rect x="1" y="1" width="5" height="5" rx="1" />
@@ -56,18 +49,6 @@ export function Layout() {
 
           <div className="header-status-group">
             <span
-              className="chip chip-neutral"
-              title={
-                modelMode === "local"
-                  ? `Local endpoint: ${modelConfig.url} (${modelConfig.name})`
-                  : "In-browser mock meaning extractor"
-              }
-            >
-              <Cpu size={12} strokeWidth={1.5} aria-hidden="true" />
-              Model: {modelMode}
-            </span>
-
-            <span
               className={`chip ${isOffline ? "chip-low" : "chip-neutral"}`}
               role="status"
               aria-live="polite"
@@ -78,7 +59,7 @@ export function Layout() {
                 }`}
                 aria-hidden="true"
               />
-              {isOffline ? "Offline" : "Online"}
+              {isOffline ? "Offline, still working" : "Ready offline"}
             </span>
 
             <button
@@ -113,7 +94,7 @@ export function Layout() {
           <div id="settings-panel" className="settings-drawer">
             <div className="settings-drawer-inner">
               <div className="settings-header">
-                <span className="t-mono-12uc">Field context settings (saved offline)</span>
+                <span className="t-mono-12uc">Your location and role</span>
                 <button
                   type="button"
                   className="btn btn-xs btn-secondary"
@@ -174,7 +155,7 @@ export function Layout() {
                 </label>
 
                 <label className="field">
-                  <span className="field-label">Locale (Speech / Input)</span>
+                  <span className="field-label">Language you write in</span>
                   <select
                     className="select select-sm"
                     value={settings.locale}
@@ -184,87 +165,54 @@ export function Layout() {
                   >
                     <option value="en">English (en-IN)</option>
                     <option value="hi">Hindi (hi-IN)</option>
-                    <option value="ncb">Nicobarese (ncb → EN)</option>
+                    <option value="ncb">Nicobarese</option>
                   </select>
                 </label>
+              </div>
+
+              <div className="settings-demo-row">
+                <span className="field-label">Demo controls</span>
+              <span
+                className="chip chip-neutral"
+                title={
+                  modelMode === "local"
+                    ? `Local endpoint: ${modelConfig.url} (${modelConfig.name})`
+                    : "In-browser mock meaning extractor"
+                }
+              >
+                <Cpu size={12} strokeWidth={1.5} aria-hidden="true" />
+                Model: {modelMode}
+              </span>
+
               </div>
             </div>
           </div>
         )}
 
-        <nav className="app-nav" aria-label="Primary navigation">
-          <div className="app-nav-inner">
-            <NavLink
-              to="/intake"
-              className={`tab nav-tab ${
-                isIntakeActive ? "tab-selected" : "tab-default"
-              }`}
-            >
-              <ClipboardList size={16} strokeWidth={1.5} aria-hidden="true" />
-              Intake
-            </NavLink>
-
-            <NavLink
-              to="/announcer"
-              className={({ isActive }) =>
-                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
-              }
-            >
-              <Megaphone size={16} strokeWidth={1.5} aria-hidden="true" />
-              Announcer
-            </NavLink>
-
-            <NavLink
-              to="/archive"
-              className={({ isActive }) =>
-                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
-              }
-            >
-              <Archive size={16} strokeWidth={1.5} aria-hidden="true" />
-              Archive
-            </NavLink>
-
-            <NavLink
-              to="/learn"
-              className={({ isActive }) =>
-                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
-              }
-            >
-              <GraduationCap size={16} strokeWidth={1.5} aria-hidden="true" />
-              Learn
-            </NavLink>
-
-            <NavLink
-              to="/marketplace"
-              className={({ isActive }) =>
-                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
-              }
-            >
-              <Store size={16} strokeWidth={1.5} aria-hidden="true" />
-              Market
-            </NavLink>
-
-            <NavLink
-              to="/dashboard"
-              className={({ isActive }) =>
-                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
-              }
-            >
-              <LayoutDashboard size={16} strokeWidth={1.5} aria-hidden="true" />
-              Dashboard
-            </NavLink>
-
-            <NavLink
-              to="/eval"
-              className={({ isActive }) =>
-                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
-              }
-            >
-              <BarChart3 size={16} strokeWidth={1.5} aria-hidden="true" />
-              Eval
-            </NavLink>
+        {currentTask && (
+          <div className="task-bar">
+            <div className="task-bar-inner">
+              <NavLink to="/" className="task-back">
+                <ChevronLeft size={18} strokeWidth={1.8} aria-hidden="true" />
+                All tasks
+              </NavLink>
+              <label className="task-switch">
+                <span className="visually-hidden">Switch task</span>
+                <select
+                  className="select task-switch-select"
+                  value={currentTask.path}
+                  onChange={(e) => navigate(e.target.value)}
+                >
+                  {USE_CASES.map((u) => (
+                    <option key={u.id} value={u.path}>
+                      {u.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
-        </nav>
+        )}
       </header>
 
       <main className="app-main">
@@ -274,8 +222,8 @@ export function Layout() {
       <footer className="app-footer">
         <div className="app-footer-inner">
           <span className="t-sans-12">
-            Demo. Not a medical device. Not official early warning. Synthetic or
-            published stand-in data only.
+            Practice version. Not a medical device and not an official warning
+            system. All data shown is made up or from published sources.
           </span>
           <span className="t-mono-12uc">Nicobar Islands · Offline-first</span>
         </div>

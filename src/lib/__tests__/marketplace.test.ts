@@ -7,6 +7,7 @@ import {
   INFRASTRUCTURE_PILLARS,
   PAYOUT_SPLIT,
   validatePatrCompliance,
+  resolveMarketplaceImage,
 } from "../marketplace/helpers";
 import type { MarketplaceListing, MarketplaceOrder } from "../model/types";
 
@@ -113,7 +114,7 @@ describe("Infrastructure Totals & Seed Catalog Integrity", () => {
     for (const item of demoCatalog as MarketplaceListing[]) {
       expect(item.isDemo).toBe(true);
       expect(item.id).toMatch(/^mkt_/);
-      expect(item.imageUrl).toMatch(/^\/images\/marketplace\/.+\.png$/);
+      expect(item.imageUrl).toMatch(/^\/images\/marketplace\/.+\.jpg$/);
       expect(item.title.length).toBeGreaterThan(5);
       expect(["nicobarese", "karen"]).toContain(item.community);
       expect(["Car Nicobar Hub", "Port Blair Hub"]).toContain(item.hub);
@@ -189,5 +190,20 @@ describe("Infrastructure Totals & Seed Catalog Integrity", () => {
     expect(totals.totalPoolInr).toBe(100000 + 720 + 143);
     expect(totals.byPillar.solar_microgrids).toBe(25000 + 720);
     expect(totals.byPillar.cold_storage).toBe(25000 + 143);
+  });
+});
+
+describe("Marketplace image addresses", () => {
+  it("maps a saved .png address to the bundled .jpg", () => {
+    expect(resolveMarketplaceImage("/images/marketplace/hodi-canoe.png")).toBe(
+      "/images/marketplace/hodi-canoe.jpg"
+    );
+  });
+  it("leaves other addresses alone", () => {
+    expect(resolveMarketplaceImage("/images/marketplace/hodi-canoe.jpg")).toBe(
+      "/images/marketplace/hodi-canoe.jpg"
+    );
+    expect(resolveMarketplaceImage("https://example.org/a.png")).toBe("https://example.org/a.png");
+    expect(resolveMarketplaceImage(undefined)).toBeUndefined();
   });
 });

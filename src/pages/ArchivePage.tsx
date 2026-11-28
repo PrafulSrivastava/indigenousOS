@@ -46,17 +46,17 @@ const STANDIN_DEMO_UTTERANCE =
 const TIER_OPTIONS: { value: ConsentTier; label: string; description: string }[] = [
   {
     value: "public",
-    label: "Public",
+    label: "Everyone",
     description: "May be shared openly with attribution (demo only).",
   },
   {
     value: "community",
-    label: "Community",
+    label: "Our community only",
     description: "Default tier — visible within council-approved community access.",
   },
   {
     value: "restricted",
-    label: "Restricted",
+    label: "Council only",
     description: "Council-restricted access; required default when restricted cues appear.",
   },
 ];
@@ -411,7 +411,7 @@ export function ArchivePage() {
       >
         <AlertTriangle size={18} strokeWidth={1.5} style={{ flexShrink: 0 }} />
         <span className="t-display-14m">
-          Hackathon demo uses synthetic or published stand-in material only.
+          Practice version. Everything here is made up or from published sources.
         </span>
       </div>
 
@@ -430,10 +430,10 @@ export function ArchivePage() {
             className="t-mono-12uc"
             style={{ color: "var(--text-muted)", display: "block", marginBottom: "0.35rem" }}
           >
-            Screen 3 · Council-Governed Repository
+            Community knowledge, kept on this device
           </span>
           <h1 className="t-display-32" style={{ margin: 0 }}>
-            Knowledge Archive
+            Save a remedy, recipe or practice
           </h1>
           <p
             className="t-sans-14"
@@ -449,7 +449,7 @@ export function ArchivePage() {
           onClick={handleOpenNewComposer}
         >
           <Plus size={16} strokeWidth={1.5} />
-          New archive entry
+          Add a practice
         </button>
       </div>
 
@@ -514,7 +514,7 @@ export function ArchivePage() {
               <BookOpen size={20} strokeWidth={1.5} />
               <h2 className="t-display-20" style={{ margin: 0 }}>
                 {extractedCard
-                  ? "Review Extracted Card & Consent Tag"
+                  ? "Check the details and who may see it"
                   : "New Archive Entry"}
               </h2>
             </div>
@@ -539,7 +539,7 @@ export function ArchivePage() {
                   [
                     { value: "en", label: "English" },
                     { value: "hi", label: "Hindi" },
-                    { value: "ncb", label: "Nicobarese (ncb → EN)" },
+                    { value: "ncb", label: "Nicobarese" },
                   ] as { value: Locale; label: string }[]
                 ).map((lang) => (
                   <button
@@ -826,7 +826,7 @@ export function ArchivePage() {
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                   <ShieldAlert size={18} strokeWidth={1.5} />
                   <h3 className="t-sans-16uc" style={{ margin: 0 }}>
-                    Mandatory Consent Tag
+                    Who may see this? (required)
                   </h3>
                 </div>
 
@@ -851,7 +851,7 @@ export function ArchivePage() {
 
                 {/* Consent Tier Selector */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                  <span className="t-sans-12uc">Access tier *</span>
+                  <span className="t-sans-12uc">Who may see this? *</span>
                   <div
                     style={{
                       display: "grid",
@@ -1188,10 +1188,10 @@ export function ArchivePage() {
               color: "var(--text-default)",
             }}
           >
-            <option value="all">All tiers</option>
-            <option value="public">Public</option>
-            <option value="community">Community</option>
-            <option value="restricted">Restricted</option>
+            <option value="all">Anyone may see</option>
+            <option value="public">Everyone</option>
+            <option value="community">Our community only</option>
+            <option value="restricted">Council only</option>
           </select>
 
           <select
@@ -1234,7 +1234,7 @@ export function ArchivePage() {
           }}
         >
           <p className="t-sans-14" style={{ margin: 0, color: "var(--text-muted)" }}>
-            No archive entries saved yet. Use &ldquo;New archive entry&rdquo; above or send a
+            Nothing saved yet. Use &ldquo;Add a practice&rdquo; above or send a
             knowledge practice from the Intake screen.
           </p>
           <button
@@ -1243,12 +1243,12 @@ export function ArchivePage() {
             onClick={handleOpenNewComposer}
           >
             <Plus size={16} strokeWidth={1.5} />
-            Create first demo entry
+            Add an example practice
           </button>
         </div>
       ) : filteredEntries.length === 0 ? (
         <div className="card t-sans-14" style={{ color: "var(--text-muted)" }}>
-          No archive entries match your current search or filter criteria.
+          Nothing matches your search. Try fewer words or another filter.
         </div>
       ) : (
         <div
@@ -1481,7 +1481,7 @@ export function ArchivePage() {
                   gap: "0.45rem",
                 }}
               >
-                <span className="t-sans-12uc">Consent Tag</span>
+                <span className="t-sans-12uc">Who may see this</span>
                 <div className="t-sans-14">
                   <strong>Tier:</strong> {selectedEntry.consent.tier}
                 </div>
@@ -1503,7 +1503,7 @@ export function ArchivePage() {
                     className="t-sans-14"
                     style={{ color: "var(--status-critical-text)" }}
                   >
-                    <strong>Restricted-tier override reason:</strong>{" "}
+                    <strong>Why this is council only:</strong>{" "}
                     {selectedEntry.consent.overrideReason}
                   </div>
                 )}

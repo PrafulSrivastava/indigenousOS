@@ -120,9 +120,9 @@ const INTENT_LABELS: Record<Intent, string> = {
 };
 
 const DIRECTION_TABS: { value: Direction; label: string }[] = [
-  { value: "to_mainland", label: "To mainland" },
-  { value: "to_tribe", label: "To tribe" },
-  { value: "archive", label: "Archive" },
+  { value: "to_mainland", label: "To clinic" },
+  { value: "to_tribe", label: "To village" },
+  { value: "archive", label: "Save a practice" },
 ];
 
 const FIRST_AID_PROTOCOLS = [
@@ -147,11 +147,46 @@ interface EditablePracticeState {
   preparation: string;
 }
 
-export function IntakePage() {
+interface IntakePageProps {
+  /** When set, this screen serves a single use case and the direction cannot be changed. */
+  fixedDirection?: Direction;
+}
+
+const FLOW_COPY: Record<
+  Direction,
+  { title: string; subtitle: string; label: string; placeholder: string; action: string; example: string }
+> = {
+  to_mainland: {
+    title: "Report an illness or injury",
+    subtitle: "Write what the person said. The app checks it on this device and shows what to do.",
+    label: "What did the person say?",
+    placeholder: "Type what the person said, in English or Hindi",
+    action: "Check this report",
+    example: "Use an example report",
+  },
+  to_tribe: {
+    title: "Pass on an official notice",
+    subtitle: "Paste the notice or warning. The app pulls out the place, the date and what people must do.",
+    label: "What does the notice say?",
+    placeholder: "Paste or type the notice, in English or Hindi",
+    action: "Read this notice",
+    example: "Use an example notice",
+  },
+  archive: {
+    title: "Save a remedy, recipe or practice",
+    subtitle: "Write what was shared. Nothing is saved without the owner's permission.",
+    label: "What was shared?",
+    placeholder: "Type what was shared, in English or Hindi",
+    action: "Check this practice",
+    example: "Use an example practice",
+  },
+};
+
+export function IntakePage({ fixedDirection }: IntakePageProps = {}) {
   const navigate = useNavigate();
   const { settings, updateSettings, isOffline } = useSettings();
 
-  const [direction, setDirection] = useState<Direction>("to_mainland");
+  const [direction, setDirection] = useState<Direction>(fixedDirection ?? "to_mainland");
   const [utterance, setUtterance] = useState("");
   const [activeChipId, setActiveChipId] = useState<string | null>(null);
 
@@ -344,7 +379,7 @@ export function IntakePage() {
 
     setActiveChipId(chip.id);
     setUtterance(chip.utterance);
-    setDirection(chip.direction);
+    if (!fixedDirection) setDirection(chip.direction);
     setExtractError(null);
     setActionMessage(null);
 
@@ -527,7 +562,7 @@ export function IntakePage() {
 
   const handleOpenInAnnouncer = () => {
     if (!effectiveCard?.phrase_id) return;
-    navigate("/announcer", {
+    navigate("/alert", {
       state: {
         phraseId: effectiveCard.phrase_id,
         nicobareseDraft: outboundTranslation?.translatedText ?? null,
@@ -546,7 +581,7 @@ export function IntakePage() {
         encounterId = null;
       }
     }
-    navigate("/archive", {
+    navigate("/practice", {
       state: {
         card: effectiveCard,
         utterance: lastInput.utterance,
@@ -572,35 +607,37 @@ export function IntakePage() {
     effectiveCard !== null && effectiveCard.domain === "knowledge_practice";
 
   return (
-    <div className="page-narrow stack-lg">
-      <div className="page-header" style={{ marginBottom: 0 }}>
+    <div className="split-layout">
+      <div className="page-header split-full" style={{ marginBottom: 0 }}>
         <div>
-          <h1 className="t-display-32 page-title">Field worker intake</h1>
+          <h1 className="t-display-32 page-title">{FLOW_COPY[direction].title}</h1>
           <p className="t-sans-14 page-subtitle">
-            Extract structured meaning offline, verify against council phrase IDs, and log safely.
+            {FLOW_COPY[direction].subtitle}
           </p>
         </div>
       </div>
 
       {/* Input Card */}
-      <section className="card stack-md" aria-label="Utterance input">
+      <section className="card stack-md split-sticky" aria-label="Your note">
         <div className="row-between">
-          <div className="tab-group" role="tablist" aria-label="Message direction">
-            {DIRECTION_TABS.map((tab) => (
-              <button
-                key={tab.value}
-                type="button"
-                role="tab"
-                aria-selected={direction === tab.value}
-                className={`tab ${
-                  direction === tab.value ? "tab-selected" : "tab-default"
-                }`}
-                onClick={() => setDirection(tab.value)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          {!fixedDirection && (
+            <div className="tab-group" role="tablist" aria-label="Message direction">
+              {DIRECTION_TABS.map((tab) => (
+                <button
+                  key={tab.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={direction === tab.value}
+                  className={`tab ${
+                    direction === tab.value ? "tab-selected" : "tab-default"
+                  }`}
+                  onClick={() => setDirection(tab.value)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="context-strip">
             <span>{ISLAND_LABELS[settings.island]}</span>
@@ -620,13 +657,13 @@ export function IntakePage() {
         <div className="row-between" style={{ gap: "0.75rem", flexWrap: "wrap" }}>
           <div className="row-wrap" role="group" aria-label="Input language">
             <span className="field-label" style={{ marginRight: "0.25rem" }}>
-              Input language:
+              Written in:
             </span>
             {(
               [
                 { value: "en", label: "English" },
                 { value: "hi", label: "Hindi" },
-                { value: "ncb", label: "Nicobarese (ncb → EN)" },
+                { value: "ncb", label: "Nicobarese" },
               ] as { value: Locale; label: string }[]
             ).map((lang) => (
               <button
@@ -643,31 +680,12 @@ export function IntakePage() {
           </div>
         </div>
 
-        {/* Demo Chips */}
-        <div className="demo-chips-section">
-          <span className="field-label">Quick demo scenarios</span>
-          <div className="demo-chips-bar">
-            {DEMO_CHIPS.map((chip) => (
-              <button
-                key={chip.id}
-                type="button"
-                className={`demo-chip ${
-                  activeChipId === chip.id ? "demo-chip-active" : ""
-                }`}
-                onClick={() => void handleDemoChipClick(chip.id)}
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Textarea */}
         <div className="field">
           <label htmlFor="intake-utterance" className="field-label">
             {settings.locale === "ncb"
-              ? "Nicobarese utterance (translated locally to English before meaning extraction)"
-              : "Field note or alert text (English / Hindi)"}
+              ? "What did the person say, in Nicobarese?"
+              : FLOW_COPY[direction].label}
           </label>
           <textarea
             id="intake-utterance"
@@ -680,8 +698,8 @@ export function IntakePage() {
             }}
             placeholder={
               settings.locale === "ncb"
-                ? "Type or paste Nicobarese text here — the local translator converts it to English first, then extracts meaning and safety rules..."
-                : "Describe symptoms, official alert, notice, or practice in English or Hindi / लक्षण, चेतावनी, सूचना या पारंपरिक विधि लिखें..."
+                ? "Type or paste the Nicobarese text. It is translated to English on this device first."
+                : FLOW_COPY[direction].placeholder
             }
           />
         </div>
@@ -700,6 +718,8 @@ export function IntakePage() {
                   isListening ? "mic-btn-listening" : ""
                 }`}
                 onClick={handleToggleMic}
+                disabled={isOffline && !isListening}
+                title={isOffline ? "Dictation needs a network connection" : undefined}
               >
                 {isListening ? (
                   <>
@@ -709,7 +729,9 @@ export function IntakePage() {
                 ) : (
                   <>
                     <Mic size={16} strokeWidth={1.5} aria-hidden="true" />
-                    Dictate ({settings.locale === "hi" ? "hi-IN" : "en-IN"})
+                    {isOffline
+                      ? "Dictate (needs network)"
+                      : `Dictate in ${settings.locale === "hi" ? "Hindi" : "English"}`}
                   </>
                 )}
               </button>
@@ -730,19 +752,40 @@ export function IntakePage() {
               <>
                 <span className="spinner" aria-hidden="true" />
                 {settings.locale === "ncb"
-                  ? "Translating & extracting…"
-                  : "Extracting…"}
+                  ? "Translating and checking…"
+                  : "Checking…"}
               </>
             ) : (
               <>
                 <Sparkles size={16} strokeWidth={1.5} aria-hidden="true" />
                 {settings.locale === "ncb"
-                  ? "Translate & extract meaning"
-                  : "Extract meaning"}
+                  ? "Translate and check"
+                  : FLOW_COPY[direction].action}
               </>
             )}
           </button>
         </div>
+
+        {/* Example reports (collapsed so the note field comes first) */}
+        <details className="demo-details">
+          <summary>{FLOW_COPY[direction].example}</summary>
+          <div className="demo-chips-bar">
+            {DEMO_CHIPS.filter(
+              (chip) => !fixedDirection || chip.direction === fixedDirection
+            ).map((chip) => (
+              <button
+                key={chip.id}
+                type="button"
+                className={`demo-chip ${
+                  activeChipId === chip.id ? "demo-chip-active" : ""
+                }`}
+                onClick={() => void handleDemoChipClick(chip.id)}
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+        </details>
 
         {speechError && (
           <div className="callout callout-neutral" role="status">
@@ -754,16 +797,27 @@ export function IntakePage() {
           <div className="callout callout-critical" role="alert">
             <div className="callout-header">
               <AlertCircle size={16} strokeWidth={1.5} aria-hidden="true" />
-              Extraction error
+              Could not check this report
             </div>
             <span className="t-sans-14">{extractError}</span>
           </div>
         )}
       </section>
 
+      {/* Shown on wide screens until there is a result, so the layout does not jump */}
+      {!(effectiveCard && lastInput) && (
+        <div className="result-placeholder" aria-hidden="true">
+          <span className="field-label">Result</span>
+          <p>
+            What to do next appears here: how urgent it is, the actions to take, what the app
+            understood, and what to say.
+          </p>
+        </div>
+      )}
+
       {/* Result Card */}
       {effectiveCard && lastInput && (
-        <section className="result-card" aria-label="Extracted meaning card">
+        <section className="result-card" aria-label="Result">
           <div className="result-header">
             <div className="result-domain-group">
               <span className="t-mono-12uc muted">
@@ -780,10 +834,10 @@ export function IntakePage() {
                 evacuationFlag={effectiveCard.evacuation_flag}
               />
               {effectiveCard.needs_review && (
-                <span className="chip chip-warn">NEEDS REVIEW</span>
+                <span className="chip chip-warn">Check with a medical officer</span>
               )}
               {effectiveCard.restricted_cue && (
-                <span className="chip chip-critical">RESTRICTED CUE</span>
+                <span className="chip chip-critical">Sensitive. Ask the council first.</span>
               )}
             </div>
           </div>
@@ -798,16 +852,16 @@ export function IntakePage() {
                     Nicobarese → English translation ({inboundTranslation.mode})
                   </span>
                 </div>
-                <span className="chip chip-pending">AI translation — unverified</span>
+                <span className="chip chip-pending">Machine translation, not checked</span>
               </div>
               <div className="stack-xs">
-                <span className="field-label">Original Nicobarese input</span>
+                <span className="field-label">What was written in Nicobarese</span>
                 <p className="t-sans-14 muted" style={{ margin: 0 }}>
                   {inboundTranslation.sourceText}
                 </p>
               </div>
               <div className="stack-xs">
-                <span className="field-label">Translated English (used for meaning & safety rules)</span>
+                <span className="field-label">English translation used for the check</span>
                 <p className="t-display-18" style={{ margin: 0 }}>
                   {inboundTranslation.translatedText}
                 </p>
@@ -820,7 +874,7 @@ export function IntakePage() {
             <div className="callout callout-critical" role="alert">
               <div className="callout-header">
                 <ShieldAlert size={16} strokeWidth={1.5} aria-hidden="true" />
-                Safety rules applied
+                Why this is urgent
               </div>
               <ul className="callout-list">
                 {safetyOverrides.map((msg, idx) => (
@@ -829,38 +883,6 @@ export function IntakePage() {
               </ul>
             </div>
           )}
-
-          {/* Non-dismissible Reminders (e.g. Malaria RDT) */}
-          {reminders.length > 0 && (
-            <div className="callout callout-warn" role="note" aria-label="Clinical guidance reminder">
-              <div className="callout-header">
-                <Stethoscope size={16} strokeWidth={1.5} aria-hidden="true" />
-                Mandatory reminder (non-dismissible)
-              </div>
-              {reminders.map((rem, idx) => (
-                <p key={idx} className="t-sans-14" style={{ margin: 0 }}>
-                  {rem}
-                </p>
-              ))}
-            </div>
-          )}
-
-          {/* Entities */}
-          <div className="stack-xs">
-            <span className="field-label">Extracted entities</span>
-            {effectiveCard.entities.length > 0 ? (
-              <div className="entity-list">
-                {effectiveCard.entities.map((ent, idx) => (
-                  <span key={`${ent.type}-${idx}`} className="entity-chip">
-                    <span className="entity-type">{ent.type}</span>
-                    <span className="entity-text">{ent.text}</span>
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <span className="t-sans-14 muted">No structured entities extracted.</span>
-            )}
-          </div>
 
           {/* Practice Panel (Read-only or Editable when missing on knowledge_practice) */}
           {card?.domain === "knowledge_practice" && card.practice === null ? (
@@ -963,26 +985,67 @@ export function IntakePage() {
             </div>
           ) : null}
 
-          {/* Phrase Bank Panel */}
-          <PhrasePanel
-            phraseId={effectiveCard.phrase_id}
-            nicobareseDraft={outboundTranslation?.translatedText ?? null}
-            nicobareseDraftMode={outboundTranslation?.mode}
-          />
+          {/* Actions sit directly under the urgency and safety result */}
+          <div className="action-row action-row-primary">
+            {showReferralAction && (
+              <button
+                type="button"
+                className="btn btn-danger btn-lg"
+                onClick={() => void handleStartReferral()}
+              >
+                <FileText size={16} strokeWidth={1.5} aria-hidden="true" />
+                Start referral
+              </button>
+            )}
 
-          {/* Applicable Official Protocols (Offline Registry) */}
-          <ProtocolPanel
-            protocols={protocolMatches}
-            blocks={protocolBlocks}
-            hardStop={hardStop}
-          />
+            <button
+              type="button"
+              className={`btn ${showReferralAction ? "btn-tonal" : "btn-primary btn-lg"}`}
+              onClick={() => void handleConfirmAndLog()}
+            >
+              <ClipboardCheck size={16} strokeWidth={1.5} aria-hidden="true" />
+              {savedEncounter?.status === "logged"
+                ? "Report saved"
+                : "Save report"}
+            </button>
 
+            <button
+              type="button"
+              className="btn btn-tonal"
+              onClick={() => setProtocolOpen((prev) => !prev)}
+            >
+              <Stethoscope size={16} strokeWidth={1.5} aria-hidden="true" />
+              Record first aid given
+            </button>
+
+            {showOpenAnnouncerAction && (
+              <button
+                type="button"
+                className="btn btn-highlight"
+                onClick={handleOpenInAnnouncer}
+              >
+                <Megaphone size={16} strokeWidth={1.5} aria-hidden="true" />
+                Show as an alert
+              </button>
+            )}
+
+            {showSendToArchiveAction && (
+              <button
+                type="button"
+                className="btn btn-highlight"
+                onClick={() => void handleSendToArchive()}
+              >
+                <Archive size={16} strokeWidth={1.5} aria-hidden="true" />
+                Save this practice
+              </button>
+            )}
+          </div>
           {/* Optional Inline First Aid Protocol Drawer (never prescribes or doses) */}
           {protocolOpen && (
             <div className="protocol-box">
               <div className="row-between">
                 <span className="t-mono-12uc">
-                  Log named public protocol (no prescribing / no dosing)
+                  Which first aid was given? (No medicines or doses.)
                 </span>
                 <button
                   type="button"
@@ -1011,7 +1074,7 @@ export function IntakePage() {
                   className="btn btn-primary btn-sm"
                   onClick={() => void handleLogFirstAid()}
                 >
-                  Save protocol log
+                  Save first aid
                 </button>
               </div>
             </div>
@@ -1027,61 +1090,52 @@ export function IntakePage() {
             </div>
           )}
 
-          {/* Card Actions */}
-          <div className="action-row">
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => void handleConfirmAndLog()}
-            >
-              <ClipboardCheck size={16} strokeWidth={1.5} aria-hidden="true" />
-              {savedEncounter?.status === "logged"
-                ? "Logged offline"
-                : "Confirm and log"}
-            </button>
+          {/* Non-dismissible Reminders (e.g. Malaria RDT) */}
+          {reminders.length > 0 && (
+            <div className="callout callout-warn" role="note" aria-label="Clinical guidance reminder">
+              <div className="callout-header">
+                <Stethoscope size={16} strokeWidth={1.5} aria-hidden="true" />
+                Before you treat
+              </div>
+              {reminders.map((rem, idx) => (
+                <p key={idx} className="t-sans-14" style={{ margin: 0 }}>
+                  {rem}
+                </p>
+              ))}
+            </div>
+          )}
 
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => setProtocolOpen((prev) => !prev)}
-            >
-              <Stethoscope size={16} strokeWidth={1.5} aria-hidden="true" />
-              Log first aid (protocol)
-            </button>
-
-            {showReferralAction && (
-              <button
-                type="button"
-                className="btn btn-danger"
-                onClick={() => void handleStartReferral()}
-              >
-                <FileText size={16} strokeWidth={1.5} aria-hidden="true" />
-                Start referral
-              </button>
-            )}
-
-            {showOpenAnnouncerAction && (
-              <button
-                type="button"
-                className="btn btn-highlight"
-                onClick={handleOpenInAnnouncer}
-              >
-                <Megaphone size={16} strokeWidth={1.5} aria-hidden="true" />
-                Open in Announcer
-              </button>
-            )}
-
-            {showSendToArchiveAction && (
-              <button
-                type="button"
-                className="btn btn-highlight"
-                onClick={() => void handleSendToArchive()}
-              >
-                <Archive size={16} strokeWidth={1.5} aria-hidden="true" />
-                Send to archive
-              </button>
+          {/* Entities */}
+          <div className="stack-xs">
+            <span className="field-label">What the app understood</span>
+            {effectiveCard.entities.length > 0 ? (
+              <div className="entity-list">
+                {effectiveCard.entities.map((ent, idx) => (
+                  <span key={`${ent.type}-${idx}`} className="entity-chip">
+                    <span className="entity-type">{ent.type}</span>
+                    <span className="entity-text">{ent.text}</span>
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <span className="t-sans-14 muted">The app could not pick out details. Check the note and try again.</span>
             )}
           </div>
+
+          {/* Phrase Bank Panel */}
+          <PhrasePanel
+            phraseId={effectiveCard.phrase_id}
+            nicobareseDraft={outboundTranslation?.translatedText ?? null}
+            nicobareseDraftMode={outboundTranslation?.mode}
+          />
+
+          {/* Applicable Official Protocols (Offline Registry) */}
+          <ProtocolPanel
+            protocols={protocolMatches}
+            blocks={protocolBlocks}
+            hardStop={hardStop}
+          />
+
         </section>
       )}
 
@@ -1129,7 +1183,7 @@ export function IntakePage() {
                   ) : (
                     <>
                       <Volume2 size={14} strokeWidth={1.5} aria-hidden="true" />
-                      Read aloud (Gradium)
+                      Read aloud
                     </>
                   )}
                 </button>
@@ -1163,7 +1217,7 @@ export function IntakePage() {
               <div className="row-between">
                 <div className="row-wrap" style={{ alignItems: "center", gap: "0.5rem" }}>
                   <Send size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <span className="t-mono-12uc">Vonage Store-and-Forward SMS Bridge</span>
+                  <span className="t-mono-12uc">Send referral by text message</span>
                 </div>
                 {hardStop ? (
                   <span className="chip chip-critical">PVTG Hard Stop Active</span>
@@ -1177,7 +1231,7 @@ export function IntakePage() {
                   <div className="row-wrap">
                     <ShieldAlert size={16} strokeWidth={1.5} aria-hidden="true" />
                     <span className="t-sans-14">
-                      SMS dispatch blocked under PVTG protection protocol (Sentinelese / Jarawa / Shompen policy).
+                      Text messages are blocked for protected groups (Sentinelese, Jarawa, Shompen).
                     </span>
                   </div>
                 </div>
@@ -1205,7 +1259,7 @@ export function IntakePage() {
                       disabled={isSendingSms || !recipientPhone.trim() || hardStop}
                     >
                       <Send size={14} strokeWidth={1.5} aria-hidden="true" />
-                      {isSendingSms ? "Dispatching…" : "Queue / Send via Vonage SMS"}
+                      {isSendingSms ? "Sending…" : "Send text message"}
                     </button>
                   </div>
 

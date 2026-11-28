@@ -45,10 +45,9 @@ export function ProtocolPanel({
   hardStop,
 }: ProtocolPanelProps) {
   const [expandedId, setExpandedId] = useState<string | null>(() => {
-    const firstUrgent = protocols.find(
-      (p) => p.severity === "hard_stop" || p.severity === "mandatory"
-    );
-    return firstUrgent?.id ?? null;
+    // Keep the result short: only a hard stop opens by itself.
+    const hardStopProtocol = protocols.find((p) => p.severity === "hard_stop");
+    return hardStopProtocol?.id ?? null;
   });
 
   if (protocols.length === 0 && blocks.length === 0) {
@@ -84,12 +83,12 @@ export function ProtocolPanel({
             <div className="row-wrap">
               <BookOpen size={15} strokeWidth={1.5} aria-hidden="true" />
               <span className="t-mono-12uc">
-                Applicable official protocols (offline · {protocols.length})
+                Official protocols that apply ({protocols.length}, stored on this device)
               </span>
             </div>
             <span className="chip chip-neutral">
               <ShieldCheck size={12} strokeWidth={1.5} aria-hidden="true" />
-              Code-matched
+              Chosen by fixed rules
             </span>
           </div>
 

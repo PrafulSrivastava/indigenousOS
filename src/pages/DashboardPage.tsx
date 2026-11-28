@@ -277,16 +277,16 @@ export function DashboardPage() {
             className="t-mono-12uc"
             style={{ color: "var(--text-muted)", display: "block", marginBottom: "0.35rem" }}
           >
-            Screen 4 · Local Operational Overview
+            For medical officers
           </span>
           <h1 className="t-display-32" style={{ margin: 0 }}>
-            Island Dashboard
+            Island overview
           </h1>
           <p
             className="t-sans-14"
             style={{ color: "var(--text-muted)", margin: "0.35rem 0 0" }}
           >
-            Offline counts from this device, rule-based clusters, and static ship-supply demo.
+            Reports saved on this device, possible outbreaks, and example supply figures.
           </p>
         </div>
 
@@ -307,7 +307,7 @@ export function DashboardPage() {
             disabled={exporting}
           >
             <Download size={16} strokeWidth={1.5} />
-            {exporting ? "Exporting…" : "Export JSON backup"}
+            {exporting ? "Exporting…" : "Save a backup file"}
           </button>
         </div>
       </div>
@@ -322,7 +322,7 @@ export function DashboardPage() {
       >
         <div className="card" style={{ padding: "1.25rem" }}>
           <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
-            Logged encounters
+            Reports saved
           </span>
           <div className="t-mono-32" style={{ marginTop: "0.5rem" }}>
             {encounters.length}
@@ -330,7 +330,7 @@ export function DashboardPage() {
         </div>
         <div className="card" style={{ padding: "1.25rem" }}>
           <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
-            Broadcasts sent
+            Alerts shown
           </span>
           <div
             className="t-mono-32"
@@ -368,7 +368,7 @@ export function DashboardPage() {
         </div>
         <div className="card" style={{ padding: "1.25rem" }}>
           <span className="t-mono-12uc" style={{ color: "var(--text-muted)" }}>
-            Active clusters
+            Possible outbreaks
           </span>
           <div className="t-mono-32" style={{ marginTop: "0.5rem" }}>
             {clusters.length}
@@ -392,10 +392,10 @@ export function DashboardPage() {
       ) : encounters.length === 0 ? (
         <section className="card">
           <h2 className="t-display-20" style={{ margin: "0 0 0.5rem" }}>
-            Encounters by Island &amp; Domain
+            Reports by island and type
           </h2>
           <p className="t-sans-14" style={{ margin: 0, color: "var(--text-muted)" }}>
-            No encounters logged yet. Log encounters on the Intake screen to see island and
+            No reports saved yet. Save a report under &ldquo;Report illness&rdquo; to see island and
             domain counts update offline.
           </p>
         </section>
@@ -412,7 +412,7 @@ export function DashboardPage() {
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <Activity size={18} strokeWidth={1.5} />
               <h2 className="t-display-20" style={{ margin: 0 }}>
-                Encounters by Island
+                Reports by island
               </h2>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
@@ -528,7 +528,7 @@ export function DashboardPage() {
                 Clusters
               </h2>
             </div>
-            <span className="chip">Rule-based · 7d window</span>
+            <span className="chip">Fixed rules, last 7 days</span>
           </div>
 
           <p className="t-sans-12" style={{ margin: 0, color: "var(--text-muted)" }}>
@@ -547,7 +547,7 @@ export function DashboardPage() {
                 color: "var(--text-muted)",
               }}
             >
-              No clusters detected in the past 7 days.
+              No possible outbreaks in the last 7 days.
             </div>
           ) : (
             <div style={{ display: "flex", flexDirection: "column", gap: "0.625rem" }}>

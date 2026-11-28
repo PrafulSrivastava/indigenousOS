@@ -1,0 +1,329 @@
+/*
+ * Field layer on top of the Scaff design system.
+ *
+ * Colour, type, radius and shadow all come from design-system/tokens.css and
+ * src/styles/design-tokens.css (Scaff). This file does NOT restyle the system.
+ * It only adds what the field flow needs:
+ *  - controls at least 44px tall for outdoor, one-handed use
+ *  - the task chooser and the task switcher (one task on screen at a time)
+ *  - the Nicobarese key-word panel, always shown as unverified
+ *  - actions placed directly under a result
+ */
+
+/* ---------- touch targets ---------- */
+.btn,
+.btn-sm { height: 44px; }
+.btn-xs { height: 40px; }
+.btn-lg {
+  height: 52px;
+  padding-inline: 22px;
+  font-size: 16px;
+}
+.btn-tonal {
+  background-color: var(--card);
+  color: var(--foreground);
+  border-color: var(--ds-hairline);
+}
+.btn-tonal:hover:not(:disabled) { background-color: var(--secondary); }
+.tab { height: 44px; }
+.demo-chip { min-height: 44px; }
+.pretend-toggle { min-height: 40px; }
+.select,
+.input { min-height: 44px; }
+.textarea { font-size: 17px; line-height: 1.5; }
+.checkbox-row { min-height: 44px; }
+.checkbox-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--primary); }
+.field-label-plain { font-size: 15px; font-weight: 500; }
+
+/* ---------- actions directly under the result ---------- */
+.action-row-primary {
+  border-top: 0;
+  padding-top: 0;
+  gap: 8px;
+}
+
+/* ---------- example reports, collapsed ---------- */
+.demo-details > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.demo-details[open] > summary { margin-bottom: 8px; }
+
+/* ---------- Nicobarese key words (always unverified: dashed outline + label) ---------- */
+.keyword-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1px dashed var(--ds-input);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+}
+.keyword-title { font-size: 14px; font-weight: 500; }
+.keyword-status {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding-inline: 8px;
+  border: 1px dashed var(--status-pending-border);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.keyword-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.keyword-item { display: inline-flex; align-items: baseline; gap: 8px; }
+.keyword-car { font-size: 18px; font-weight: 600; }
+.keyword-en { font-size: 14px; color: var(--muted-foreground); }
+.keyword-list-large { flex-direction: column; gap: 0; }
+.keyword-list-large .keyword-item {
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid var(--ds-hairline);
+}
+.keyword-list-large .keyword-item:last-child { border-bottom: 1px solid var(--ds-hairline); }
+.keyword-list-large .keyword-car { font-size: 30px; font-weight: 500; letter-spacing: -0.03em; }
+.keyword-list-large .keyword-en { font-size: 15px; }
+.keyword-note { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted-foreground); }
+.keyword-warning {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--status-critical-border);
+  border-radius: var(--radius-md);
+  background-color: var(--status-critical-bg);
+  color: var(--foreground);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.keyword-warning svg { flex-shrink: 0; margin-top: 2px; color: var(--status-critical-text); }
+
+/* ---------- Find words ---------- */
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 56px;
+  padding: 0 6px 0 16px;
+  border: 1px solid var(--ds-input);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+}
+.search-field:focus-within { border-color: var(--ring); box-shadow: 0 0 0 3px var(--ds-primary-wash); }
+.search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--foreground);
+  color: var(--background);
+  cursor: pointer;
+}
+
+/* ---------- settings: demo controls ---------- */
+.settings-demo-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+/* ---------- one task at a time: home chooser and task switcher ---------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.task-bar { border-top: 1px solid var(--divider); }
+.task-bar-inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 6px calc(var(--spacing) * 5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.task-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding-right: 8px;
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.task-switch-select {
+  min-height: 44px;
+  max-width: 14rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+.task-grid { display: flex; flex-direction: column; gap: 10px; }
+.task-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 76px;
+  padding: 14px 16px;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--radius-card);
+  background-color: var(--card);
+  color: var(--card-foreground);
+  box-shadow: var(--shadow-card);
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.task-card:hover { transform: translateY(-1px); }
+.task-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--secondary);
+  color: var(--foreground);
+}
+.task-card-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.task-card-title { font-size: 17px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+.task-card-blurb { font-size: 14px; line-height: 1.4; color: var(--muted-foreground); }
+.task-card-last {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+.task-list-compact { display: flex; flex-direction: column; }
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 4px;
+  border-top: 1px solid var(--divider);
+  color: var(--foreground);
+  text-decoration: none;
+}
+.task-row-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; }
+.task-row-title { font-size: 15px; font-weight: 500; }
+
+/* ---------- phone ---------- */
+@media (max-width: 700px) {
+  .context-strip { display: none; }
+  .task-bar-inner { padding-inline: calc(var(--spacing) * 3.5); }
+  .tab-group { display: flex; width: 100%; }
+  .tab-group .tab { flex: 1 1 0; padding-inline: 6px; }
+  .utterance-toolbar { flex-direction: column-reverse; align-items: stretch; }
+  .utterance-toolbar .btn-primary { height: 52px; font-size: 16px; }
+  .action-row-primary .btn { flex: 1 1 calc(50% - 4px); white-space: normal; line-height: 1.2; }
+  .action-row-primary .btn-lg { flex: 1 1 100%; }
+}
+
+/* ---------- laptop and projector (the demo surface) ---------- */
+.tab { gap: 8px; }
+.home-layout { max-width: 64rem; margin: 0 auto; }
+.split-layout {
+  max-width: 48rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 7);
+}
+.result-placeholder { display: none; }
+.notice-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--status-warn-text);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.notice-line svg { flex-shrink: 0; margin-top: 2px; }
+.alert-option { padding-block: calc(var(--spacing) * 2.5); }
+
+@media (min-width: 1024px) {
+  /* one shared width, so the header, the task bar and the content line up */
+  .app-header-inner,
+  .task-bar-inner,
+  .app-main,
+  .app-footer-inner { max-width: 76rem; }
+  .app-main { padding-top: calc(var(--spacing) * 6); }
+  .home-layout { max-width: none; }
+  .task-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .task-list-compact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  /* note on the left, result on the right: no scrolling to see what happened */
+  .split-layout {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: calc(var(--spacing) * 6);
+    align-items: start;
+  }
+  .split-full { grid-column: 1 / -1; }
+  .split-sticky { position: sticky; top: 148px; }
+  .result-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 16rem;
+    padding: calc(var(--spacing) * 6);
+    border: 1px dashed var(--ds-hairline);
+    border-radius: var(--radius-card);
+    color: var(--muted-foreground);
+  }
+  .result-placeholder p { margin: 0; max-width: 34rem; }
+
+  /* labels large enough to read from the back of a room */
+  .t-mono-12uc,
+  .field-label { font-size: 12px; }
+  .chip { font-size: 12px; height: 26px; }
+}

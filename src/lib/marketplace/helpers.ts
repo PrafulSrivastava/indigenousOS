@@ -166,3 +166,13 @@ export function computeInfrastructureTotals(
     byPillar,
   };
 }
+
+/**
+ * Bundled marketplace pictures were converted from PNG to compressed JPEG.
+ * Listings saved on a device before that change still store the old .png
+ * address, so resolve it here instead of rewriting people's saved data.
+ */
+export function resolveMarketplaceImage(url: string | undefined | null): string | undefined {
+  if (!url) return undefined;
+  return url.replace(/^(\/images\/marketplace\/[^/]+)\.png$/, "$1.jpg");
+}

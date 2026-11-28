@@ -555,7 +555,7 @@ export function LearnPage() {
             aria-hidden="true"
           />
           <div className="t-sans-14">
-            <strong>Offline study companion.</strong> Car Nicobarese dictionary entries and verified phrases are reference records pending speaker & tribal council verification; local AI translations are study drafts.
+            <strong>Study without a connection.</strong> Car Nicobarese dictionary entries and verified phrases are reference records pending speaker & tribal council verification; local AI translations are study drafts.
           </div>
         </div>
 
@@ -658,12 +658,12 @@ export function LearnPage() {
           </div>
 
           <div className="kpi-card">
-            <span className="t-mono-12uc muted">Saved Custom Cards</span>
+            <span className="t-mono-12uc muted">Cards you saved</span>
             <div className="row-between">
               <span className="t-mono-32">{customCards.length}</span>
               <PlusCircle size={24} strokeWidth={1.5} className="muted" />
             </div>
-            <span className="t-sans-12 muted">Generated via Phrase Sandbox</span>
+            <span className="t-sans-12 muted">Made in Try a phrase</span>
           </div>
         </div>
       </div>
@@ -701,7 +701,7 @@ export function LearnPage() {
           onClick={() => setActiveTab("sandbox")}
         >
           <Sparkles size={14} strokeWidth={1.5} aria-hidden="true" />
-          <span>Phrase Sandbox</span>
+          <span>Try a phrase</span>
         </button>
       </div>
 
@@ -1735,7 +1735,7 @@ export function LearnPage() {
         <div className="stack-md">
           {/* Explanation Header */}
           <div className="card-subtle stack-sm">
-            <span className="t-mono-12uc muted">Interactive Study Sandbox</span>
+            <span className="t-mono-12uc muted">Try your own phrase</span>
             <p className="t-sans-14" style={{ margin: 0 }}>
               Type any clinical or field phrase in English to generate a study draft via the offline model.
               Drafts can be saved to your custom study deck for review in the field.
@@ -1766,7 +1766,7 @@ export function LearnPage() {
 
             {/* Quick Starter Chips */}
             <div className="stack-xs">
-              <span className="t-mono-12uc muted">Quick Starters:</span>
+              <span className="t-mono-12uc muted">Examples:</span>
               <div className="row-wrap" style={{ gap: "6px" }}>
                 {STARTER_CHIPS.map((chip) => (
                   <button
@@ -1817,7 +1817,7 @@ export function LearnPage() {
           {sandboxResult && (
             <div className="card-white stack-md" style={{ border: "1px solid var(--primary)" }}>
               <div className="row-between">
-                <span className="t-mono-12uc muted">Draft Translation</span>
+                <span className="t-mono-12uc muted">Unchecked draft</span>
                 <span className="chip chip-warn" style={{ fontSize: "10px" }}>
                   AI study draft — pending council verification
                 </span>
@@ -1829,7 +1829,7 @@ export function LearnPage() {
                   {sandboxResult.english}
                 </p>
 
-                <span className="t-mono-12uc muted">Nicobarese Study Draft</span>
+                <span className="t-mono-12uc muted">Nicobarese draft, not checked</span>
                 <p className="t-display-18" style={{ margin: "4px 0", fontWeight: 500 }}>
                   {sandboxResult.nicobareseDraft}
                 </p>

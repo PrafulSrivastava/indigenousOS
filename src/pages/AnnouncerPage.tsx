@@ -23,6 +23,9 @@ import {
   stopAllSpeech,
 } from "../lib/voice/gradium";
 import { useSettings } from "../components/SettingsContext";
+import { KeywordPanel } from "../components/KeywordPanel";
+import { lookupKeywords } from "../lib/dictionary/lookup";
+import { getTranslatorMode } from "../lib/model/translator";
 
 const PRIMARY_ALERT_ORDER = [
   "ph_hazard_tsunami_warning",
@@ -36,6 +39,10 @@ const ALERT_TITLES: Record<string, string> = {
   ph_hazard_cyclone_warning: "Cyclone warning",
   ph_general_help_coming: "Help is coming",
   ph_welfare_ration_update: "Ration notice",
+  ph_health_danger_child: "Child needs urgent care",
+  ph_health_fever_rdt: "Test before malaria medicine",
+  ph_health_ors: "Give ORS for diarrhoea",
+  ph_general_ask_repeat: "Please say that again",
 };
 
 function getAlertTitle(phrase: PhraseEntry): string {
@@ -85,6 +92,12 @@ export function AnnouncerPage() {
   const [nicobareseDraft, setNicobareseDraft] = useState<string | null>(
     navState?.nicobareseDraft ?? null
   );
+  // Unverified Nicobarese never reaches the broadcast screen unless the operator opts in.
+  const [showNicobarese, setShowNicobarese] = useState(false);
+  const translatorIsLocal = getTranslatorMode() === "local";
+  // The mock translator returns English demo text; never present that as Nicobarese.
+  const draft =
+    nicobareseDraft && !nicobareseDraft.startsWith("[DEMO-NCB") ? nicobareseDraft : null;
   const [isTranslating, setIsTranslating] = useState(false);
   const [translateError, setTranslateError] = useState<string | null>(null);
 
@@ -183,7 +196,7 @@ export function AnnouncerPage() {
       alertType: getAlertTitle(selectedPhrase),
       island: settings.island,
       hindi: selectedPhrase.hindi,
-      ...(nicobareseDraft ? { nicobareseDraft } : {}),
+      ...(showNicobarese && draft ? { nicobareseDraft: draft } : {}),
       nicobareseStatus: "PENDING_VERIFICATION",
       verification_status:
         selectedPhrase.verification_status === "retired"
@@ -266,37 +279,29 @@ export function AnnouncerPage() {
     <div className="stack-lg">
       <div className="page-header" style={{ marginBottom: 0 }}>
         <div>
-          <h1 className="t-display-32 page-title">Council Announcer</h1>
+          <h1 className="t-display-32 page-title">Show an alert to the village</h1>
           <p className="t-sans-14 page-subtitle">
-            Broadcast verified-bank alerts and community notices from this device.
+            Announce alerts and notices in English and Hindi. Nicobarese stays off the broadcast until you choose to show it, because the council has not approved it yet.
           </p>
         </div>
-        <span className="chip chip-neutral">
-          Island: {ISLAND_LABELS[settings.island]}
-        </span>
       </div>
 
-      {/* Mandatory Disclaimer Line */}
-      <div className="callout callout-warn" role="note">
-        <div className="callout-header">
-          <AlertTriangle size={16} strokeWidth={1.5} aria-hidden="true" />
-          Alert source notice
-        </div>
-        <p className="t-sans-14" style={{ margin: 0 }}>
-          Simulated official alert — demo. The app does not originate official
-          warnings.
-        </p>
-      </div>
+      {/* Mandatory disclaimer, kept to one line so the alert and its button stay in view */}
+      <p className="notice-line" role="note">
+        <AlertTriangle size={16} strokeWidth={1.5} aria-hidden="true" />
+        Practice alert. This app does not issue official warnings; use it to show an alert an
+        official source has already given.
+      </p>
 
       {phrases.length === 0 ? (
         <div className="empty-state">
-          No broadcastable phrases are available in the phrase bank.
+          There are no alerts to show yet.
         </div>
       ) : (
         <div className="two-col-grid">
           {/* Selectable Alert List */}
           <section className="stack-sm" aria-label="Alert types">
-            <span className="field-label">Select alert or notice</span>
+            <span className="field-label">Choose the alert</span>
             <div className="alert-list" role="radiogroup" aria-label="Broadcastable alerts">
               {phrases.map((phrase) => {
                 const isSelected = phrase.id === selectedPhrase?.id;
@@ -313,6 +318,7 @@ export function AnnouncerPage() {
                     onClick={() => {
                       setSelectedId(phrase.id);
                       setNicobareseDraft(null);
+                      setShowNicobarese(false);
                       setTranslateError(null);
                     }}
                   >
@@ -329,7 +335,6 @@ export function AnnouncerPage() {
                       </div>
                     </div>
                     <span className="t-sans-12 muted">{phrase.english_gloss}</span>
-                    <span className="t-mono-12uc muted">{phrase.id}</span>
                   </button>
                 );
               })}
@@ -339,7 +344,7 @@ export function AnnouncerPage() {
           {/* Preview Pane */}
           {selectedPhrase && (
             <section
-              className="card-white announcer-preview"
+              className="card-white announcer-preview split-sticky"
               aria-label="Alert preview"
             >
               <div className="row-between">
@@ -349,45 +354,50 @@ export function AnnouncerPage() {
                     {getAlertTitle(selectedPhrase)}
                   </h2>
                 </div>
-                <span className="chip chip-neutral">{selectedPhrase.id}</span>
               </div>
 
               <div className="stack-xs">
-                <span className="field-label">English gloss</span>
+                <span className="field-label">English</span>
                 <p className="t-display-20 phrase-gloss-en">
                   {selectedPhrase.english_gloss}
                 </p>
               </div>
 
               <div className="stack-xs">
-                <span className="field-label">Hindi gloss (unverified demo gloss)</span>
+                <span className="field-label">Hindi (not checked)</span>
                 <p className="t-display-18 phrase-gloss-hi" lang="hi">
                   {selectedPhrase.hindi}
                 </p>
               </div>
 
-              <div className="phrase-nicobarese-row">
-                <div className="stack-xs">
-                  <span className="field-label">
-                    Nicobarese{nicobareseDraft ? " (local model draft)" : ""}
-                  </span>
-                  {nicobareseDraft ? (
-                    <p className="t-display-18" style={{ margin: 0 }}>
-                      {nicobareseDraft}
+              <KeywordPanel
+                text={selectedPhrase.english_gloss}
+                statusLabel="Council has not approved"
+              />
+
+              {draft && (
+                <div className="phrase-nicobarese-row">
+                  <div className="stack-xs">
+                    <span className="field-label">Nicobarese sentence (local model draft)</span>
+                    <p className="t-display-18" style={{ margin: 0 }} lang="caq">
+                      {draft}
                     </p>
-                  ) : (
-                    <span className="t-sans-12 muted">
-                      Click &ldquo;Translate to Nicobarese&rdquo; to generate a local AI draft, or hold for council verification.
-                    </span>
-                  )}
+                  </div>
+                  <span className="chip chip-pending">
+                    <Clock size={12} strokeWidth={1.5} aria-hidden="true" />
+                    AI draft, not approved
+                  </span>
                 </div>
-                <span className="chip chip-pending">
-                  <Clock size={12} strokeWidth={1.5} aria-hidden="true" />
-                  {nicobareseDraft
-                    ? "AI draft — pending council verification"
-                    : "Pending council verification"}
-                </span>
-              </div>
+              )}
+
+              <label className="checkbox-row">
+                <input
+                  type="checkbox"
+                  checked={showNicobarese}
+                  onChange={(e) => setShowNicobarese(e.target.checked)}
+                />
+                <span>Also show Nicobarese words the council has not approved</span>
+              </label>
 
               {translateError && (
                 <div className="callout callout-critical" role="alert">
@@ -395,118 +405,120 @@ export function AnnouncerPage() {
                 </div>
               )}
 
-              <p className="t-sans-12 muted" style={{ margin: 0 }}>
-                Simulated official alert — demo. The app does not originate
-                official warnings.
-              </p>
 
               {lastLoggedAt && (
                 <div className="callout callout-low" role="status">
                   <div className="row-wrap">
                     <CheckCircle2 size={16} strokeWidth={1.5} aria-hidden="true" />
                     <span className="t-sans-12">
-                      Last broadcast logged offline at{" "}
+                      Alert shown and saved at{" "}
                       {new Date(lastLoggedAt).toLocaleTimeString()}
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* Vonage Store-and-Forward Alert SMS Bridge */}
-              <div
-                className="card stack-sm"
-                style={{
-                  marginTop: "0.5rem",
-                  padding: "0.875rem",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-lg)",
-                  backgroundColor: "var(--background)",
-                }}
-              >
-                <div className="row-between">
-                  <div className="row-wrap" style={{ alignItems: "center", gap: "0.5rem" }}>
-                    <Send size={14} strokeWidth={1.5} aria-hidden="true" />
-                    <span className="t-mono-12uc">Vonage Alert SMS Bridge</span>
-                  </div>
-                  <span className="chip chip-neutral">Verified Glosses Only</span>
-                </div>
-
-                <p className="t-sans-12 muted" style={{ margin: 0 }}>
-                  Dispatches verified English and Hindi glosses via SMS. Never includes unverified Nicobarese drafts.
-                </p>
-
-                <div className="row-wrap" style={{ alignItems: "flex-end", gap: "0.5rem" }}>
-                  <label className="stack-xs" style={{ flex: "1 1 12rem" }}>
-                    <span className="field-label">Recipient Phone (E.164 format)</span>
-                    <input
-                      type="tel"
-                      className="input"
-                      placeholder="+919876543210"
-                      value={smsRecipientPhone}
-                      onChange={(e) => setSmsRecipientPhone(e.target.value)}
-                      disabled={isSendingSms}
-                    />
-                  </label>
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => void handleSendBroadcastSms()}
-                    disabled={isSendingSms || !smsRecipientPhone.trim() || !selectedPhrase}
-                  >
-                    <Send size={14} strokeWidth={1.5} aria-hidden="true" />
-                    {isSendingSms ? "Dispatching…" : "Queue / Send Alert SMS"}
-                  </button>
-                </div>
-
-                {smsStatus && (
-                  <div
-                    className={`callout ${
-                      smsStatus.type === "success"
-                        ? "callout-low"
-                        : smsStatus.type === "offline"
-                        ? "callout-warn"
-                        : "callout-critical"
-                    }`}
-                    role="status"
-                  >
-                    <div className="row-wrap">
-                      {smsStatus.type === "success" ? (
-                        <CheckCircle2 size={16} strokeWidth={1.5} aria-hidden="true" />
-                      ) : (
-                        <AlertTriangle size={16} strokeWidth={1.5} aria-hidden="true" />
-                      )}
-                      <span className="t-sans-14">{smsStatus.text}</span>
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="action-row">
+              <div className="action-row action-row-primary">
                 <button
                   type="button"
-                  className="btn btn-secondary"
-                  onClick={() => void handleTranslateAlert()}
-                  disabled={isTranslating}
-                >
-                  <Languages size={16} strokeWidth={1.5} aria-hidden="true" />
-                  {isTranslating
-                    ? "Translating…"
-                    : nicobareseDraft
-                      ? "Re-translate Nicobarese"
-                      : "Translate to Nicobarese"}
-                </button>
-
-                <button
-                  type="button"
-                  className={`btn ${
+                  className={`btn btn-lg ${
                     isHazardAlert ? "btn-danger" : "btn-primary"
                   }`}
                   onClick={() => void handleBroadcast()}
                 >
-                  <Megaphone size={16} strokeWidth={1.5} aria-hidden="true" />
-                  Broadcast
+                  <Megaphone size={18} strokeWidth={1.6} aria-hidden="true" />
+                  {showNicobarese
+                    ? "Show alert with unapproved Nicobarese"
+                    : "Show alert in English and Hindi"}
                 </button>
+
+                {translatorIsLocal && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => void handleTranslateAlert()}
+                    disabled={isTranslating}
+                  >
+                    <Languages size={16} strokeWidth={1.5} aria-hidden="true" />
+                    {isTranslating
+                      ? "Translating…"
+                      : draft
+                        ? "Draft the sentence again"
+                        : "Draft a Nicobarese sentence"}
+                  </button>
+                )}
               </div>
+              <details className="demo-details">
+                <summary>Also send this alert by text message</summary>
+                {/* Vonage Store-and-Forward Alert SMS Bridge */}
+                <div
+                  className="card stack-sm"
+                  style={{
+                    marginTop: "0.5rem",
+                    padding: "0.875rem",
+                    border: "1px solid var(--border)",
+                    borderRadius: "var(--radius-lg)",
+                    backgroundColor: "var(--background)",
+                  }}
+                >
+                  <div className="row-between">
+                    <div className="row-wrap" style={{ alignItems: "center", gap: "0.5rem" }}>
+                      <Send size={14} strokeWidth={1.5} aria-hidden="true" />
+                      <span className="t-mono-12uc">Text message</span>
+                    </div>
+                    <span className="chip chip-neutral">English and Hindi only</span>
+                  </div>
+
+                  <p className="t-sans-12 muted" style={{ margin: 0 }}>
+                    Sends the English and Hindi text by SMS. Nicobarese is never included. If there is no signal, the message waits and goes out later.
+                  </p>
+
+                  <div className="row-wrap" style={{ alignItems: "flex-end", gap: "0.5rem" }}>
+                    <label className="stack-xs" style={{ flex: "1 1 12rem" }}>
+                      <span className="field-label">Phone number, with country code</span>
+                      <input
+                        type="tel"
+                        className="input"
+                        placeholder="+919876543210"
+                        value={smsRecipientPhone}
+                        onChange={(e) => setSmsRecipientPhone(e.target.value)}
+                        disabled={isSendingSms}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => void handleSendBroadcastSms()}
+                      disabled={isSendingSms || !smsRecipientPhone.trim() || !selectedPhrase}
+                    >
+                      <Send size={14} strokeWidth={1.5} aria-hidden="true" />
+                      {isSendingSms ? "Sending…" : "Send text message"}
+                    </button>
+                  </div>
+
+                  {smsStatus && (
+                    <div
+                      className={`callout ${
+                        smsStatus.type === "success"
+                          ? "callout-low"
+                          : smsStatus.type === "offline"
+                          ? "callout-warn"
+                          : "callout-critical"
+                      }`}
+                      role="status"
+                    >
+                      <div className="row-wrap">
+                        {smsStatus.type === "success" ? (
+                          <CheckCircle2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                        ) : (
+                          <AlertTriangle size={16} strokeWidth={1.5} aria-hidden="true" />
+                        )}
+                        <span className="t-sans-14">{smsStatus.text}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </details>
             </section>
           )}
         </div>
@@ -531,7 +543,6 @@ export function AnnouncerPage() {
                 {getAlertTitle(selectedPhrase)} · {ISLAND_LABELS[settings.island]}
               </span>
             </div>
-            <span className="t-mono-12uc">{selectedPhrase.id}</span>
           </div>
 
           <div className="broadcast-inner">
@@ -543,37 +554,35 @@ export function AnnouncerPage() {
               {selectedPhrase.hindi}
             </p>
 
-            <div className="broadcast-pending-panel">
-              <div className="stack-xs">
-                <span className="t-mono-12uc muted">
-                  {nicobareseDraft
-                    ? "Nicobarese (local model draft)"
-                    : "Nicobarese phrase"}
-                </span>
-                {nicobareseDraft ? (
-                  <p className="t-display-32" style={{ margin: 0 }}>
-                    {nicobareseDraft}
-                  </p>
-                ) : (
-                  <span className="t-sans-14">
-                    Awaiting Nicobarese speaker and Tribal Council verification
+            {showNicobarese && (
+              <div className="broadcast-pending-panel">
+                <div className="stack-xs">
+                  <span className="t-mono-12uc muted">
+                    Nicobarese key words, not approved by council
                   </span>
-                )}
+                  <p className="t-display-32" style={{ margin: 0 }} lang="caq">
+                    {lookupKeywords(selectedPhrase.english_gloss)
+                      .matches.map((m) => m.car)
+                      .join(" · ") || "No dictionary words for this alert"}
+                  </p>
+                  {draft && (
+                    <p className="t-display-20" style={{ margin: 0 }} lang="caq">
+                      {draft}
+                    </p>
+                  )}
+                </div>
+                <span className="chip chip-pending">
+                  <Clock size={14} strokeWidth={1.5} aria-hidden="true" />
+                  Shown, not spoken
+                </span>
               </div>
-              <span className="chip chip-pending">
-                <Clock size={14} strokeWidth={1.5} aria-hidden="true" />
-                {nicobareseDraft
-                  ? "AI draft — pending council verification"
-                  : "Pending council verification"}
-              </span>
-            </div>
+            )}
           </div>
 
           <div className="broadcast-footer">
             <div className="broadcast-footer-inner">
               <span className="t-sans-14 muted">
-                Simulated official alert — demo. The app does not originate
-                official warnings.
+                Practice alert. This app does not issue official warnings.
               </span>
 
               <div className="row-wrap">
@@ -587,7 +596,7 @@ export function AnnouncerPage() {
                       onClick={() => handleSpeak("hi")}
                     >
                       <Volume2 size={16} strokeWidth={1.5} aria-hidden="true" />
-                      Play Hindi audio
+                      Read aloud in Hindi
                     </button>
 
                     <button
@@ -598,7 +607,7 @@ export function AnnouncerPage() {
                       onClick={() => handleSpeak("en")}
                     >
                       <Volume2 size={16} strokeWidth={1.5} aria-hidden="true" />
-                      Play English audio
+                      Read aloud in English
                     </button>
 
                     {nicobareseDraft && (
@@ -622,7 +631,7 @@ export function AnnouncerPage() {
                         onClick={stopSpeech}
                       >
                         <Square size={14} strokeWidth={1.5} aria-hidden="true" />
-                        Stop audio
+                        Stop reading
                       </button>
                     )}
                   </>
@@ -634,7 +643,7 @@ export function AnnouncerPage() {
                   onClick={handleEndBroadcast}
                 >
                   <X size={16} strokeWidth={1.5} aria-hidden="true" />
-                  End broadcast
+                  Stop showing alert
                 </button>
               </div>
             </div>

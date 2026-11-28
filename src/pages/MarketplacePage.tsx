@@ -42,6 +42,7 @@ import {
   computeInfrastructureTotals,
   INFRASTRUCTURE_PILLARS,
   validatePatrCompliance,
+  resolveMarketplaceImage,
 } from "../lib/marketplace/helpers";
 import { getTranslatorClient } from "../lib/model/client";
 import { useSettings } from "../components/SettingsContext";
@@ -313,7 +314,7 @@ export function MarketplacePage() {
         <div style={{ display: "flex", alignItems: "center", gap: "calc(var(--spacing) * 2.5)" }}>
           <Store size={28} strokeWidth={1.5} className="brand-icon" style={{ width: "2rem", height: "2rem" }} />
           <div>
-            <h1 className="page-title t-display-32">Indigenous Marketplace</h1>
+            <h1 className="page-title t-display-32">Sell island goods to the mainland</h1>
             <p className="page-lead">
               Island-to-mainland fair trade bridging Nicobar &amp; Karen artisan cooperatives directly with patrons.
               80% direct-to-artisan payouts, with 15% dedicated to island clean infrastructure.
@@ -544,7 +545,7 @@ export function MarketplacePage() {
                       }}
                     >
                       <img
-                        src={item.imageUrl}
+                        src={resolveMarketplaceImage(item.imageUrl)}
                         alt={item.title}
                         loading="lazy"
                         style={{
@@ -721,7 +722,7 @@ export function MarketplacePage() {
                   }}
                 >
                   <img
-                    src={selectedListing.imageUrl}
+                    src={resolveMarketplaceImage(selectedListing.imageUrl)}
                     alt={selectedListing.title}
                     style={{
                       width: "100%",

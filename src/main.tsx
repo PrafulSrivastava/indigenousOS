@@ -9,6 +9,7 @@ import "@fontsource/geist-mono/500.css";
 import "../design-system/tokens.css";
 import "./styles/design-tokens.css";
 import "./styles/app.css";
+import "./styles/field-theme.css";
 import { App } from "./App";
 
 registerSW({ immediate: true });

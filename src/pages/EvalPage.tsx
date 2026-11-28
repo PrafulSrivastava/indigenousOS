@@ -68,7 +68,7 @@ export function EvalPage() {
             className="t-mono-12uc"
             style={{ color: "var(--text-muted)", display: "block", marginBottom: "0.35rem" }}
           >
-            Screen 5 · Offline Model Evaluation
+            For reviewers and developers
           </span>
           <h1 className="t-display-32" style={{ margin: 0 }}>
             {pageTitle}
