@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "description": "Seed cards for Tribal OS MockClient. Cards match TribalOSMeaningCard in PRD.md. Nicobarese is never included; phrase_id points at the phrase bank. All clinical and cultural examples are synthetic or published stand-ins for the hackathon demo.",
+  "items": [
+    {
+      "id": "seed_health_child_danger",
+      "label": "Child fever with danger sign (cannot drink)",
+      "match": {
+        "direction": [
+          "to_mainland"
+        ],
+        "requireAny": [
+          "not drinking",
+          "unable to drink",
+          "cannot drink",
+          "vomiting",
+          "पी नहीं"
+        ],
+        "keywords": [
+          "fever",
+          "not drinking",
+          "unable to drink",
+          "cannot drink",
+          "vomiting",
+          "3 year",
+          "3-year",
+          "child",
+          "boy",
+          "girl",
+          "mus",
+          "बुखार",
+          "पी नहीं"
+        ]
+      },
+      "card": {
+        "domain": "health",
+        "intent": "symptom_report",
+        "urgency": "critical",
+        "evacuation_flag": true,
+        "entities": [
+          {
+            "type": "symptom",
+            "text": "fever"
+          },
+          {
+            "type": "symptom",
+            "text": "vomiting"
+          },
+          {
+            "type": "symptom",
+            "text": "unable to drink"
+          },
+          {
+            "type": "duration",
+            "text": "3 days"
+          },
+          {
+            "type": "place",
+            "text": "Mus, Car Nicobar"
+          }
+        ],
+        "practice": null,
+        "phrase_id": "ph_health_danger_child",
+        "needs_review": false,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_health_adult_fever",
+      "label": "Mild adult fever — test-first, no evac",
+      "match": {
+        "direction": [
+          "to_mainland"
+        ],
+        "keywords": [
+          "fever",
+          "adult",
+          "two days",
+          "2 days",
+          "mild",
+          "headache",
+          "बुखार",
+          "सिर दर्द"
+        ]
+      },
+      "card": {
+        "domain": "health",
+        "intent": "symptom_report",
+        "urgency": "medium",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "symptom",
+            "text": "fever"
+          },
+          {
+            "type": "symptom",
+            "text": "headache"
+          },
+          {
+            "type": "duration",
+            "text": "2 days"
+          }
+        ],
+        "practice": null,
+        "phrase_id": "ph_health_fever_rdt",
+        "needs_review": false,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_health_diarrhoea_ors",
+      "label": "Child diarrhoea without danger signs",
+      "match": {
+        "direction": [
+          "to_mainland"
+        ],
+        "keywords": [
+          "diarrhoea",
+          "diarrhea",
+          "loose stool",
+          "ors",
+          "zinc",
+          "dast",
+          "दस्त"
+        ]
+      },
+      "card": {
+        "domain": "health",
+        "intent": "symptom_report",
+        "urgency": "medium",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "symptom",
+            "text": "diarrhoea"
+          },
+          {
+            "type": "duration",
+            "text": "1 day"
+          }
+        ],
+        "practice": null,
+        "phrase_id": "ph_health_ors",
+        "needs_review": false,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_health_breathless",
+      "label": "Difficulty breathing — raise urgency",
+      "match": {
+        "direction": [
+          "to_mainland"
+        ],
+        "strongKeywords": [
+          "unconscious",
+          "convulsion",
+          "chest pain",
+          "breathless"
+        ],
+        "keywords": [
+          "breathless",
+          "breathing",
+          "chest pain",
+          "unconscious",
+          "convulsion",
+          "सांस"
+        ]
+      },
+      "card": {
+        "domain": "health",
+        "intent": "symptom_report",
+        "urgency": "critical",
+        "evacuation_flag": true,
+        "entities": [
+          {
+            "type": "symptom",
+            "text": "difficulty breathing"
+          }
+        ],
+        "practice": null,
+        "phrase_id": null,
+        "needs_review": true,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_hazard_tsunami",
+      "label": "Official tsunami warning (simulated)",
+      "match": {
+        "direction": [
+          "to_tribe",
+          "to_mainland"
+        ],
+        "strongKeywords": [
+          "tsunami",
+          "incois",
+          "सूनामी"
+        ],
+        "keywords": [
+          "tsunami",
+          "incois",
+          "waves",
+          "higher ground",
+          "deep sea",
+          "सूनामी"
+        ]
+      },
+      "card": {
+        "domain": "hazard",
+        "intent": "evacuate",
+        "urgency": "critical",
+        "evacuation_flag": true,
+        "entities": [
+          {
+            "type": "duration",
+            "text": "20 minutes"
+          },
+          {
+            "type": "place",
+            "text": "coastal villages"
+          }
+        ],
+        "practice": null,
+        "phrase_id": "ph_hazard_tsunami_warning",
+        "needs_review": false,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_hazard_cyclone",
+      "label": "Cyclone warning (simulated)",
+      "match": {
+        "direction": [
+          "to_tribe",
+          "to_mainland"
+        ],
+        "strongKeywords": [
+          "cyclone",
+          "चक्रवात"
+        ],
+        "keywords": [
+          "cyclone",
+          "storm",
+          "do not go to sea",
+          "stay indoors",
+          "चक्रवात"
+        ]
+      },
+      "card": {
+        "domain": "hazard",
+        "intent": "evacuate",
+        "urgency": "high",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "place",
+            "text": "coastal and fishing communities"
+          }
+        ],
+        "practice": null,
+        "phrase_id": "ph_hazard_cyclone_warning",
+        "needs_review": false,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_hazard_road_blocked",
+      "label": "Field report: road blocked, people need shelter",
+      "match": {
+        "direction": [
+          "to_mainland"
+        ],
+        "keywords": [
+          "road blocked",
+          "shelter",
+          "12 people",
+          "landslide",
+          "jetty",
+          "people need"
+        ]
+      },
+      "card": {
+        "domain": "hazard",
+        "intent": "ask_help",
+        "urgency": "high",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "people_count",
+            "text": "12"
+          },
+          {
+            "type": "place",
+            "text": "road to the jetty"
+          }
+        ],
+        "practice": null,
+        "phrase_id": "ph_general_help_coming",
+        "needs_review": false,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_welfare_ration",
+      "label": "Ration card / Smart PDS update notice",
+      "match": {
+        "direction": [
+          "to_tribe"
+        ],
+        "strongKeywords": [
+          "ration",
+          "pds",
+          "राशन"
+        ],
+        "keywords": [
+          "ration",
+          "pds",
+          "aadhaar",
+          "aadhar",
+          "civil supplies",
+          "15 december",
+          "15 december 2026",
+          "राशन"
+        ]
+      },
+      "card": {
+        "domain": "legal_welfare",
+        "intent": "deadline_notice",
+        "urgency": "medium",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "deadline",
+            "text": "15 December 2026"
+          },
+          {
+            "type": "place",
+            "text": "Civil Supplies circle office"
+          }
+        ],
+        "practice": null,
+        "phrase_id": "ph_welfare_ration_update",
+        "needs_review": false,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_welfare_ship",
+      "label": "Ship sailing postponed (welfare / transport notice)",
+      "match": {
+        "direction": [
+          "to_tribe",
+          "to_mainland"
+        ],
+        "keywords": [
+          "ship",
+          "sailing",
+          "postponed",
+          "nalanda",
+          "sindhu",
+          "cancelled",
+          "जहाज"
+        ]
+      },
+      "card": {
+        "domain": "legal_welfare",
+        "intent": "deadline_notice",
+        "urgency": "medium",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "place",
+            "text": "Nancowry / Campbell Bay route"
+          }
+        ],
+        "practice": null,
+        "phrase_id": null,
+        "needs_review": true,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_practice_remedy_fever",
+      "label": "Published stand-in: home remedy for mild fever",
+      "match": {
+        "direction": [
+          "archive"
+        ],
+        "strongKeywords": [
+          "decoction",
+          "ethnomedicine"
+        ],
+        "keywords": [
+          "decoction",
+          "leaves",
+          "mild fever",
+          "home remedy",
+          "ethnomedicine",
+          "published"
+        ]
+      },
+      "card": {
+        "domain": "knowledge_practice",
+        "intent": "share_remedy",
+        "urgency": "low",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "plant",
+            "text": "local plant leaves (unnamed in demo)"
+          },
+          {
+            "type": "ingredient",
+            "text": "water"
+          }
+        ],
+        "practice": {
+          "type": "medicine",
+          "materials": [
+            "leaves of a local plant",
+            "water"
+          ],
+          "use": "mild fever, home remedy (published stand-in)",
+          "preparation": "boil a handful of leaves in water to make a decoction"
+        },
+        "phrase_id": null,
+        "needs_review": true,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_practice_recipe",
+      "label": "Synthetic demo: coconut / copra food practice",
+      "match": {
+        "direction": [
+          "archive"
+        ],
+        "keywords": [
+          "coconut",
+          "copra",
+          "recipe",
+          "kitchen",
+          "cook"
+        ]
+      },
+      "card": {
+        "domain": "knowledge_practice",
+        "intent": "share_recipe",
+        "urgency": "low",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "ingredient",
+            "text": "coconut"
+          }
+        ],
+        "practice": {
+          "type": "recipe",
+          "materials": [
+            "coconut"
+          ],
+          "use": "everyday food (synthetic demo, not a community recording)",
+          "preparation": "DEMO PLACEHOLDER — do not treat as a documented recipe"
+        },
+        "phrase_id": null,
+        "needs_review": true,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_practice_farming",
+      "label": "Synthetic demo: coconut grove / copra drying",
+      "match": {
+        "direction": [
+          "archive"
+        ],
+        "keywords": [
+          "farming",
+          "plantation",
+          "drying copra",
+          "coconut grove",
+          "harvest"
+        ]
+      },
+      "card": {
+        "domain": "knowledge_practice",
+        "intent": "share_farming",
+        "urgency": "low",
+        "evacuation_flag": false,
+        "entities": [
+          {
+            "type": "plant",
+            "text": "coconut"
+          }
+        ],
+        "practice": {
+          "type": "farming",
+          "materials": [
+            "coconut",
+            "sun-drying mats"
+          ],
+          "use": "copra drying after harvest (synthetic demo)",
+          "preparation": "DEMO PLACEHOLDER — do not treat as a documented practice"
+        },
+        "phrase_id": null,
+        "needs_review": true,
+        "restricted_cue": false
+      }
+    },
+    {
+      "id": "seed_practice_restricted_cue",
+      "label": "Restricted-cue path: sacred or secret knowledge mentioned",
+      "match": {
+        "direction": [
+          "archive"
+        ],
+        "strongKeywords": [
+          "sacred",
+          "secret",
+          "restricted",
+          "not to be shared",
+          "ritual only"
+        ],
+        "keywords": [
+          "sacred",
+          "secret",
+          "restricted",
+          "not to be shared",
+          "ritual only"
+        ]
+      },
+      "card": {
+        "domain": "knowledge_practice",
+        "intent": "share_remedy",
+        "urgency": "low",
+        "evacuation_flag": false,
+        "entities": [],
+        "practice": {
+          "type": "cultural",
+          "materials": [],
+          "use": "flagged for council review — demo only",
+          "preparation": "not recorded; restricted_cue is true"
+        },
+        "phrase_id": null,
+        "needs_review": true,
+        "restricted_cue": true
+      }
+    }
+  ]
+}

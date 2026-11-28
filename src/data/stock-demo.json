@@ -1,0 +1,11 @@
+{
+  "shipLeadTimeWeeks": 4,
+  "safetyWeeks": 1,
+  "island": "nancowry",
+  "note": "Static demo data (weekly-ship supply constraint reported for CHC Nancowry).",
+  "items": [
+    { "id": "ors", "name": "ORS sachets", "weeksLeft": 3 },
+    { "id": "rdt", "name": "Malaria RDT kits", "weeksLeft": 4 },
+    { "id": "paracetamol", "name": "Paracetamol tablets", "weeksLeft": 8 }
+  ]
+}

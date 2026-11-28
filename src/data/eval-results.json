@@ -1,0 +1,78 @@
+{
+  "status": "pending",
+  "generatedAt": null,
+  "n": 0,
+  "split": "held_out",
+  "notes": "Replace this file after the Distil eval run. Do not train on these examples.",
+  "models": {
+    "base": { "name": "Qwen3-1.7B-base (example — teammate fills actual name)" },
+    "tuned": { "name": "tribal-os Distil-tuned (example)" },
+    "cloud": { "name": "optional teacher / cloud reference, or omit this key" }
+  },
+  "metrics": [
+    {
+      "id": "domain_accuracy",
+      "label": "Domain accuracy",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "intent_macro_f1",
+      "label": "Intent macro-F1",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "urgency_accuracy",
+      "label": "Urgency accuracy",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "evacuation_recall",
+      "label": "Evacuation-flag recall",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "entity_f1",
+      "label": "Entity F1",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "phrase_id_exact",
+      "label": "Phrase-ID exact match",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "phrase_abstention_correct",
+      "label": "Correct abstention (null when no phrase fits)",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "valid_json_rate",
+      "label": "Valid JSON rate",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    },
+    {
+      "id": "restricted_cue_recall",
+      "label": "Restricted-cue recall",
+      "base": null,
+      "tuned": null,
+      "cloud": null
+    }
+  ],
+  "failures": []
+}

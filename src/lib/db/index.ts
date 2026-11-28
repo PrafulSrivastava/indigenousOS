@@ -1,0 +1,218 @@
+import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import type {
+  AppSettings,
+  ArchiveEntry,
+  BroadcastRecord,
+  EncounterRecord,
+  Island,
+} from "../model/types";
+
+const DB_NAME = "tribal-os";
+const DB_VERSION = 1;
+const SETTINGS_KEY = "singleton";
+
+interface TribalOSDB extends DBSchema {
+  encounters: {
+    key: string;
+    value: EncounterRecord;
+  };
+  broadcasts: {
+    key: string;
+    value: BroadcastRecord;
+  };
+  archiveEntries: {
+    key: string;
+    value: ArchiveEntry;
+  };
+  settings: {
+    key: string;
+    value: AppSettings;
+  };
+}
+
+export const ISLAND_LABELS: Record<Island, string> = {
+  car_nicobar: "Car Nicobar",
+  nancowry: "Nancowry",
+  katchal: "Katchal",
+  teressa: "Teressa",
+  great_nicobar: "Great Nicobar",
+  unknown: "Unknown / All Islands",
+};
+
+export const DEFAULT_SETTINGS: AppSettings = {
+  island: "car_nicobar",
+  village: "",
+  role: "field_worker",
+  locale: "en",
+};
+
+let dbPromise: Promise<IDBPDatabase<TribalOSDB>> | null = null;
+
+function getDb(): Promise<IDBPDatabase<TribalOSDB>> {
+  if (!dbPromise) {
+    dbPromise = openDB<TribalOSDB>(DB_NAME, DB_VERSION, {
+      upgrade(db) {
+        if (!db.objectStoreNames.contains("encounters")) {
+          db.createObjectStore("encounters", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("broadcasts")) {
+          db.createObjectStore("broadcasts", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("archiveEntries")) {
+          db.createObjectStore("archiveEntries", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("settings")) {
+          db.createObjectStore("settings");
+        }
+      },
+    });
+  }
+  return dbPromise;
+}
+
+function sortNewestFirst<T extends { createdAt: string }>(items: T[]): T[] {
+  return [...items].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export async function saveEncounter(record: EncounterRecord): Promise<void> {
+  const db = await getDb();
+  await db.put("encounters", record);
+}
+
+export async function listEncounters(): Promise<EncounterRecord[]> {
+  const db = await getDb();
+  const all = await db.getAll("encounters");
+  return sortNewestFirst(all);
+}
+
+export async function updateEncounter(
+  id: string,
+  patch: Partial<EncounterRecord>
+): Promise<EncounterRecord | null> {
+  const db = await getDb();
+  const existing = await db.get("encounters", id);
+  if (!existing) return null;
+  const updated: EncounterRecord = { ...existing, ...patch, id: existing.id };
+  await db.put("encounters", updated);
+  return updated;
+}
+
+export async function saveBroadcast(record: BroadcastRecord): Promise<void> {
+  const db = await getDb();
+  await db.put("broadcasts", record);
+}
+
+export async function listBroadcasts(): Promise<BroadcastRecord[]> {
+  const db = await getDb();
+  const all = await db.getAll("broadcasts");
+  return sortNewestFirst(all);
+}
+
+export async function saveArchiveEntry(entry: ArchiveEntry): Promise<void> {
+  if (!entry.consent?.tier) {
+    throw new Error("Archive entry cannot be saved without a consent tier.");
+  }
+  if (
+    typeof entry.consent.whoAgreed !== "string" ||
+    !entry.consent.whoAgreed.startsWith("DEMO")
+  ) {
+    throw new Error(
+      'Hackathon demo archive entries require consent.whoAgreed to start with "DEMO".'
+    );
+  }
+  const db = await getDb();
+  await db.put("archiveEntries", entry);
+}
+
+export async function listArchiveEntries(): Promise<ArchiveEntry[]> {
+  const db = await getDb();
+  const all = await db.getAll("archiveEntries");
+  return sortNewestFirst(all);
+}
+
+export async function getSettings(): Promise<AppSettings> {
+  const db = await getDb();
+  const stored = await db.get("settings", SETTINGS_KEY);
+  return stored ? { ...DEFAULT_SETTINGS, ...stored } : { ...DEFAULT_SETTINGS };
+}
+
+export async function saveSettings(settings: AppSettings): Promise<void> {
+  const db = await getDb();
+  await db.put("settings", settings, SETTINGS_KEY);
+}
+
+interface ExportPayload {
+  version: number;
+  exportedAt: string;
+  encounters: EncounterRecord[];
+  broadcasts: BroadcastRecord[];
+  archiveEntries: ArchiveEntry[];
+  settings: AppSettings;
+}
+
+export async function exportAllData(): Promise<string> {
+  const [encounters, broadcasts, archiveEntries, settings] = await Promise.all([
+    listEncounters(),
+    listBroadcasts(),
+    listArchiveEntries(),
+    getSettings(),
+  ]);
+
+  const payload: ExportPayload = {
+    version: DB_VERSION,
+    exportedAt: new Date().toISOString(),
+    encounters,
+    broadcasts,
+    archiveEntries,
+    settings,
+  };
+
+  return JSON.stringify(payload, null, 2);
+}
+
+export async function importAllData(json: string): Promise<{
+  encounters: number;
+  broadcasts: number;
+  archiveEntries: number;
+}> {
+  const parsed = JSON.parse(json) as Partial<ExportPayload>;
+  if (!parsed || typeof parsed !== "object") {
+    throw new Error("Invalid backup JSON format.");
+  }
+
+  const db = await getDb();
+  let encountersCount = 0;
+  let broadcastsCount = 0;
+  let archiveCount = 0;
+
+  if (Array.isArray(parsed.encounters)) {
+    for (const enc of parsed.encounters) {
+      await db.put("encounters", enc);
+      encountersCount += 1;
+    }
+  }
+
+  if (Array.isArray(parsed.broadcasts)) {
+    for (const bc of parsed.broadcasts) {
+      await db.put("broadcasts", bc);
+      broadcastsCount += 1;
+    }
+  }
+
+  if (Array.isArray(parsed.archiveEntries)) {
+    for (const entry of parsed.archiveEntries) {
+      await saveArchiveEntry(entry);
+      archiveCount += 1;
+    }
+  }
+
+  if (parsed.settings && typeof parsed.settings === "object") {
+    await saveSettings({ ...DEFAULT_SETTINGS, ...parsed.settings });
+  }
+
+  return {
+    encounters: encountersCount,
+    broadcasts: broadcastsCount,
+    archiveEntries: archiveCount,
+  };
+}

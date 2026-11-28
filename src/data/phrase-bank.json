@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ph_hazard_tsunami_warning",
+    "domain": "hazard",
+    "intent": "evacuate",
+    "english_gloss": "Tsunami warning. Move to higher ground. Vessels to deep sea.",
+    "hindi": "सूनामी चेतावनी। ऊँची जगह पर जाएँ। नावों को गहरे समुद्र में ले जाएँ।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; official alert templates exist in the A&N SEOC SOP (siren codes). Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "car"
+  },
+  {
+    "id": "ph_hazard_cyclone_warning",
+    "domain": "hazard",
+    "intent": "evacuate",
+    "english_gloss": "Cyclone warning. Stay indoors. Do not go to sea.",
+    "hindi": "चक्रवात चेतावनी। घर के अंदर रहें। समुद्र में न जाएँ।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; official alert templates exist in the A&N SEOC SOP. Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "unspecified"
+  },
+  {
+    "id": "ph_health_danger_child",
+    "domain": "health",
+    "intent": "symptom_report",
+    "english_gloss": "This child needs urgent care. We will go to the hospital.",
+    "hindi": "इस बच्चे को तुरंत इलाज की ज़रूरत है। हम अस्पताल जाएँगे।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; adapted from IMNCI danger-sign referral messaging. Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "unspecified"
+  },
+  {
+    "id": "ph_health_fever_rdt",
+    "domain": "health",
+    "intent": "symptom_report",
+    "english_gloss": "We need to test for malaria before any malaria medicine.",
+    "hindi": "मलेरिया की कोई भी दवा देने से पहले मलेरिया की जाँच ज़रूरी है।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; national malaria test-before-treat guidance. Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "unspecified"
+  },
+  {
+    "id": "ph_health_ors",
+    "domain": "health",
+    "intent": "symptom_report",
+    "english_gloss": "Give oral rehydration (ORS) for diarrhoea. Return if worse.",
+    "hindi": "दस्त के लिए ओआरएस (ORS) घोल दें। हालत बिगड़ने पर वापस आएँ।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; standard IMNCI ORS diarrhoea guidance. Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "unspecified"
+  },
+  {
+    "id": "ph_welfare_ration_update",
+    "domain": "legal_welfare",
+    "intent": "deadline_notice",
+    "english_gloss": "Please update your ration card details at the office by the date on the notice.",
+    "hindi": "कृपया नोटिस पर दी गई तारीख़ तक कार्यालय में अपने राशन कार्ड का विवरण अपडेट कराएँ।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; Smart PDS / Civil Supplies notice gloss. Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "unspecified"
+  },
+  {
+    "id": "ph_general_ask_repeat",
+    "domain": "other",
+    "intent": "other",
+    "english_gloss": "Please say that again, slowly.",
+    "hindi": "कृपया वह बात धीरे से दोबारा कहें।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; general field-worker clarification prompt. Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "unspecified"
+  },
+  {
+    "id": "ph_general_help_coming",
+    "domain": "hazard",
+    "intent": "ask_help",
+    "english_gloss": "Help is coming. Stay together.",
+    "hindi": "मदद आ रही है। साथ रहें।",
+    "nicobarese": "PENDING_VERIFICATION",
+    "source": "placeholder; emergency reassurance message. Not a dictionary citation.",
+    "verification_status": "unverified",
+    "dialect": "unspecified"
+  }
+]
