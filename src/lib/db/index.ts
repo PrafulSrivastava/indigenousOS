@@ -3,12 +3,14 @@ import type {
   AppSettings,
   ArchiveEntry,
   BroadcastRecord,
+  CustomStudyCard,
   EncounterRecord,
   Island,
+  LearningProgressRecord,
 } from "../model/types";
 
 const DB_NAME = "tribal-os";
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const SETTINGS_KEY = "singleton";
 
 interface TribalOSDB extends DBSchema {
@@ -27,6 +29,14 @@ interface TribalOSDB extends DBSchema {
   settings: {
     key: string;
     value: AppSettings;
+  };
+  learningProgress: {
+    key: string;
+    value: LearningProgressRecord;
+  };
+  customStudyCards: {
+    key: string;
+    value: CustomStudyCard;
   };
 }
 
@@ -63,6 +73,12 @@ function getDb(): Promise<IDBPDatabase<TribalOSDB>> {
         }
         if (!db.objectStoreNames.contains("settings")) {
           db.createObjectStore("settings");
+        }
+        if (!db.objectStoreNames.contains("learningProgress")) {
+          db.createObjectStore("learningProgress", { keyPath: "phraseId" });
+        }
+        if (!db.objectStoreNames.contains("customStudyCards")) {
+          db.createObjectStore("customStudyCards", { keyPath: "id" });
         }
       },
     });
@@ -141,6 +157,36 @@ export async function saveSettings(settings: AppSettings): Promise<void> {
   await db.put("settings", settings, SETTINGS_KEY);
 }
 
+export async function listLearningProgress(): Promise<LearningProgressRecord[]> {
+  const db = await getDb();
+  return await db.getAll("learningProgress");
+}
+
+export async function saveLearningProgress(
+  record: LearningProgressRecord
+): Promise<void> {
+  const db = await getDb();
+  await db.put("learningProgress", record);
+}
+
+export async function listCustomStudyCards(): Promise<CustomStudyCard[]> {
+  const db = await getDb();
+  const all = await db.getAll("customStudyCards");
+  return sortNewestFirst(all);
+}
+
+export async function saveCustomStudyCard(
+  card: CustomStudyCard
+): Promise<void> {
+  const db = await getDb();
+  await db.put("customStudyCards", card);
+}
+
+export async function deleteCustomStudyCard(id: string): Promise<void> {
+  const db = await getDb();
+  await db.delete("customStudyCards", id);
+}
+
 interface ExportPayload {
   version: number;
   exportedAt: string;
@@ -148,15 +194,20 @@ interface ExportPayload {
   broadcasts: BroadcastRecord[];
   archiveEntries: ArchiveEntry[];
   settings: AppSettings;
+  learningProgress?: LearningProgressRecord[];
+  customStudyCards?: CustomStudyCard[];
 }
 
 export async function exportAllData(): Promise<string> {
-  const [encounters, broadcasts, archiveEntries, settings] = await Promise.all([
-    listEncounters(),
-    listBroadcasts(),
-    listArchiveEntries(),
-    getSettings(),
-  ]);
+  const [encounters, broadcasts, archiveEntries, settings, learningProgress, customStudyCards] =
+    await Promise.all([
+      listEncounters(),
+      listBroadcasts(),
+      listArchiveEntries(),
+      getSettings(),
+      listLearningProgress(),
+      listCustomStudyCards(),
+    ]);
 
   const payload: ExportPayload = {
     version: DB_VERSION,
@@ -165,6 +216,8 @@ export async function exportAllData(): Promise<string> {
     broadcasts,
     archiveEntries,
     settings,
+    learningProgress,
+    customStudyCards,
   };
 
   return JSON.stringify(payload, null, 2);
@@ -174,6 +227,8 @@ export async function importAllData(json: string): Promise<{
   encounters: number;
   broadcasts: number;
   archiveEntries: number;
+  learningProgress?: number;
+  customStudyCards?: number;
 }> {
   const parsed = JSON.parse(json) as Partial<ExportPayload>;
   if (!parsed || typeof parsed !== "object") {
@@ -184,6 +239,8 @@ export async function importAllData(json: string): Promise<{
   let encountersCount = 0;
   let broadcastsCount = 0;
   let archiveCount = 0;
+  let learningCount = 0;
+  let customCardsCount = 0;
 
   if (Array.isArray(parsed.encounters)) {
     for (const enc of parsed.encounters) {
@@ -206,6 +263,20 @@ export async function importAllData(json: string): Promise<{
     }
   }
 
+  if (Array.isArray(parsed.learningProgress)) {
+    for (const rec of parsed.learningProgress) {
+      await saveLearningProgress(rec);
+      learningCount += 1;
+    }
+  }
+
+  if (Array.isArray(parsed.customStudyCards)) {
+    for (const card of parsed.customStudyCards) {
+      await saveCustomStudyCard(card);
+      customCardsCount += 1;
+    }
+  }
+
   if (parsed.settings && typeof parsed.settings === "object") {
     await saveSettings({ ...DEFAULT_SETTINGS, ...parsed.settings });
   }
@@ -214,5 +285,7 @@ export async function importAllData(json: string): Promise<{
     encounters: encountersCount,
     broadcasts: broadcastsCount,
     archiveEntries: archiveCount,
+    learningProgress: learningCount,
+    customStudyCards: customCardsCount,
   };
 }

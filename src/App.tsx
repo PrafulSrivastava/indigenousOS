@@ -6,6 +6,7 @@ import { ArchivePage } from "./pages/ArchivePage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { EvalPage } from "./pages/EvalPage";
 import { IntakePage } from "./pages/IntakePage";
+import { LearnPage } from "./pages/LearnPage";
 
 export function App() {
   return (
@@ -17,6 +18,7 @@ export function App() {
             <Route path="/intake" element={<IntakePage />} />
             <Route path="/announcer" element={<AnnouncerPage />} />
             <Route path="/archive" element={<ArchivePage />} />
+            <Route path="/learn" element={<LearnPage />} />
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/eval" element={<EvalPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />

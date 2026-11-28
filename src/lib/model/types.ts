@@ -264,3 +264,24 @@ export interface StockDemoData {
   note: string;
   items: StockDemoItem[];
 }
+
+export type LearningStatus = "new" | "learning" | "mastered";
+
+export interface LearningProgressRecord {
+  phraseId: string;
+  status: LearningStatus;
+  correctCount: number;
+  attempts: number;
+  lastReviewedAt: string;
+  aiDraft?: string;
+}
+
+export interface CustomStudyCard {
+  id: string;
+  createdAt: string;
+  english: string;
+  nicobareseDraft: string;
+  mode: "mock" | "local";
+  notes: string;
+}
+

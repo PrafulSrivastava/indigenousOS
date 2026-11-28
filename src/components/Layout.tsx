@@ -5,6 +5,7 @@ import {
   BarChart3,
   ClipboardList,
   Cpu,
+  GraduationCap,
   LayoutDashboard,
   Megaphone,
   SlidersHorizontal,
@@ -220,6 +221,16 @@ export function Layout() {
             >
               <Archive size={16} strokeWidth={1.5} aria-hidden="true" />
               Archive
+            </NavLink>
+
+            <NavLink
+              to="/learn"
+              className={({ isActive }) =>
+                `tab nav-tab ${isActive ? "tab-selected" : "tab-default"}`
+              }
+            >
+              <GraduationCap size={16} strokeWidth={1.5} aria-hidden="true" />
+              Learn
             </NavLink>
 
             <NavLink
