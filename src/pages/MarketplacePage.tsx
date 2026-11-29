@@ -45,6 +45,9 @@ import {
 } from "../lib/marketplace/helpers";
 import { getTranslatorClient } from "../lib/model/client";
 import { useSettings } from "../components/SettingsContext";
+import { MarketplaceVonageOrderActions } from "../components/MarketplaceVonageOrderActions";
+import { MarketplaceHubDispatchPanel } from "../components/MarketplaceHubDispatchPanel";
+import { MarketplaceVerifyWidget } from "../components/MarketplaceVerifyWidget";
 
 const CATEGORY_LABELS: Record<MarketplaceCategory, string> = {
   textiles_mats: "Textiles & Mats",
@@ -65,7 +68,7 @@ const PILLAR_ICONS: Record<InfrastructurePillar, LucideIcon> = {
 };
 
 export function MarketplacePage() {
-  const { settings } = useSettings();
+  const { settings, isOffline } = useSettings();
   const [listings, setListings] = useState<MarketplaceListing[]>(
     () => demoListingsJson as MarketplaceListing[]
   );
@@ -83,6 +86,8 @@ export function MarketplacePage() {
   const [orderQuantity, setOrderQuantity] = useState(1);
   const [buyerNote, setBuyerNote] = useState("");
   const [orderSuccessMsg, setOrderSuccessMsg] = useState<string | null>(null);
+  const [lastPlacedOrder, setLastPlacedOrder] = useState<MarketplaceOrder | null>(null);
+  const [formVerifiedPhone, setFormVerifiedPhone] = useState<string | null>(null);
 
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
   const [onboardingSubmitting, setOnboardingSubmitting] = useState(false);
@@ -191,6 +196,7 @@ export function MarketplacePage() {
     try {
       await saveMarketplaceOrder(newOrder);
       setOrders((prev) => [newOrder, ...prev]);
+      setLastPlacedOrder(newOrder);
       setOrderSuccessMsg(
         `Order confirmed! ID: ${newOrder.id}. ₹${newOrder.infraFundInr.toLocaleString("en-IN")} allocated to ${
           INFRASTRUCTURE_PILLARS[newOrder.infrastructurePillar].label
@@ -260,12 +266,14 @@ export function MarketplacePage() {
         storyVernacular: formStoryVernacular.trim() || undefined,
         vernacularLocale: formStoryVernacular.trim() ? formVernacularLocale : undefined,
         infrastructurePillar: formInfrastructurePillar,
+        ...(formVerifiedPhone ? { verifiedByPhone: formVerifiedPhone } : {}),
         isDemo: true,
       };
 
       await saveMarketplaceListing(newListing);
       setListings((prev) => [newListing, ...prev]);
       setIsOnboardingOpen(false);
+      setFormVerifiedPhone(null);
       setOnboardingSuccessToast(`Successfully onboarded "${newListing.title}" to the Indigenous Marketplace catalog!`);
       setTimeout(() => setOnboardingSuccessToast(null), 6000);
 
@@ -425,6 +433,11 @@ export function MarketplacePage() {
             );
           })}
         </div>
+      </div>
+
+      {/* Maritime Hub Consolidation Alerts (Vonage SMS) */}
+      <div style={{ marginBottom: "calc(var(--spacing) * 5)" }}>
+        <MarketplaceHubDispatchPanel orders={orders} isOffline={isOffline} />
       </div>
 
       {/* Toolbar: Search, Filters, GI Toggle & Onboard Button */}
@@ -789,23 +802,35 @@ export function MarketplacePage() {
 
               {/* Order Form or Success State */}
               {orderSuccessMsg ? (
-                <div
-                  className="marketplace-patr-banner"
-                  style={{ backgroundColor: "var(--status-low-bg)" }}
-                >
-                  <PackageCheck size={24} className="marketplace-patr-banner-icon" />
-                  <div style={{ display: "flex", flexDirection: "column", gap: "calc(var(--spacing) * 1)" }}>
-                    <span className="t-display-14m" style={{ color: "var(--chart-2)" }}>Order Placed Successfully</span>
-                    <p className="t-sans-12" style={{ margin: 0 }}>{orderSuccessMsg}</p>
-                    <button
-                      type="button"
-                      className="btn btn-secondary btn-xs"
-                      style={{ alignSelf: "flex-start", marginTop: "calc(var(--spacing) * 1.5)" }}
-                      onClick={() => setSelectedListing(null)}
-                    >
-                      Return to catalog
-                    </button>
+                <div className="stack-sm">
+                  <div
+                    className="marketplace-patr-banner"
+                    style={{ backgroundColor: "var(--status-low-bg)" }}
+                  >
+                    <PackageCheck size={24} className="marketplace-patr-banner-icon" />
+                    <div style={{ display: "flex", flexDirection: "column", gap: "calc(var(--spacing) * 1)" }}>
+                      <span className="t-display-14m" style={{ color: "var(--chart-2)" }}>Order Placed Successfully</span>
+                      <p className="t-sans-12" style={{ margin: 0 }}>{orderSuccessMsg}</p>
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-xs"
+                        style={{ alignSelf: "flex-start", marginTop: "calc(var(--spacing) * 1.5)" }}
+                        onClick={() => {
+                          setSelectedListing(null);
+                          setLastPlacedOrder(null);
+                        }}
+                      >
+                        Return to catalog
+                      </button>
+                    </div>
                   </div>
+                  {lastPlacedOrder && (
+                    <MarketplaceVonageOrderActions
+                      order={lastPlacedOrder}
+                      listing={selectedListing}
+                      isOffline={isOffline}
+                    />
+                  )}
                 </div>
               ) : (
                 <form onSubmit={handlePlaceOrder} style={{ display: "flex", flexDirection: "column", gap: "calc(var(--spacing) * 3)" }}>
@@ -1175,6 +1200,13 @@ export function MarketplacePage() {
                   />
                 </label>
               </div>
+
+              {/* Cooperative Lead Verification (Vonage Verify OTP) */}
+              <MarketplaceVerifyWidget
+                isOffline={isOffline}
+                verifiedPhone={formVerifiedPhone}
+                onVerified={(phone) => setFormVerifiedPhone(phone || null)}
+              />
 
               <div style={{ display: "flex", justifyContent: "flex-end", gap: "calc(var(--spacing) * 2)" }}>
                 <button
