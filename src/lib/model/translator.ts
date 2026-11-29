@@ -1,3 +1,4 @@
+import { DictionaryGatedTranslator } from "../dictionary/gate";
 import { stripReasoningAndFences } from "./local-client";
 import type {
   TranslationDirection,
@@ -225,8 +226,10 @@ export function getTranslatorConfig(): {
 
 export function getTranslatorClient(): TranslatorClient {
   const config = getTranslatorConfig();
-  if (config.mode === "local") {
-    return new LocalTranslatorClient(config.url, config.name);
-  }
-  return new MockTranslatorClient();
+  const inner =
+    config.mode === "local"
+      ? new LocalTranslatorClient(config.url, config.name)
+      : new MockTranslatorClient();
+  // The model is only called when every word is in the Car Nicobarese dictionary.
+  return new DictionaryGatedTranslator(inner);
 }

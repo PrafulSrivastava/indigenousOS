@@ -13,6 +13,8 @@ const PREVIEW = Boolean(process.env.E2E_PREVIEW);
 export default defineConfig({
   testDir: "e2e",
   timeout: 30_000,
+  // A whole run takes about 15 seconds; stop a stuck run instead of hanging.
+  globalTimeout: 5 * 60_000,
   expect: { timeout: 7_000 },
   fullyParallel: true,
   retries: 0,

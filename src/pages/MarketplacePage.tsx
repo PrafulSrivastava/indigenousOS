@@ -45,6 +45,7 @@ import {
   resolveMarketplaceImage,
 } from "../lib/marketplace/helpers";
 import { getTranslatorClient } from "../lib/model/client";
+import { DictionaryGapError } from "../lib/dictionary/gate";
 import { useSettings } from "../components/SettingsContext";
 
 const CATEGORY_LABELS: Record<MarketplaceCategory, string> = {
@@ -212,8 +213,12 @@ export function MarketplacePage() {
       const res = await translator.translate(formStoryVernacular, "ncb_to_en");
       setFormStoryEnglish(res.translatedText);
     } catch (err) {
-      console.error("Story translation failed:", err);
-      setOnboardingError("Translation service unavailable. You can enter the English story manually.");
+      if (!(err instanceof DictionaryGapError)) console.error("Story translation failed:", err);
+      setOnboardingError(
+        err instanceof DictionaryGapError
+          ? `${err.message} You can enter the English story manually.`
+          : "Translation service unavailable. You can enter the English story manually."
+      );
     } finally {
       setTranslatingStory(false);
     }

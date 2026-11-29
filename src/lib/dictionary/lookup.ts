@@ -5,8 +5,14 @@
  * entry of the parsed Rajasingh (2019) dictionary in src/data/car-dictionary-rajasingh.json.
  * Nothing is generated. Words the dictionary lacks are reported as missing, and a
  * negated sentence is flagged because the dictionary has no word for "not".
+ *
+ * English coverage is widened by src/data/english-synonyms.json: a key-value list of
+ * dictionary glosses and other English words with the same meaning ("kid" -> "child").
+ * A synonym only ever points at an existing dictionary entry, so it never adds a new
+ * Nicobarese word, and it never overrides a real dictionary gloss.
  */
 import dictionary from "../../data/car-dictionary-rajasingh.json";
+import synonymData from "../../data/english-synonyms.json";
 
 export interface DictionaryEntry {
   en: string;
@@ -16,11 +22,15 @@ export interface DictionaryEntry {
 }
 
 export interface KeywordMatch {
-  /** The English word or phrase as it appears in the dictionary gloss. */
+  /** The English word or phrase as it appears in the sentence. */
   english: string;
   /** The Car Nicobarese form from the dictionary. */
   car: string;
   pos: string;
+  /** The dictionary's English gloss for this entry. */
+  gloss: string;
+  /** True when the sentence's word matched through the synonym list, not the gloss itself. */
+  viaSynonym: boolean;
 }
 
 export interface KeywordResult {
@@ -46,29 +56,8 @@ const STOPWORDS = new Set([
 
 const NEGATION = /\b(not|no|never|cannot|don't|doesn't|didn't|won't|can't|isn't|aren't|n't)\b/i;
 
-/** Short English names for long dictionary glosses. */
-const ALIASES: Record<string, string> = {
-  i: "i, first person singular pronoun",
-  you: "you (sg), second person singular pronoun",
-  we: "we (pl-incl), first person plural inclusive pronoun",
-  he: "he or she, third person singular human pronoun",
-  she: "he or she, third person singular human pronoun",
-  they: "they (hu-pl), third person human plural pronoun",
-  today: "present and future time of today",
-  one: "cardinal numeral, one",
-  two: "cardinal numeral, two",
-  three: "cardinal numeral, three",
-  stay: "to stay, to halt",
-  night: "darkness",
-  hill: "to climb up hill",
-  "higher ground": "to climb up hill",
-  tsunami: "tidal wave",
-  vessel: "boat",
-  hurt: "to pain",
-  hungry: "hunger",
-  thirsty: "thirst",
-  afraid: "to fear",
-};
+/** English synonyms, keyed by the exact dictionary gloss. */
+export const SYNONYMS: Record<string, string[]> = synonymData.synonyms;
 
 function stem(word: string): string {
   let w = word.toLowerCase();
@@ -97,11 +86,16 @@ function keyOf(phrase: string): string {
     .join(" ");
 }
 
-const INDEX = new Map<string, DictionaryEntry>();
+interface IndexedEntry {
+  entry: DictionaryEntry;
+  viaSynonym: boolean;
+}
 
-function addKey(phrase: string, entry: DictionaryEntry) {
+const INDEX = new Map<string, IndexedEntry>();
+
+function addKey(phrase: string, entry: DictionaryEntry, viaSynonym = false) {
   const key = keyOf(phrase);
-  if (key && !INDEX.has(key)) INDEX.set(key, entry);
+  if (key && !INDEX.has(key)) INDEX.set(key, { entry, viaSynonym });
 }
 
 const BY_GLOSS = new Map<string, DictionaryEntry>();
@@ -119,9 +113,16 @@ for (const entry of ENTRIES) {
     if (head.split(/\s+/).length <= 3) addKey(head, entry);
   }
 }
-for (const [alias, gloss] of Object.entries(ALIASES)) {
-  const entry = BY_GLOSS.get(gloss);
-  if (entry) INDEX.set(keyOf(alias), entry);
+/** Single words that are normally skipped as filler but are synonyms of a dictionary entry. */
+const SYNONYM_WORDS = new Set<string>();
+// Synonyms come last: a real dictionary gloss always wins over a synonym.
+for (const [gloss, words] of Object.entries(SYNONYMS)) {
+  const entry = BY_GLOSS.get(gloss.toLowerCase());
+  if (!entry) continue;
+  for (const word of words) {
+    addKey(word, entry, true);
+    if (!word.includes(" ")) SYNONYM_WORDS.add(word.toLowerCase());
+  }
 }
 
 const MAX_NGRAM = 4;
@@ -136,23 +137,26 @@ export function lookupKeywords(sentence: string): KeywordResult {
 
   let i = 0;
   while (i < tokens.length) {
-    let found: { entry: DictionaryEntry; length: number } | null = null;
+    let found: { hit: IndexedEntry; length: number } | null = null;
     for (let n = Math.min(MAX_NGRAM, tokens.length - i); n >= 1; n -= 1) {
       const slice = stems.slice(i, i + n);
-      if (n === 1 && STOPWORDS.has(tokens[i]) && !(tokens[i] in ALIASES)) break;
-      const entry = INDEX.get(slice.join(" "));
-      if (entry) {
-        found = { entry, length: n };
+      if (n === 1 && STOPWORDS.has(tokens[i]) && !SYNONYM_WORDS.has(tokens[i])) break;
+      const hit = INDEX.get(slice.join(" "));
+      if (hit) {
+        found = { hit, length: n };
         break;
       }
     }
     if (found) {
-      if (!seen.has(found.entry.car)) {
-        seen.add(found.entry.car);
+      const { entry, viaSynonym } = found.hit;
+      if (!seen.has(entry.car)) {
+        seen.add(entry.car);
         matches.push({
           english: tokens.slice(i, i + found.length).join(" "),
-          car: found.entry.car,
-          pos: found.entry.pos,
+          car: entry.car,
+          pos: entry.pos,
+          gloss: entry.en,
+          viaSynonym,
         });
       }
       i += found.length;
@@ -164,4 +168,9 @@ export function lookupKeywords(sentence: string): KeywordResult {
   }
 
   return { matches, negated, missing };
+}
+
+/** The dictionary entry for an exact English gloss, or undefined. */
+export function entryForGloss(gloss: string): DictionaryEntry | undefined {
+  return BY_GLOSS.get(gloss.toLowerCase());
 }

@@ -234,3 +234,49 @@ test.describe("Header", () => {
     }
   });
 });
+
+test.describe("Dictionary check before the model", () => {
+  test("Nicobarese with a word outside the dictionary is not sent to the model", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/report");
+    await page.getByRole("group", { name: "Input language" }).getByRole("button", { name: "Nicobarese" }).click();
+    await page.locator("#intake-utterance").fill("chuh blorp");
+    await page.getByRole("button", { name: "Translate and check" }).click();
+    const alert = page.getByRole("alert").filter({ hasText: "Not sent to the model" });
+    await expect(alert).toBeVisible();
+    await expect(alert).toContainText('"blorp"');
+    await expect(page.locator(".result-card")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("an English phrase with no dictionary word for 'not' gets no AI draft", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/learn");
+    await page.getByRole("button", { name: /Try a phrase/ }).first().click();
+    await page.getByPlaceholder("Type an everyday English phrase...").fill("Do not go to the sea");
+    await page.getByRole("button", { name: /Translate to Nicobarese/ }).click();
+    await expect(page.getByRole("alert").filter({ hasText: "Not sent to the model" })).toContainText('"not"');
+    expect(errors).toEqual([]);
+  });
+
+  test("the Nicobarese demo example still reaches the model", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/report");
+    await loadExample(page, /example report/, /in Nicobarese/);
+    await page.getByRole("button", { name: "Translate and check" }).click();
+    await expect(page.locator(".result-card")).toBeVisible();
+    await expect(page.getByText("Not sent to the model")).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("synonyms widen the dictionary @phone", async ({ page }) => {
+    await page.goto("/words");
+    await page.getByLabel("What do you need to say?").fill("The kid is throwing up");
+    await page.getByRole("button", { name: "Find words" }).click();
+    const panel = page.locator(".keyword-panel");
+    await expect(panel).toContainText("nyīö");
+    await expect(panel).toContainText("(dictionary: child)");
+    await expect(panel).toContainText("ku-vāv");
+    await expect(panel).not.toContainText("No dictionary word for");
+  });
+});

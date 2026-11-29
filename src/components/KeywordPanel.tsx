@@ -38,6 +38,7 @@ export function KeywordPanel({
               </span>
               <span className="keyword-en">
                 {m.english}
+                {m.viaSynonym ? ` (dictionary: ${m.gloss.split(",")[0]})` : ""}
                 {large && m.pos ? ` · ${m.pos}` : ""}
               </span>
             </li>
