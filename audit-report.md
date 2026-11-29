@@ -1,4 +1,4 @@
-# Tribal OS intake audit
+# indigenous OS intake audit
 
 Quick audit of `http://localhost:5173/` on 28 November 2026, scored by four auditors (UX, visual, accessibility, content). Source: `.scaff/audits/a-2dc526ee`.
 

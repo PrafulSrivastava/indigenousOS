@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="indigenous OS five-leaf clover logo">
+  <title>indigenous OS Logo</title>
+  <defs>
+    <!-- Left and right halves of a single obcordate (heart-shaped) clover leaf for subtle two-tone fold depth -->
+    <path
+      id="leaf-left"
+      d="M 64 56 L 64 23 C 58.5 14, 46 15, 45.5 26 C 45 37, 56 47, 64 56 Z"
+    />
+    <path
+      id="leaf-right"
+      d="M 64 56 L 64 23 C 69.5 14, 82 15, 82.5 26 C 83 37, 72 47, 64 56 Z"
+    />
+  </defs>
+
+  <!-- Curved stem emerging cleanly between the bottom two leaves -->
+  <path
+    d="M 64 60 C 64 85, 65 103, 88 113"
+    stroke="#2c8e66"
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+
+  <!-- 1. Top (0 deg): Island Forest Green -->
+  <g transform="rotate(0 64 58)">
+    <use href="#leaf-left" fill="#2c8e66" />
+    <use href="#leaf-right" fill="#1f6d4d" />
+  </g>
+
+  <!-- 2. Upper Right (72 deg): Hibiscus Coral Rose -->
+  <g transform="rotate(72 64 58)">
+    <use href="#leaf-left" fill="#e04f98" />
+    <use href="#leaf-right" fill="#f072ad" />
+  </g>
+
+  <!-- 3. Lower Right (144 deg): Warm Ochre Gold -->
+  <g transform="rotate(144 64 58)">
+    <use href="#leaf-left" fill="#e0a93a" />
+    <use href="#leaf-right" fill="#cd9c34" />
+  </g>
+
+  <!-- 4. Lower Left (216 deg): Lagoon Teal -->
+  <g transform="rotate(216 64 58)">
+    <use href="#leaf-left" fill="#187e8d" />
+    <use href="#leaf-right" fill="#28b0c2" />
+  </g>
+
+  <!-- 5. Upper Left (288 deg): Ocean Blue -->
+  <g transform="rotate(288 64 58)">
+    <use href="#leaf-left" fill="#187cc8" />
+    <use href="#leaf-right" fill="#0a6cc2" />
+  </g>
+</svg>

@@ -50,7 +50,7 @@ describe("Marketplace Vonage Integration", () => {
     it("contains all required components: tag, order ID, quantity, title, hub, payouts, and co-op", () => {
       const sms = formatOrderPayoutSms(mockOrder, mockListing);
 
-      expect(sms).toContain("[TRIBAL-OS ORDER]");
+      expect(sms).toContain("[INDIGENOUS-OS ORDER]");
       expect(sms).toContain(mockOrder.id);
       expect(sms).toContain(`${mockOrder.quantity}x ${mockListing.title}`);
       expect(sms).toContain(`Hub: ${mockOrder.hub}`);
@@ -71,7 +71,7 @@ describe("Marketplace Vonage Integration", () => {
 
       const sms = formatOrderPayoutSms(mockOrder, longListing);
       expect(sms.length).toBeLessThanOrEqual(360);
-      expect(sms).toContain("[TRIBAL-OS ORDER]");
+      expect(sms).toContain("[INDIGENOUS-OS ORDER]");
       expect(sms).toContain(mockOrder.id);
       expect(sms.endsWith("…")).toBe(true);
     });
@@ -97,7 +97,7 @@ describe("Marketplace Vonage Integration", () => {
     it("filters orders by matching hub and formats cooperative alert with ship ETA and payout totals", () => {
       const coopSms = formatHubConsolidationSms("Car Nicobar Hub", orders, "cooperative", 36);
 
-      expect(coopSms).toContain("[TRIBAL-OS HUB ALERT: Car Nicobar Hub]");
+      expect(coopSms).toContain("[INDIGENOUS-OS HUB ALERT: Car Nicobar Hub]");
       expect(coopSms).toContain("36h");
       // 2 orders for Car Nicobar Hub, total payout: 3840 + 1600 = 5440
       expect(coopSms).toContain("Pending orders: 2");
@@ -109,7 +109,7 @@ describe("Marketplace Vonage Integration", () => {
     it("formats buyer update informing that orders cleared hub for consolidated mainland dispatch", () => {
       const buyerSms = formatHubConsolidationSms("Car Nicobar Hub", orders, "buyer", 48);
 
-      expect(buyerSms).toContain("[TRIBAL-OS DISPATCH UPDATE]");
+      expect(buyerSms).toContain("[INDIGENOUS-OS DISPATCH UPDATE]");
       expect(buyerSms).toContain("cleared Car Nicobar Hub");
       expect(buyerSms).toContain("consolidated mainland dispatch");
       expect(buyerSms).toContain("48h");
@@ -119,7 +119,7 @@ describe("Marketplace Vonage Integration", () => {
     it("falls back gracefully to all orders if no orders match the specified hub", () => {
       const fallbackSms = formatHubConsolidationSms("Unknown Island Hub", orders, "cooperative", 24);
 
-      expect(fallbackSms).toContain("[TRIBAL-OS HUB ALERT: Unknown Island Hub]");
+      expect(fallbackSms).toContain("[INDIGENOUS-OS HUB ALERT: Unknown Island Hub]");
       // Falls back to all 3 orders: 3840 + 1600 + 2400 = 7840
       expect(fallbackSms).toContain("Pending orders: 3");
       expect(fallbackSms).toContain("Rs.7840");
@@ -197,7 +197,7 @@ describe("Marketplace Vonage Integration", () => {
       }) as unknown as typeof fetch;
 
       const res = await startCooperativeVerify(
-        { to: "+919876543210", brand: "TribalOS Craft" },
+        { to: "+919876543210", brand: "indigenous OS Craft" },
         "http://test-relay:8787",
         mockFetch
       );
@@ -205,7 +205,7 @@ describe("Marketplace Vonage Integration", () => {
       expect(requestedUrl).toBe("http://test-relay:8787/api/vonage/verify/start");
       expect(requestBody).toEqual({
         to: "+919876543210",
-        brand: "TribalOS Craft",
+        brand: "indigenous OS Craft",
       });
       expect(res.ok).toBe(true);
       expect(res.requestId).toBe("req-vonage-888");
@@ -272,7 +272,7 @@ describe("Marketplace Vonage Integration", () => {
     it("formats artisan voice script with co-op, item, quantity, hub, and exact ₹ payouts", () => {
       const script = formatArtisanVoiceScript(mockOrder, mockListing);
 
-      expect(script).toContain("TribalOS");
+      expect(script).toContain("indigenous OS");
       expect(script).toContain(mockListing.cooperativeName);
       expect(script).toContain(`${mockOrder.quantity} units of ${mockListing.title}`);
       expect(script).toContain(mockOrder.hub);

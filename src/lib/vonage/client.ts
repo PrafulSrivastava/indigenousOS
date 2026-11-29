@@ -50,13 +50,13 @@ export function formatReferralSms(
       .filter(Boolean)
       .join(", ") || "Unspecified";
 
-  let text = `[TRIBAL-OS REFERRAL]\nUrgency: ${card.urgency.toUpperCase()}\nFacility: ${facility}\nLocation: ${loc}\nSymptoms: ${symptoms}\nNo drugs prescribed (Schedule K)`;
+  let text = `[INDIGENOUS-OS REFERRAL]\nUrgency: ${card.urgency.toUpperCase()}\nFacility: ${facility}\nLocation: ${loc}\nSymptoms: ${symptoms}\nNo drugs prescribed (Schedule K)`;
 
   if (text.length > 360) {
     const fixedLen = text.length - symptoms.length;
     const allowedSymptoms = Math.max(10, 360 - fixedLen - 3);
     const truncated = symptoms.slice(0, allowedSymptoms).trimEnd() + "…";
-    text = `[TRIBAL-OS REFERRAL]\nUrgency: ${card.urgency.toUpperCase()}\nFacility: ${facility}\nLocation: ${loc}\nSymptoms: ${truncated}\nNo drugs prescribed (Schedule K)`;
+    text = `[INDIGENOUS-OS REFERRAL]\nUrgency: ${card.urgency.toUpperCase()}\nFacility: ${facility}\nLocation: ${loc}\nSymptoms: ${truncated}\nNo drugs prescribed (Schedule K)`;
   }
 
   return text;
@@ -67,7 +67,7 @@ export function formatBroadcastSms(
   island: Island
 ): string {
   const islandName = ISLAND_LABELS[island] || island;
-  return `[TRIBAL-OS ALERT: ${islandName}]\nRef: ${phrase.id}\nEN: ${phrase.english_gloss}\nHI: ${phrase.hindi}`;
+  return `[INDIGENOUS-OS ALERT: ${islandName}]\nRef: ${phrase.id}\nEN: ${phrase.english_gloss}\nHI: ${phrase.hindi}`;
 }
 
 export interface DispatchSmsResult {

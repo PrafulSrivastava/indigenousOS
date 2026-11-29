@@ -51,7 +51,7 @@ export function MarketplaceVerifyWidget({
     try {
       const res = await startCooperativeVerify({
         to: cleanPhone,
-        brand: "TribalOS",
+        brand: "indigenousOS",
         isOffline,
       });
 

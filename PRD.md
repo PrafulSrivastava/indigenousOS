@@ -1,17 +1,17 @@
-# Tribal OS — Product Requirements Document
+# indigenous OS — Product Requirements Document
 
-**Product:** Tribal OS hackathon app (Big Berlin Hack, 28–29 Nov 2026)
+**Product:** indigenous OS hackathon app (Big Berlin Hack, 28–29 Nov 2026)
 **Audience:** Praful and a coding agent (Cursor) building the app in parallel with Distil model training
 **Status:** Implementation-ready. Build against the mock first; swap to a local OpenAI-compatible endpoint when the teammate's model is ready.
 **Owner:** Praful Srivastava
 **Deadline:** Sunday 29 Nov 2026, 14:00 CET (Berlin) submission; live demos 15:30
-**Related research:** [Tribal OS: Idea Check and App Concept](https://cursor.com/canvas/store-39e2ccfc-2bf5-418c-87fe-1c5fa10b1579/c1b90188-2b5d-46c7-8d80-1e3e1282a9be)
+**Related research:** [indigenous OS: Idea Check and App Concept](https://cursor.com/canvas/store-39e2ccfc-2bf5-418c-87fe-1c5fa10b1579/c1b90188-2b5d-46c7-8d80-1e3e1282a9be)
 
 ---
 
 ## 1. One-liner
 
-Tribal OS is a council-governed, offline meaning layer: alerts, health advice and legal notices travel from the mainland to Nicobar communities, and living remedies, recipes and practices travel back into a community-owned archive, all starting from verified phrases and never from machine-invented Nicobarese.
+indigenous OS is a council-governed, offline meaning layer: alerts, health advice and legal notices travel from the mainland to Nicobar communities, and living remedies, recipes and practices travel back into a community-owned archive, all starting from verified phrases and never from machine-invented Nicobarese.
 
 ---
 
@@ -84,8 +84,8 @@ The model must return a single JSON object, no markdown fences, matching the sch
 ```json
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tribal-os.local/schema/meaning-card.json",
-  "title": "TribalOSMeaningCard",
+  "$id": "https://indigenous-os.local/schema/meaning-card.json",
+  "title": "IndigenousOSMeaningCard",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -332,7 +332,7 @@ Do not name a real medicinal species in seed or demo copy unless the exact wordi
 The local client sends one system message and one user message. The system prompt is stored in `src/lib/model/system-prompt.ts` and must stay identical between training-time instructions (if the teammate uses it) and inference.
 
 ```
-You are the Tribal OS meaning extractor. Read one utterance and return a single JSON object that matches the TribalOSMeaningCard schema. No markdown, no preamble, no trailing text.
+You are the indigenous OS meaning extractor. Read one utterance and return a single JSON object that matches the IndigenousOSMeaningCard schema. No markdown, no preamble, no trailing text.
 
 Rules:
 - Detect domain as one of: health, hazard, legal_welfare, knowledge_practice, other.
@@ -506,14 +506,14 @@ This shape works for llama.cpp (`llama-server --port 8080`, OpenAI-compatible) a
 ```
 VITE_MODEL_MODE=mock
 VITE_MODEL_URL=http://127.0.0.1:8080
-VITE_MODEL_NAME=tribal-os
+VITE_MODEL_NAME=indigenous-os
 ```
 
 | Variable | Values | Default |
 | --- | --- | --- |
 | `VITE_MODEL_MODE` | `mock` \| `local` | `mock` |
 | `VITE_MODEL_URL` | origin of the OpenAI-compatible server, no trailing slash | `http://127.0.0.1:8080` |
-| `VITE_MODEL_NAME` | model id the local server expects | `tribal-os` |
+| `VITE_MODEL_NAME` | model id the local server expects | `indigenous-os` |
 
 Factory: `getModelClient(): ModelClient` reads `import.meta.env.VITE_MODEL_MODE` (default `"mock"`) and returns the mock or local client. A small "Model: mock | local" chip in the app header reflects the live mode so a judge can see it. Changing mode requires a rebuild or dev-server restart; do not add a runtime toggle that accidentally hits a cloud API.
 
@@ -571,7 +571,7 @@ UI rule: wherever Nicobarese would appear, show a clearly styled badge **"Pendin
 
 ## 7. Data models (IndexedDB)
 
-Use a thin wrapper (e.g. `idb`) with database name `tribal-os` and version `1`. No network writes. Export/import JSON is a should-have for backup before the pitch.
+Use a thin wrapper (e.g. `idb`) with database name `indigenous-os` and version `1`. No network writes. Export/import JSON is a should-have for backup before the pitch.
 
 ### Stores
 
@@ -648,7 +648,7 @@ Route: `/` or `/intake`
 
 **Layout**
 
-- Header: app name "Tribal OS", model-mode chip, offline chip, settings (island, village, role, locale).
+- Header: app name "indigenous OS", model-mode chip, offline chip, settings (island, village, role, locale).
 - Direction toggle: To mainland / To tribe / Archive (maps to `direction`).
 - Text area for the note (placeholder in English and Hindi).
 - Mic button: Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`), `lang` = `en-IN` or `hi-IN` from locale. If unsupported, hide the button and show "Voice input not supported in this browser". Speech is a convenience; typed text is the source of truth.
@@ -797,7 +797,7 @@ The teammate (or a script they run) produces this file. The app only displays it
   "notes": "Replace this file after the Distil eval run. Do not train on these examples.",
   "models": {
     "base": { "name": "Qwen3-1.7B-base (example — teammate fills actual name)" },
-    "tuned": { "name": "tribal-os Distil-tuned (example)" },
+    "tuned": { "name": "indigenous-os Distil-tuned (example)" },
     "cloud": { "name": "optional teacher / cloud reference, or omit this key" }
   },
   "metrics": [
@@ -984,7 +984,7 @@ Times are Berlin (CET). Adjust if starting later; cut from the bottom of the Cou
 ## 16. Repository layout (suggested)
 
 ```
-tribal-os/
+indigenous-os/
   PRD.md
   DESIGN_SYSTEM.md
   mock-cards.json
@@ -1020,12 +1020,12 @@ tribal-os/
 Copy everything in the block below into a new coding agent chat at the repository root (`./`). Do not invent Nicobarese. Do not add cloud LLM calls.
 
 ```
-You are building the Tribal OS hackathon app described in ./PRD.md. Read ./PRD.md, ./DESIGN_SYSTEM.md, and ./mock-cards.json fully before writing code. Follow them exactly and style the UI using ./src/styles/design-tokens.css.
+You are building the indigenous OS hackathon app described in ./PRD.md. Read ./PRD.md, ./DESIGN_SYSTEM.md, and ./mock-cards.json fully before writing code. Follow them exactly and style the UI using ./src/styles/design-tokens.css.
 
 Goal: a production-quality, offline-first web app using Vite + React + TypeScript + vite-plugin-pwa that I can demo with Wi-Fi off and under DevTools Offline.
 
 Implement, in order:
-1. TypeScript types and a JSON Schema validator for TribalOSMeaningCard and ModelInput, exactly as in PRD §4.
+1. TypeScript types and a JSON Schema validator for IndigenousOSMeaningCard and ModelInput, exactly as in PRD §4.
 2. src/data/phrase-bank.json with the 8 seed IDs and unverified Hindi glosses in PRD §6. Every nicobarese field is the literal string PENDING_VERIFICATION. Never invent Nicobarese words or script.
 3. Copy or import ./mock-cards.json into the app. Implement MockClient keyword matching as in PRD §5.1 (direction hard filter, optional requireAny, strongKeywords single-hit or >=2 keyword hits, 400–800 ms latency).
 4. LocalClient that POSTs to ${VITE_MODEL_URL}/v1/chat/completions (OpenAI-compatible) with a 20s timeout using the system prompt in §4.5, stripping <think>...</think> blocks and markdown fences before JSON.parse. Factory getModelClient() switched by VITE_MODEL_MODE=mock|local (default mock). No cloud APIs.

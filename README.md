@@ -1,6 +1,6 @@
-# Tribal OS — Council-Governed Offline Meaning Layer
+# indigenous OS — Council-Governed Offline Meaning Layer
 
-Tribal OS is an offline-first communication, triage, and community-knowledge web app built for **Nicobar Islands** communities (Big Berlin Hack, 28–29 Nov 2026).
+indigenous OS is an offline-first communication, triage, and community-knowledge web app built for **Nicobar Islands** communities (Big Berlin Hack, 28–29 Nov 2026).
 
 It bridges two directions on a single offline backbone:
 - **Mainland → Community:** Official hazard alerts, health guidance, and welfare notices distilled into clear, high-contrast broadcasts and local-language drafts.
@@ -8,10 +8,26 @@ It bridges two directions on a single offline backbone:
 
 ---
 
-## Philosophy — Why Tribal OS
+## Index
+
+1. [Philosophy — Why indigenous OS](#philosophy--why-indigenous-os)
+2. [Complete Feature Set](#complete-feature-set)
+3. [Technology Stack](#technology-stack)
+4. [Literature & Research Foundation](#literature--research-foundation)
+   - [Official Protocol & Legal Sources](#official-protocol--legal-sources)
+   - [Field Evidence: Video & Audio References](#field-evidence-video--audio-references)
+5. [When to Use What](#when-to-use-what)
+6. [Quick Start](#quick-start)
+7. [Offline PWA Demo Path (Wi-Fi Off / DevTools Offline)](#offline-pwa-demo-path-wi-fi-off--devtools-offline)
+8. [Connecting a Local Model Server](#connecting-a-local-model-server)
+9. [Updating Eval Results](#updating-eval-results)
+
+---
+
+## Philosophy — Why indigenous OS
 
 1. **Offline is not a fallback; it is the baseline.**
-   Submarine cable faults and weekly-ship logistics mean remote islands cannot depend on cloud APIs during a medical emergency or tsunami warning. Tribal OS runs as a precached PWA with IndexedDB storage and local OpenAI-compatible inference (`LM Studio`, `llama.cpp`, or `Ollama`)—zero cloud calls on the hot path.
+   Submarine cable faults and weekly-ship logistics mean remote islands cannot depend on cloud APIs during a medical emergency or tsunami warning. indigenous OS runs as a precached PWA with IndexedDB storage and local OpenAI-compatible inference (`LM Studio`, `llama.cpp`, or `Ollama`)—zero cloud calls on the hot path.
 2. **Council governance over machine invention.**
    Low-resource languages like Nicobarese cannot safely rely on unchecked LLM output in life-critical situations. Verified phrases live in a human-curated phrase bank (`src/data/phrase-bank.json`). Any AI-generated Nicobarese draft is explicitly badged **"AI draft — pending council verification"** and never presented as council-approved. Vocabulary grows only through human verification.
 3. **Safety lives in deterministic code, not just model weights.**
@@ -27,7 +43,7 @@ It bridges two directions on a single offline backbone:
 
 ### 1. Bidirectional Offline Translation & Meaning Extraction
 - **Nicobarese ↔ English Local Translator (`src/lib/model/translator.ts`):** Translates Nicobarese input to English before meaning extraction (`ncb → en`), and translates English alerts/phrases into Nicobarese AI drafts (`en → ncb`).
-- **Structured Meaning Extractor (`src/lib/model/local-client.ts`, `mock-client.ts`):** Produces a strict `TribalOSMeaningCard` JSON object (`domain`, `intent`, `urgency`, `evacuation_flag`, `entities`, `practice`, `phrase_id`, `needs_review`, `restricted_cue`) enforced via JSON Schema (`response_format: json_schema` + pure-TS validator + 1 repair retry).
+- **Structured Meaning Extractor (`src/lib/model/local-client.ts`, `mock-client.ts`):** Produces a strict `IndigenousOSMeaningCard` JSON object (`domain`, `intent`, `urgency`, `evacuation_flag`, `entities`, `practice`, `phrase_id`, `needs_review`, `restricted_cue`) enforced via JSON Schema (`response_format: json_schema` + pure-TS validator + 1 repair retry).
 - **Swappable Modes (`VITE_MODEL_MODE` / `VITE_TRANSLATOR_MODE`):** Run `mock` (in-browser, zero dependencies) or `local` (LM Studio / `llama.cpp` / `Ollama` on LAN or `127.0.0.1`) independently.
 
 ### 2. Hard-Coded Clinical, Legal & Governance Safety Layer (`src/lib/safety/rules.ts`, `src/lib/protocols/matcher.ts`)
@@ -59,7 +75,109 @@ It bridges two directions on a single offline backbone:
 
 ### 6. Offline PWA & Persistence
 - **Service Worker (`vite-plugin-pwa`):** Precaches the app shell, all JSON data (including `protocols.json`), offline Gradium WAVs, and locally bundled fonts (`Geist` / `Inter Variable` / `IBM Plex Mono`) for full Wi-Fi-off and DevTools Offline reloads.
-- **IndexedDB (`tribal-os` v4 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, `settings`, `learningProgress`, `customStudyCards`, `outbox`, `marketplaceListings`, and `marketplaceOrders` locally on-device with JSON export/import.
+- **IndexedDB (`indigenous-os` v4 via `idb`):** Persists `encounters`, `broadcasts`, `archiveEntries`, `settings`, `learningProgress`, `customStudyCards`, `outbox`, `marketplaceListings`, and `marketplaceOrders` locally on-device with JSON export/import.
+
+---
+
+## Technology Stack
+
+Every technology in indigenous OS is chosen to support **offline-first island resilience**, **deterministic clinical/legal safety**, and **zero-cloud hot paths**.
+
+### Core Frontend & UI
+| Technology | Where | Why |
+| --- | --- | --- |
+| **React 19** (`react`, `react-dom`) | `package.json`, `src/App.tsx` | Component-based UI for the 7 field screens (Intake, Announcer, Archive, Learn, Marketplace, Dashboard, Eval). |
+| **TypeScript 5.7** | `tsconfig.json`, `tsconfig.app.json` | Strict compile-time safety across clinical schemas (`IndigenousOSMeaningCard`), consent records, IndexedDB stores, and protocol rules. |
+| **React Router v7** (`react-router-dom`) | `src/App.tsx` | Client-side routing across screens so navigation works seamlessly offline without server round-trips. |
+| **Custom CSS & Design Tokens** | `design-system/tokens.css`, `src/styles/field-theme.css` | Zero-runtime-overhead styling with high-contrast themes (including a 2–3m readable dark broadcast mode) and print styles (`window.print()`) for clinical referral notes. |
+| **Lucide React** (`lucide-react`) | `package.json` | Lightweight, tree-shakable SVG icons bundled directly into the app so no external icon CDN is needed offline. |
+| **Self-Hosted Fontsource Fonts** (`Geist`, `Geist Mono`, `Inter Variable`, `IBM Plex Mono`) | `src/main.tsx` | Local `.woff2` font bundles precached by the service worker—ensures legible typography and monospace clinical/eval data with zero external font network calls. |
+
+### Offline-First Architecture & Persistence
+| Technology | Where | Why |
+| --- | --- | --- |
+| **Vite 6** & `@vitejs/plugin-react` | `vite.config.ts` | Fast dev server, production bundling, and custom Connect middleware (used to proxy Gradium TTS server-side without exposing API keys). |
+| **PWA / Service Worker** (`vite-plugin-pwa` + Workbox) | `vite.config.ts`, `src/main.tsx` | Precaches the entire app shell, JSON datasets (`protocols.json`, dictionaries), fonts, marketplace images, and offline Gradium `.wav` files so the app reloads and runs in airplane mode. |
+| **IndexedDB** via **`idb`** (`indigenous-os` v4) | `src/lib/db/index.ts` | Structured, durable on-device storage across 9 object stores (`encounters`, `broadcasts`, `archiveEntries`, `settings`, `learningProgress`, `customStudyCards`, `outbox`, `marketplaceListings`, `marketplaceOrders`) with JSON backup export/import. |
+| **Browser `localStorage` & `navigator.onLine`** | `src/lib/usecases.ts`, `src/components/SettingsContext.tsx` | Tracks last active flow and detects/simulates offline state for store-and-forward queuing and audio fallbacks. |
+
+### Local AI, Translation & Deterministic Safety Layer
+| Technology | Where | Why |
+| --- | --- | --- |
+| **OpenAI-Compatible Local LLM Inference** (`LM Studio`, `llama.cpp`, `Ollama`) | `src/lib/model/local-client.ts`, `src/lib/model/translator.ts` | Runs meaning extraction (`google/gemma-4-12b` or Distil-tuned Car Nicobarese models) and bidirectional `ncb ↔ en` translation on `127.0.0.1` or LAN with zero cloud dependency. |
+| **JSON Schema Structured Outputs + Pure-TS Validator + Repair Retry** | `src/lib/model/local-client.ts`, `src/lib/model/schema.ts` | Enforces strict `IndigenousOSMeaningCard` output (`response_format: json_schema`, `reasoning_effort: "none"`) and auto-repairs malformed small-model outputs so UI and safety logic never crash on free-form text. |
+| **Swappable Mock Inference Engine** | `src/lib/model/mock-client.ts`, `src/lib/model/translator.ts` | Enables zero-dependency offline demos, CI, and Playwright E2E tests without needing a GPU or local LLM running. |
+| **Dictionary Coverage Gate** (Unicode NFC + Rajasingh Car Dictionary) | `src/lib/dictionary/gate.ts`, `src/data/car-dictionary-rajasingh.json` | Blocks translation calls containing out-of-vocabulary words or negations before hitting the LLM, preventing small models from hallucinating plausible-looking Nicobarese words. |
+| **Deterministic Clinical & Legal Rule Engine** | `src/lib/safety/rules.ts`, `src/lib/protocols/matcher.ts`, `src/data/protocols.json` | Safety lives in deterministic code, not model weights: overrides child/general danger signs to `critical`/`evacuation_flag`, enforces PVTG hard stops (Sentinelese/Jarawa/Shompen), non-prescribing Schedule K boundaries, Malaria RDT reminders, and CARE consent tiers. |
+
+### Voice & Audio Stack
+| Technology | Where | Why |
+| --- | --- | --- |
+| **Gradium HD TTS API** (Pre-rendered WAVs + Server-Side Vite Proxy) | `scripts/generate-gradium-audio.mjs`, `vite.config.ts`, `src/lib/voice/gradium.ts` | Pre-renders all 8 verified phrase-bank English alerts into offline precached `.wav` files (`public/audio/en/`), and proxies live TTS (`/api/gradium/tts`) server-side so `GRADIUM_API_KEY` is never exposed in browser JS. |
+| **HTML5 `Audio` API + Blob URL Caching** | `src/lib/voice/gradium.ts` | Plays precached `.wav` clips and caches live Gradium responses in memory during a session. |
+| **Web Speech API — `speechSynthesis`** | `src/lib/voice/gradium.ts`, `src/components/MarketplaceVonageOrderActions.tsx` | Zero-dependency offline fallback for English (`en-IN`), primary voice engine for Hindi (`hi-IN`), and local voice script previews. |
+| **Web Speech API — `SpeechRecognition` / `webkitSpeechRecognition`** | `src/pages/IntakePage.tsx` | Hands-free field dictation in `en-IN` and `hi-IN` for workers logging symptoms or notices in the field. |
+
+### Telecom & Store-and-Forward Relay
+| Technology | Where | Why |
+| --- | --- | --- |
+| **Node.js Native `http` Server** (Zero external dependencies) | `server/vonage-relay.mjs` | Lightweight local relay (`127.0.0.1:8787`) that keeps `VONAGE_API_KEY` / `VONAGE_API_SECRET` out of the browser, validates phone numbers/payloads, and supports a safe `dry_run` mode when live credentials aren't configured. |
+| **Vonage / Nexmo REST APIs** (SMS, Verify OTP, Voice NCCO) | `server/vonage-relay.mjs`, `src/lib/vonage/client.ts`, `src/lib/vonage/marketplace.ts` | Bridges remote island devices to mainland hospitals, councils, and cooperative buyers via low-bandwidth SMS (referrals, verified alerts, order/payout & hub consolidation), Verify OTP (cooperative lead authentication), and Voice NCCO alerts—backed by an IndexedDB store-and-forward outbox. |
+
+### Testing, Evaluation & Agentic Engineering
+| Technology | Where | Why |
+| --- | --- | --- |
+| **Vitest 3** | `vite.config.ts`, `src/lib/__tests__/` | Fast unit tests covering clinical safety rules, dictionary gating, schema validation, learning helpers, and marketplace/Vonage logic. |
+| **Playwright** (`@playwright/test`) | `playwright.config.ts`, `e2e/flows.spec.ts` | End-to-end browser verification across both desktop (`1440×900`) and mobile (`Pixel 7`) viewports against dev and production preview builds. |
+| **Held-Out Model Eval Harness Data** | `src/data/eval-results.json`, `src/pages/EvalPage.tsx` | Surfaces transparent model accuracy (`n = 606`) and real hallucination failure cases directly inside the app to justify the council-governed phrase bank and dictionary gate. |
+| **Google Antigravity** | End-to-end engineering workflow | Agentic AI development platform used to design, scaffold, implement, and verify the full multi-screen offline PWA—spanning local LLM integration, deterministic clinical/legal guardrails, Gradium audio, Vonage telecom relay, design tokens, and Vitest/Playwright test suites. |
+
+---
+
+## Literature & Research Foundation
+
+indigenous OS's legal boundaries, clinical triage rules, and product focus are grounded in **19 official statutory/clinical documents** and **documented field media evidence** from the Andaman & Nicobar Islands. (Also archived in the concept notes: [indigenous OS: Idea Check and App Concept](https://cursor.com/canvas/store-39e2ccfc-2bf5-418c-87fe-1c5fa10b1579/c1b90188-2b5d-46c7-8d80-1e3e1282a9be).)
+
+### Official Protocol & Legal Sources
+
+> **Start here for governance:** The **Tribal Councils Regulation 2009** is the foundational document for Nicobar District—it defines the legally recognized community consent authority.
+
+#### Contact & Access
+- [ANPATR 1956](https://andamannicobar.gov.in/admin-pannel/pressupload/1774441311_THE%20A&N%20ISLANDS%20\(PROTECTION%20OF%20ABORIGINAL%20TRIBES\)%20REGULATION,%201956.pdf) — A&N Administration gazette PDF.
+- [ANPATR Rules 1957](https://andamannicobar.gov.in/admin-pannel/pressupload/1774441311_THE%20A%26N%20ISLANDS%20%5BPROTECTION%20OF%20ABORGINAL%20TRIBES%5D%20RULES%2C%201957.pdf) — Permit and entry rules for tribal reserve areas.
+- [ANPATR Amendment 2012](https://andamannicobar.gov.in/admin-pannel/pressupload/1793879453_The%20Andaman%20%26%20Nicobar%20Islands%5BProtection%20of%20Aborginal%20Tribes%29%20Amendment%20Regulation-2012.pdf) — Scanned amendment gazette PDF (penalties, buffer zones, anti-photography protections).
+- [Jarawa Policy 2004](https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1515002) — Official PIB summary (full gazette text unavailable online).
+- [Shompen Policy 2015](https://tribal.nic.in/downloads/PVTG/The%20Andaman%20and%20Nicobar%20Gazette%20dated%2022-05-2015%20-%20Policy%20on%20Shompen%20Tribes%20of%20Great%20Nicobar%20Island.pdf) — Ministry of Tribal Affairs gazette copy for Great Nicobar Island.
+- [Sentinelese "eyes-on, hands-off" policy](https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1562728) — PIB note including the 5 km sea buffer.
+- [Tribal Councils Regulation 2009](https://andamannicobar.gov.in/admin-pannel/pressupload/1-120-Andaman%20and%20Nicobar%20Islands%20Tribal%20Councils%20Regulation%202009.pdf) — Confirmed statutory framework covering Nicobar District and defining local council consent authority.
+
+#### Health
+- [Malaria Diagnosis and Treatment Guidelines 2013](https://ncvbdc.mohfw.gov.in/Doc/Diagnosis-Treatment-Malaria-2013.pdf) — Clinical protocol.
+- [Malaria Elimination Strategy 2023–27](https://ncvbdc.mohfw.gov.in/Doc/National-Strategic-Plan-Malaria-2023-27.pdf) — Current national test-before-treat policy.
+- [Malaria Module for Frontline Workers 2025](https://ncvbdc.mohfw.gov.in/Doc/Malaria-Training-Module-MPHW-2025.pdf) — Health worker (MPHW) field playbook.
+- [Drugs Rules 1945](https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/drug_rules/Drugs%20Rules%2C%201945%20%281%29.pdf) — Consolidated PDF including Schedule K (non-prescribing boundaries).
+- [Telemedicine Practice Guidelines 2020](https://web.archive.org/web/20200326120000/https://www.mohfw.gov.in/pdf/Telemedicine.pdf) — Archived copy of the original MoHFW PDF (see also the [live eSanjeevani copy](https://esanjeevani.mohfw.gov.in/assets/guidelines/Telemedicine_Practice_Guidelines.pdf), which may be geo/network-restricted on some networks).
+- [NHSRC Standard Treatment Guidelines](https://qps.nhsrcindia.org/standard-treatment-guidelines/stg-guideline) — 13 condition-specific primary-care protocols.
+- [Health and Wellness Centre Operational Guidelines](https://nhm.gov.in/New_Updates_2018/NHM_Components/Health_System_Stregthening/Comprehensive_primary_health_care/letter/Operational_Guidelines_For_CPHC.pdf) — Comprehensive Primary Health Care (CPHC) centre operations.
+
+#### Knowledge & Data
+- [Biological Diversity Act 2002](https://www.nbaindia.nic.in/sites/default/files/2026-11/BD%20Act%202002%20-%20Gazette.pdf) — Gazette PDF.
+- [Biological Diversity Amendment 2023](https://nbaindia.nic.in/sites/default/files/2026-11/BDAct_2023.pdf) — Gazette PDF.
+- [Nagoya Protocol](https://www.cbd.int/abs/doc/protocol/nagoya-protocol-en.pdf) — Official CBD text (Prior Informed Consent / Mutually Agreed Terms).
+- [People's Biodiversity Register Guidelines 2013](https://www.nbaindia.nic.in/sites/default/files/2026-09/PBR%20Format%202013.pdf) — National Biodiversity Authority format.
+- [CARE Principles](https://www.gida-global.org/careprinciples) — Global Indigenous Data Alliance framework for indigenous data governance.
+
+### Field Evidence: Video & Audio References
+
+Publicly documented media from the Andaman & Nicobar Islands reinforces why indigenous OS is designed first as a **triage, referral, and evacuation tool** rather than a generic translator. The clearest problem captured on camera is outer-island communities being cut off during serious medical emergencies—without specialist doctors, without reliable basic diagnostics (such as blood testing), and dependent on aircraft for evacuation. While language barriers are well documented in writing and linguistic archives, public video footage primarily highlights the acute access and evacuation bottleneck.
+
+**Key video & audio references (*A&N access struggles: video & audio evidence*):**
+- [The Great Nicobar Project: Development at What Cost?](https://www.youtube.com/watch?v=mQKhEQ9NDT0) (*The News Minute*, Jan 2026) — Around `48:19`, settlers describe being cut off in emergencies with no specialist doctors and no way to properly test blood (summary based on auto-captions).
+- [Andaman Nicobar Command exclusive](https://www.youtube.com/watch?v=FXPwGHmudyo) (*StratNewsGlobal*, May 2025) — The commander states that medical aid is insufficient, worst on Great Nicobar, and casualties have to be flown out day and night.
+- [So what is going on in Great Nicobar?](https://www.youtube.com/watch?v=rA0teTB0msU) (*From The Marginlands*, Sep 2025) — Documents how Nicobarese displaced after the 2004 tsunami have been asking to return home for 20 years.
+- **Additional documented cases & audio archives:** Ferry access footage, audio recordings regarding the last speaker of the Bo language, linguistic archive recordings, and documented medical evacuation cases including a **48-hour evacuation wait from Car Nicobar** and a **night airlift from Campbell Bay in July 2026**.
+
+> **Media & Ethics Safeguard:** Do **not** include close-up footage or photographs of the Jarawa or other protected tribes (PVTGs) in demos or pitch materials—filming protected tribes is legally restricted under ANPATR and A&N policies.
 
 ---
 
@@ -159,7 +277,7 @@ npm run generate:audio
 ```
 
 - **LM Studio:** Enable CORS in Developer settings (default port `1234`). `LocalClient` sends `reasoning_effort: "none"` and strict `response_format: { type: "json_schema" }`.
-- **llama.cpp:** `llama-server -m /path/to/model.gguf --host 127.0.0.1 --port 8080 --alias tribal-os`
+- **llama.cpp:** `llama-server -m /path/to/model.gguf --host 127.0.0.1 --port 8080 --alias indigenous-os`
 - **Ollama:** `OLLAMA_ORIGINS=* ollama serve` (default port `11434`).
 
 Restart `npm run dev` (or re-run `npm run build && npm run preview`) after changing `.env.local`.

@@ -14,7 +14,7 @@ export function formatOrderPayoutSms(
     INFRASTRUCTURE_PILLARS[order.infrastructurePillar]?.label ??
     order.infrastructurePillar;
 
-  let text = `[TRIBAL-OS ORDER] ${order.id}\n${order.quantity}x ${listing.title}\nHub: ${order.hub}\nArtisan (80%): Rs.${order.artisanPayoutInr}\nInfra (15%): Rs.${order.infraFundInr} (${pillarLabel})\nCo-op: ${listing.cooperativeName}`;
+  let text = `[INDIGENOUS-OS ORDER] ${order.id}\n${order.quantity}x ${listing.title}\nHub: ${order.hub}\nArtisan (80%): Rs.${order.artisanPayoutInr}\nInfra (15%): Rs.${order.infraFundInr} (${pillarLabel})\nCo-op: ${listing.cooperativeName}`;
 
   if (text.length > 360) {
     text = text.slice(0, 359).trimEnd() + "…";
@@ -47,7 +47,7 @@ export function formatHubConsolidationSms(
 
   if (target === "cooperative") {
     text =
-      `[TRIBAL-OS HUB ALERT: ${hub}]\n` +
+      `[INDIGENOUS-OS HUB ALERT: ${hub}]\n` +
       `Consolidation ship departs in ${shipEtaHours}h. ` +
       `Pending orders: ${count}, Total artisan payout: Rs.${totalArtisanPayout}. ` +
       `Please drop off items at ${hub} consolidation depot before departure.`;
@@ -57,7 +57,7 @@ export function formatHubConsolidationSms(
         ? `Order #${targetOrders[0]?.id || "1"}`
         : `${count} orders`;
     text =
-      `[TRIBAL-OS DISPATCH UPDATE]\n` +
+      `[INDIGENOUS-OS DISPATCH UPDATE]\n` +
       `${orderRef} cleared ${hub} for consolidated mainland dispatch. ` +
       `Scheduled vessel departure in ${shipEtaHours}h.`;
   }
@@ -123,7 +123,7 @@ export async function startCooperativeVerify(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         to: cleanTo,
-        brand: params.brand || "TribalOS Co-op",
+        brand: params.brand || "indigenous OS Co-op",
       }),
       ...(controller ? { signal: controller.signal } : {}),
     });
@@ -261,7 +261,7 @@ export function formatArtisanVoiceScript(
     order.infrastructurePillar;
 
   return (
-    `Greetings from TribalOS. A new verified purchase order has been placed for ` +
+    `Greetings from indigenous OS. A new verified purchase order has been placed for ` +
     `${listing.cooperativeName}. ` +
     `Item: ${order.quantity} unit${order.quantity === 1 ? "" : "s"} of ${listing.title}. ` +
     `Delivery destination is ${order.hub}. ` +

@@ -1,5 +1,5 @@
 /*
- * Tribal OS Application Styles
+ * indigenous OS Application Styles
  * Built on the Scaff design system (design-system/tokens.css).
  */
 
@@ -73,6 +73,13 @@ textarea {
   gap: calc(var(--spacing) * 2.5);
   text-decoration: none;
   color: var(--text-default);
+}
+
+.brand-logo {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-icon {

@@ -1,7 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#121212"/>
-  <rect x="14" y="14" width="15" height="15" rx="3" fill="#ddf299"/>
-  <rect x="35" y="14" width="15" height="15" rx="3" fill="#ffffff"/>
-  <rect x="14" y="35" width="15" height="15" rx="3" fill="#ffffff"/>
-  <rect x="35" y="35" width="15" height="15" rx="3" fill="#ddf299"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="indigenous OS logo">
+  <rect width="64" height="64" rx="14" fill="#f7f4ef" />
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#e5e2dd" stroke-width="1.5" />
+  <g transform="scale(0.5)">
+    <defs>
+      <path
+        id="leaf-left"
+        d="M 64 56 L 64 23 C 58.5 14, 46 15, 45.5 26 C 45 37, 56 47, 64 56 Z"
+      />
+      <path
+        id="leaf-right"
+        d="M 64 56 L 64 23 C 69.5 14, 82 15, 82.5 26 C 83 37, 72 47, 64 56 Z"
+      />
+    </defs>
+    <path
+      d="M 64 60 C 64 85, 65 103, 88 113"
+      stroke="#2c8e66"
+      stroke-width="5.5"
+      stroke-linecap="round"
+    />
+    <g transform="rotate(0 64 58)">
+      <use href="#leaf-left" fill="#2c8e66" />
+      <use href="#leaf-right" fill="#1f6d4d" />
+    </g>
+    <g transform="rotate(72 64 58)">
+      <use href="#leaf-left" fill="#e04f98" />
+      <use href="#leaf-right" fill="#f072ad" />
+    </g>
+    <g transform="rotate(144 64 58)">
+      <use href="#leaf-left" fill="#e0a93a" />
+      <use href="#leaf-right" fill="#cd9c34" />
+    </g>
+    <g transform="rotate(216 64 58)">
+      <use href="#leaf-left" fill="#187e8d" />
+      <use href="#leaf-right" fill="#28b0c2" />
+    </g>
+    <g transform="rotate(288 64 58)">
+      <use href="#leaf-left" fill="#187cc8" />
+      <use href="#leaf-right" fill="#0a6cc2" />
+    </g>
+  </g>
 </svg>

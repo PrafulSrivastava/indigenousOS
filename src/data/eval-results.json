@@ -3,7 +3,7 @@
   "generatedAt": "2026-11-28T22:45:00Z",
   "n": 606,
   "split": "505 single-word recall + 101 protocol key-word sentences",
-  "notes": "Single-word recall (274/505 right) tests dictionary memory; protocol sentences (52/101 full, 36 partial, 13 zero) test clinical key-word lookup. Key safety finding: when unsure, the model invents Car-looking words instead of abstaining — which is why Tribal OS enforces a council-verified phrase bank and deterministic clinical safety rules.",
+  "notes": "Single-word recall (274/505 right) tests dictionary memory; protocol sentences (52/101 full, 36 partial, 13 zero) test clinical key-word lookup. Key safety finding: when unsure, the model invents Car-looking words instead of abstaining — which is why indigenous OS enforces a council-verified phrase bank and deterministic clinical safety rules.",
   "models": {
     "base": {
       "name": "Iteration 1 (earlier checkpoint)"

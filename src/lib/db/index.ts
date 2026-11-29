@@ -13,11 +13,11 @@ import type {
   OutboxMessage,
 } from "../model/types";
 
-const DB_NAME = "tribal-os";
+const DB_NAME = "indigenous-os";
 const DB_VERSION = 4;
 const SETTINGS_KEY = "singleton";
 
-interface TribalOSDB extends DBSchema {
+interface IndigenousOSDB extends DBSchema {
   encounters: {
     key: string;
     value: EncounterRecord;
@@ -72,11 +72,11 @@ export const DEFAULT_SETTINGS: AppSettings = {
   locale: "en",
 };
 
-let dbPromise: Promise<IDBPDatabase<TribalOSDB>> | null = null;
+let dbPromise: Promise<IDBPDatabase<IndigenousOSDB>> | null = null;
 
-function getDb(): Promise<IDBPDatabase<TribalOSDB>> {
+function getDb(): Promise<IDBPDatabase<IndigenousOSDB>> {
   if (!dbPromise) {
-    dbPromise = openDB<TribalOSDB>(DB_NAME, DB_VERSION, {
+    dbPromise = openDB<IndigenousOSDB>(DB_NAME, DB_VERSION, {
       blocking(_currentVersion, _blockedVersion, event) {
         (event.target as IDBDatabase | null)?.close();
         dbPromise = null;

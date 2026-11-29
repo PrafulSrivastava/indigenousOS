@@ -35,16 +35,16 @@ export function Layout() {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header-inner">
-          <NavLink to="/" className="brand-link" aria-label="Tribal OS, all tasks">
-            <span className="brand-icon" aria-hidden="true">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
-                <rect x="1" y="1" width="5" height="5" rx="1" />
-                <rect x="8" y="1" width="5" height="5" rx="1" />
-                <rect x="1" y="8" width="5" height="5" rx="1" />
-                <rect x="8" y="8" width="5" height="5" rx="1" />
-              </svg>
-            </span>
-            <span className="brand-title">Tribal OS</span>
+          <NavLink to="/" className="brand-link" aria-label="indigenous OS, all tasks">
+            <img
+              src="/logo.svg"
+              alt=""
+              width={28}
+              height={28}
+              className="brand-logo"
+              aria-hidden="true"
+            />
+            <span className="brand-title">indigenous OS</span>
           </NavLink>
 
           <div className="header-status-group">

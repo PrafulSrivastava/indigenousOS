@@ -6,7 +6,7 @@
     "title": "Sentinelese 'Eyes-On, Hands-Off' Zero-Contact Policy",
     "shortCitation": "PIB / MHA Policy (5 km sea buffer)",
     "jurisdiction": "North Sentinel Island (Out of Nicobar scope)",
-    "summary": "Strict zero-contact policy with a 5 km sea exclusion buffer around North Sentinel Island. TribalOS must never be used to initiate contact, enter the buffer, or collect data.",
+    "summary": "Strict zero-contact policy with a 5 km sea exclusion buffer around North Sentinel Island. indigenous OS must never be used to initiate contact, enter the buffer, or collect data.",
     "mustDo": [
       "Stop immediately and do not approach within the 5 km sea buffer.",
       "Report any unauthorized vessel or contact incident to the A&N Administration / Coast Guard."
@@ -30,9 +30,9 @@
     "title": "Jarawa Policy 2004 & Buffer Zone Boundary",
     "shortCitation": "Jarawa Policy 2004 / ANPATR Amendment 2012",
     "jurisdiction": "South & Middle Andaman (Out of Nicobar scope)",
-    "summary": "Jarawa communities live in South/Middle Andaman under strict minimal-intervention protection and a 5 km buffer zone. TribalOS is scoped to Nicobar District only.",
+    "summary": "Jarawa communities live in South/Middle Andaman under strict minimal-intervention protection and a 5 km buffer zone. indigenous OS is scoped to Nicobar District only.",
     "mustDo": [
-      "Treat any Jarawa-related request as out of scope for TribalOS.",
+      "Treat any Jarawa-related request as out of scope for indigenous OS.",
       "Route any emergency or administrative matter exclusively to AAJVS / Directorate of Tribal Welfare."
     ],
     "mustNotDo": [
@@ -142,7 +142,7 @@
     ],
     "mustNotDo": [
       "Never dispense or prescribe antimalarials presumptively without a confirmed positive test.",
-      "Never use TribalOS to calculate drug doses."
+      "Never use indigenous OS to calculate drug doses."
     ],
     "escalateTo": "Medical Officer (PHC / CHC Nancowry / BJR Hospital)",
     "sources": [

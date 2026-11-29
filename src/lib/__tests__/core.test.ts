@@ -566,7 +566,7 @@ describe("Vonage Store-and-Forward SMS Bridge", () => {
 
   it("formatReferralSms: formats concise SMS with urgency, facility, symptoms, location, and Schedule K notice", () => {
     const sms = formatReferralSms(sampleInput, sampleCard, [], false);
-    expect(sms).toContain("[TRIBAL-OS REFERRAL]");
+    expect(sms).toContain("[INDIGENOUS-OS REFERRAL]");
     expect(sms).toContain("Urgency: CRITICAL");
     expect(sms).toContain("Facility: BJR Hospital, Car Nicobar");
     expect(sms).toContain("Location: Mus, Car Nicobar");
@@ -589,7 +589,7 @@ describe("Vonage Store-and-Forward SMS Bridge", () => {
     };
 
     const sms = formatBroadcastSms(samplePhrase, "car_nicobar");
-    expect(sms).toContain("[TRIBAL-OS ALERT: Car Nicobar]");
+    expect(sms).toContain("[INDIGENOUS-OS ALERT: Car Nicobar]");
     expect(sms).toContain("Ref: ph_hazard_tsunami_warning");
     expect(sms).toContain("EN: Tsunami warning. Move immediately to high ground.");
     expect(sms).toContain("HI: सुनामी की चेतावनी। तुरंत ऊंचे स्थान पर जाएं।");

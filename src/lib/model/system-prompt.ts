@@ -3,7 +3,7 @@ import type { ModelInput } from "./types";
 
 export function buildSystemPrompt(): string {
   const phraseBankLines = formatPhraseBankForPrompt();
-  return `You are the Tribal OS meaning extractor. Read one utterance and return a single JSON object that matches the TribalOSMeaningCard schema. No markdown, no preamble, no trailing text.
+  return `You are the indigenous OS meaning extractor. Read one utterance and return a single JSON object that matches the IndigenousOSMeaningCard schema. No markdown, no preamble, no trailing text.
 
 Rules:
 - Detect domain as one of: health, hazard, legal_welfare, knowledge_practice, other.

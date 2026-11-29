@@ -151,7 +151,7 @@ export class LocalClient implements ModelClient {
           response_format: {
             type: "json_schema",
             json_schema: {
-              name: "TribalOSMeaningCard",
+              name: "IndigenousOSMeaningCard",
               strict: true,
               schema: buildStructuredOutputSchema(),
             },
@@ -234,7 +234,7 @@ export class LocalClient implements ModelClient {
       { role: "assistant", content: firstRaw },
       {
         role: "user",
-        content: `Return only valid JSON matching the TribalOSMeaningCard schema. Fix these errors: ${firstResult.reason}`,
+        content: `Return only valid JSON matching the IndigenousOSMeaningCard schema. Fix these errors: ${firstResult.reason}`,
       },
     ];
 
@@ -245,7 +245,7 @@ export class LocalClient implements ModelClient {
     }
 
     throw new Error(
-      `Local model output did not match TribalOSMeaningCard schema after retry. ${retryResult.reason}`
+      `Local model output did not match IndigenousOSMeaningCard schema after retry. ${retryResult.reason}`
     );
   }
 }

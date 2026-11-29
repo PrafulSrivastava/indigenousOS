@@ -1,5 +1,5 @@
 /**
- * The use cases of Tribal OS. Each one is its own route and its own screen;
+ * The use cases of indigenous OS. Each one is its own route and its own screen;
  * the app shows one at a time and the user switches from the home screen or
  * the task switcher. Names here are the single source of UI vocabulary.
  */
@@ -138,7 +138,7 @@ export function useCaseForPath(pathname: string): UseCase | null {
   return USE_CASES.find((u) => u.path === pathname) ?? null;
 }
 
-const LAST_KEY = "tribal-os:last-task";
+const LAST_KEY = "indigenous-os:last-task";
 
 export function rememberUseCase(id: UseCaseId): void {
   try {

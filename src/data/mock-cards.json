@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Seed cards for Tribal OS MockClient. Cards match TribalOSMeaningCard in PRD.md. Nicobarese is never included; phrase_id points at the phrase bank. All clinical and cultural examples are synthetic or published stand-ins for the hackathon demo.",
+  "description": "Seed cards for indigenous OS MockClient. Cards match IndigenousOSMeaningCard in PRD.md. Nicobarese is never included; phrase_id points at the phrase bank. All clinical and cultural examples are synthetic or published stand-ins for the hackathon demo.",
   "items": [
     {
       "id": "seed_health_child_danger",

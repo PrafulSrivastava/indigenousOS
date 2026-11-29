@@ -11,8 +11,8 @@ import type {
 
 export const MEANING_CARD_JSON_SCHEMA = {
   $schema: "https://json-schema.org/draft/2020-12/schema",
-  $id: "https://tribal-os.local/schema/meaning-card.json",
-  title: "TribalOSMeaningCard",
+  $id: "https://indigenous-os.local/schema/meaning-card.json",
+  title: "IndigenousOSMeaningCard",
   type: "object",
   additionalProperties: false,
   required: [

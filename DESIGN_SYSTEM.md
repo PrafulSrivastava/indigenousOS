@@ -1,6 +1,6 @@
-# Tribal OS — Design System (Adapted from arbio.com)
+# indigenous OS — Design System (Adapted from arbio.com)
 
-This design system extracts the visual language, token architecture, typography scale, icon style, and interaction primitives from `https://arbio.com/` (`main-BEICXDXW.css`) and adapts them for **Tribal OS** (offline-first PWA, English + Hindi/Devanagari legibility, and PRD §4.6 safety/urgency badges).
+This design system extracts the visual language, token architecture, typography scale, icon style, and interaction primitives from `https://arbio.com/` (`main-BEICXDXW.css`) and adapts them for **indigenous OS** (offline-first PWA, English + Hindi/Devanagari legibility, and PRD §4.6 safety/urgency badges).
 
 ---
 
@@ -54,7 +54,7 @@ This design system extracts the visual language, token architecture, typography 
 | `--text-static-light` | `#ffffff` | `#ffffff` |
 | `--divider` | `#1212121a` | `#ffffff1a` |
 
-### 2.3 Tribal OS Safety & Urgency Tokens (PRD §4.6 & §6)
+### 2.3 indigenous OS Safety & Urgency Tokens (PRD §4.6 & §6)
 
 These extend the Arbio palette for clinical/hazard urgency and verification states while keeping WCAG AA contrast:
 
@@ -76,7 +76,7 @@ These extend the Arbio palette for clinical/hazard urgency and verification stat
 2. **Sans (`--font-sans`):** `Inter Variable` (weights 100–900, used at 400 & 500)
 3. **Mono (`--font-mono`):** `Monument Grotesk Mono` (with `font-feature-settings: "zero" 1; font-variant-numeric: slashed-zero`)
 
-**Offline & licensing rule for Tribal OS (PRD §9):**
+**Offline & licensing rule for indigenous OS (PRD §9):**
 - Never load fonts from a CDN (e.g., Google Fonts). Bundle fonts locally via npm (`@fontsource`) or system fallbacks so the PWA works 100% offline.
 - Because *Neue Haas Grotesk Display Pro* and *ABC Monument Grotesk Mono* are commercial fonts, use open-source local bundles with identical metrics/character:
   - `--font-sans`: `"Inter Variable", "Inter", system-ui, -apple-system, sans-serif` (bundle `@fontsource-variable/inter`)
@@ -86,7 +86,7 @@ These extend the Arbio palette for clinical/hazard urgency and verification stat
 
 ### 3.2 Type Scale (from `arbio.com`)
 
-| Utility Class | Font | Size | Line Height | Transform / Weight | Usage in Tribal OS |
+| Utility Class | Font | Size | Line Height | Transform / Weight | Usage in indigenous OS |
 | --- | --- | --- | --- | --- | --- |
 | `.t-display-64uc` | Display | `4rem` (64px) | `1.1` | uppercase | Full-screen Broadcast headline (Screen 2) |
 | `.t-display-56` | Display | `3.5rem` (56px) | `1.0` | normal | Broadcast secondary / hero |

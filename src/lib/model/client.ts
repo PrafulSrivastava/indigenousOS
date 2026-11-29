@@ -24,7 +24,7 @@ export function getModelConfig(): {
   const url = (
     import.meta.env.VITE_MODEL_URL || "http://127.0.0.1:8080"
   ).replace(/\/+$/, "");
-  const name = import.meta.env.VITE_MODEL_NAME || "tribal-os";
+  const name = import.meta.env.VITE_MODEL_NAME || "indigenous-os";
   return { mode, url, name };
 }
 

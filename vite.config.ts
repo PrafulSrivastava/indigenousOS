@@ -128,7 +128,7 @@ function attachGradiumMiddleware(
 function gradiumProxyPlugin(apiKey: string): Plugin {
   const getKey = () => apiKey || nodeProcess?.env.GRADIUM_API_KEY || "";
   return {
-    name: "tribal-os-gradium-proxy",
+    name: "indigenous-os-gradium-proxy",
     configureServer(server) {
       attachGradiumMiddleware(server.middlewares, getKey);
     },
@@ -150,13 +150,13 @@ export default defineConfig(({ mode }) => {
       gradiumProxyPlugin(gradiumApiKey),
       VitePWA({
         registerType: "autoUpdate",
-        includeAssets: ["favicon.svg", "apple-touch-icon.svg", "audio/en/*.wav"],
+        includeAssets: ["favicon.svg", "logo.svg", "apple-touch-icon.svg", "audio/en/*.wav"],
         manifest: {
-          name: "Tribal OS — Offline Meaning Layer",
-          short_name: "Tribal OS",
+          name: "indigenous OS — Offline Meaning Layer",
+          short_name: "indigenous OS",
           description:
             "Council-governed, offline meaning layer for Nicobar communities.",
-          theme_color: "#121212",
+          theme_color: "#f7f4ef",
           background_color: "#ffffff",
           display: "standalone",
           start_url: "/",

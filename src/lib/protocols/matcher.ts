@@ -180,7 +180,7 @@ export function matchProtocols(
       blocks.push({
         protocolId: "proto_drugs_rules_schedule_k",
         severity: "mandatory",
-        reason: `Medication/dosing cue detected ("${rxHit}"). Under Drugs Rules 1945 (Schedule K), TribalOS and frontline workers do not prescribe or dose Schedule H/H1/X drugs.`,
+        reason: `Medication/dosing cue detected ("${rxHit}"). Under Drugs Rules 1945 (Schedule K), indigenous OS and frontline workers do not prescribe or dose Schedule H/H1/X drugs.`,
       });
     } else {
       addIfExists("proto_drugs_rules_schedule_k");

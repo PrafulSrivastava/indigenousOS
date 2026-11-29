@@ -138,7 +138,7 @@ const server = http.createServer(async (req, res) => {
 
     if (isLiveConfigured()) {
       try {
-        const from = process.env.VONAGE_FROM || "TribalOS";
+        const from = process.env.VONAGE_FROM || "indigenousOS";
         const vonageRes = await fetch("https://rest.nexmo.com/sms/json", {
           method: "POST",
           headers: {
@@ -219,7 +219,7 @@ const server = http.createServer(async (req, res) => {
             api_key: process.env.VONAGE_API_KEY,
             api_secret: process.env.VONAGE_API_SECRET,
             number: rawTo.replace(/^\+/, ""),
-            brand: (brand || "TribalOS").slice(0, 18),
+            brand: (brand || "indigenousOS").slice(0, 18),
           }),
         });
 
@@ -388,5 +388,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, HOST, () => {
   // Safe log: never logs any secret values
   const live = isLiveConfigured();
-  console.log(`[TribalOS] Vonage relay listening on http://${HOST}:${PORT} (mode: ${live ? "live" : "dry_run"})`);
+  console.log(`[indigenous OS] Vonage relay listening on http://${HOST}:${PORT} (mode: ${live ? "live" : "dry_run"})`);
 });

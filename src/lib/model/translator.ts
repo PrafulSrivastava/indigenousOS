@@ -220,7 +220,7 @@ export function getTranslatorConfig(): {
   const name =
     import.meta.env.VITE_TRANSLATOR_NAME ||
     import.meta.env.VITE_MODEL_NAME ||
-    "tribal-os";
+    "indigenous-os";
   return { mode, url, name };
 }
 

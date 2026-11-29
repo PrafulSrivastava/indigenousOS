@@ -228,7 +228,7 @@ export function generateReferralNote(
   const isEmergency = card.evacuation_flag || card.urgency === "critical";
 
   const lines: string[] = [
-    "TRIBAL OS — FIELD REFERRAL SUMMARY (DEMO)",
+    "INDIGENOUS OS — FIELD REFERRAL SUMMARY (DEMO)",
     `Suggested specialty: ${suggestedSpecialty}`,
     `Target referral facility (HWC CPHC ladder): ${targetFacility}`,
     `Urgency: ${card.urgency.toUpperCase()}${card.evacuation_flag ? " — EVACUATION / URGENT REFERRAL FLAGGED" : ""}`,
