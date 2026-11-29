@@ -13,7 +13,7 @@ Built at Big Berlin Hack, 28–29 Nov 2026.
 
 **[Watch the 30-second video](docs/video/tribeos_car_nicobarese_30s_v2.mp4)** (MP4, 1080p, 1.5 MB). It opens in GitHub's video player.
 
-Video editing: Google Antigravity.
+Video editing: Google Antigravity, using the Neon model.
 
 Model details and how to run the adapter: [Hosting the Car Nicobarese LoRA Adapter](#hosting-the-car-nicobarese-lora-adapter-vllm). The image is rendered from [`docs/one-pager/results-one-pager.html`](docs/one-pager/results-one-pager.html); regenerate it with `node docs/one-pager/render.mjs`.
 
@@ -166,6 +166,7 @@ Every technology in indigenous OS is chosen to support **offline-first island re
 | **Playwright** (`@playwright/test`) | `playwright.config.ts`, `e2e/flows.spec.ts` | End-to-end browser verification across both desktop (`1440×900`) and mobile (`Pixel 7`) viewports against dev and production preview builds. |
 | **Held-Out Model Eval Harness Data** | `src/data/eval-results.json`, `src/pages/EvalPage.tsx` | Surfaces transparent model accuracy (`n = 606`) and real hallucination failure cases directly inside the app to justify the council-governed phrase bank and dictionary gate. |
 | **Google Antigravity** | End-to-end engineering workflow | Agentic AI development platform used to design, scaffold, implement, and verify the full multi-screen offline PWA, spanning local LLM integration, deterministic clinical/legal guardrails, Gradium audio, Vonage telecom relay, design tokens, and Vitest/Playwright test suites. |
+| **Google Antigravity (Neon model)** | Video editing | Video editing: Google Antigravity, using the Neon model. Used to edit the [30-second demo video](docs/video/tribeos_car_nicobarese_30s_v2.mp4). |
 | **[Aikido Security](https://app.aikido.dev/)** | GitHub repository (`main`) | Automated SAST, secret scanning, and dependency vulnerability (SCA) analysis used to audit the codebase, triage findings, and verify remediation across releases. |
 
 ---
