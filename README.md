@@ -1,37 +1,59 @@
 # indigenous OS: Council-Governed Offline Meaning Layer
 
-indigenous OS is an offline-first communication, triage, and community-knowledge web app built for **Nicobar Islands** communities (Big Berlin Hack, 28–29 Nov 2026).
+- **Why:** Communities in the Nicobar Islands are cut off from mainland help by language and by unreliable internet. The large AI models we tested got under 2% of Car Nicobarese dictionary words right.
+- **What it is:** A web app that carries messages both ways. Official alerts and health guidance go to the community in clear, local-language form. Symptoms, hazard reports and traditional knowledge go from the community to mainland services and a community archive.
+- **Who it is for:** Field health workers, council volunteers and newly posted staff working with Nicobarese communities.
+- **It runs without internet:** The app, its dictionary and its AI model all run on the local device or network.
 
-It bridges two directions on a single offline backbone:
-- **Mainland → Community:** Official hazard alerts, health guidance, and welfare notices distilled into clear, high-contrast broadcasts and local-language drafts.
-- **Community → Mainland & Archive:** Field symptoms, hazard reports, and living remedies/recipes/farming practices translated and structured offline into clinical referrals or consent-tagged archive entries.
+Built at Big Berlin Hack, 28–29 Nov 2026.
 
 ## Results at a glance
 
 ![Results one-pager: our fine-tuned Car Nicobarese model scores 57.0% against 1.4% for the untuned base model and under 2% for Claude Opus 5.5, GPT-6.2 Sol and GLM 5.3](docs/images/results-one-pager.png)
 
-**[Watch the 30-second demo video](docs/video/tribeos_car_nicobarese_30s_v2.mp4)** (MP4, 1080p, 1.5 MB). It opens in GitHub's video player.
+**[Watch the 30-second video](docs/video/tribeos_car_nicobarese_30s_v2.mp4)** (MP4, 1080p, 1.5 MB). It opens in GitHub's video player.
+
+Video editing: Google Antigravity.
 
 Model details and how to run the adapter: [Hosting the Car Nicobarese LoRA Adapter](#hosting-the-car-nicobarese-lora-adapter-vllm). The image is rendered from [`docs/one-pager/results-one-pager.html`](docs/one-pager/results-one-pager.html); regenerate it with `node docs/one-pager/render.mjs`.
+
+## Constraints
+
+What we work within today:
+
+- Vocabulary is limited to the 533-entry Rajasingh (2019) dictionary.
+- The model gives key words only; it does not write full sentences or handle grammar.
+- No Car Nicobarese sentence data exists yet.
+- No Car Nicobarese speaker has reviewed the references or the answers.
+- Test words are also in the training data, so scores measure recall of the dictionary.
+
+## Next steps
+
+- Speakers add new words through the app, and the model is retrained on the same pipeline.
+- Review of the dictionary answers by Car Nicobarese speakers.
+- Training data aimed at everyday wording and synonyms, the current weak spot.
+- Dictionary lookup first, with the model handling what the lookup can't match, and invented words blocked.
 
 ---
 
 ## Index
 
 0. [Results at a glance](#results-at-a-glance)
-1. [Philosophy: Why indigenous OS](#philosophy-why-indigenous-os)
-2. [Complete Feature Set](#complete-feature-set)
-3. [Technology Stack](#technology-stack)
-4. [Security Analysis Report (Aikido Security)](#security-analysis-report-aikido-security)
-5. [Literature & Research Foundation](#literature--research-foundation)
+1. [Constraints](#constraints)
+2. [Next steps](#next-steps)
+3. [Philosophy: Why indigenous OS](#philosophy-why-indigenous-os)
+4. [Complete Feature Set](#complete-feature-set)
+5. [Technology Stack](#technology-stack)
+6. [Security Analysis Report (Aikido Security)](#security-analysis-report-aikido-security)
+7. [Literature & Research Foundation](#literature--research-foundation)
    - [Official Protocol & Legal Sources](#official-protocol--legal-sources)
    - [Field Evidence: Video & Audio References](#field-evidence-video--audio-references)
-6. [When to Use What](#when-to-use-what)
-7. [Quick Start](#quick-start)
-8. [Offline PWA Demo Path (Wi-Fi Off / DevTools Offline)](#offline-pwa-demo-path-wi-fi-off--devtools-offline)
-9. [Connecting a Local Model Server](#connecting-a-local-model-server)
-10. [Hosting the Car Nicobarese LoRA Adapter (vLLM)](#hosting-the-car-nicobarese-lora-adapter-vllm)
-11. [Updating Eval Results](#updating-eval-results)
+8. [When to Use What](#when-to-use-what)
+9. [Quick Start](#quick-start)
+10. [Offline PWA Path (Wi-Fi Off / DevTools Offline)](#offline-pwa-path-wi-fi-off--devtools-offline)
+11. [Connecting a Local Model Server](#connecting-a-local-model-server)
+12. [Hosting the Car Nicobarese LoRA Adapter (vLLM)](#hosting-the-car-nicobarese-lora-adapter-vllm)
+13. [Updating Eval Results](#updating-eval-results)
 
 ---
 
@@ -68,12 +90,12 @@ Model details and how to run the adapter: [Hosting the Car Nicobarese LoRA Adapt
 - **No Prescribing:** No prescribe/dispense actions; only named public protocol logging (`Log first aid (protocol)`) and printable **Telemedicine-2020-compliant** clinical English referral notes (including original Nicobarese text when translated).
 
 ### 3. Offline Screens
-- **Field Worker Intake (`/report`, `/notice`, & `/intake`):** Direction tabs (`To mainland` | `To tribe` | `Archive`), inline input language selector (`English` | `Hindi` | `Nicobarese (ncb → EN)`), 5 one-click demo chips, best-effort Web Speech API dictation (`en-IN` / `hi-IN`), Translation Bridge card, structured result card, Phrase Panel, cited **Applicable Official Protocols** cards, safety callouts, and one-click actions (Confirm & log, Log first aid protocol, Start referral + **Vonage SMS dispatch**, Open in Announcer, Send to archive).
+- **Field Worker Intake (`/report`, `/notice`, & `/intake`):** Direction tabs (`To mainland` | `To tribe` | `Archive`), inline input language selector (`English` | `Hindi` | `Nicobarese (ncb → EN)`), 5 one-click sample chips, best-effort Web Speech API dictation (`en-IN` / `hi-IN`), Translation Bridge card, structured result card, Phrase Panel, cited **Applicable Official Protocols** cards, safety callouts, and one-click actions (Confirm & log, Log first aid protocol, Start referral + **Vonage SMS dispatch**, Open in Announcer, Send to archive).
 - **Two-Way Translator (`/translate` & `/translator`):** Dedicated back-and-forth ("to and fro") English ↔ Car Nicobarese conversation app. Features a direction switcher and quick swap, persistent session conversation thread, word-by-word dictionary breakdown, Car Nicobarese diacritic quick-insert bar and live autocomplete suggestions, quick conversation starters, optional English voice dictation and TTS/experimental audio preview, one-tap **"Reply in other language"**, and a full-screen **"Show large"** display card with a **180° flip** toggle for face-to-face tabletop reading.
 - **Council Announcer (`/alert` & `/announcer`):** Alert selector bound to non-retired phrase-bank entries, live English + Hindi preview, on-demand **"Translate to Nicobarese"** local draft generator, mandatory simulated-alert disclaimer, full-screen dark-mode **Broadcast** overlay readable from 2–3 metres, Gradium / `speechSynthesis` audio playback, **Vonage Verified Alert SMS** dispatch, and IndexedDB broadcast logging.
-- **Screen 3: Knowledge Archive (`/archive`):** Accepts handoffs from Intake or extracts new notes in English, Hindi, or Nicobarese (preserving both original Nicobarese and English translation). Mandatory consent form (`tier`, `DEMO`-prefixed operator tag, `purpose`, `reviewDate`, `sourceLabel`, demo checkbox, and required `overrideReason` if lowering `restricted`). Searchable and filterable master-detail viewer.
+- **Screen 3: Knowledge Archive (`/archive`):** Accepts handoffs from Intake or extracts new notes in English, Hindi, or Nicobarese (preserving both original Nicobarese and English translation). Mandatory consent form (`tier`, `DEMO`-prefixed operator tag, `purpose`, `reviewDate`, `sourceLabel`, sample-data checkbox, and required `overrideReason` if lowering `restricted`). Searchable and filterable master-detail viewer.
 - **Screen 4: Learn Nicobarese (`/learn`):** Offline language-learning companion for newly posted field workers, doctors, and volunteers. Includes a deck switcher between **Car Dictionary (27 verified reference words)** (`Car ↔ English`) and **Field Protocol Phrases (8)**, a 4-option **Quick Quiz** with streak & mastery tracking, and a **Phrase Sandbox** to translate everyday English phrases and save personal study cards offline.
-- **Screen 5: Indigenous Marketplace (`/marketplace`):** Ethical cooperative e-commerce connecting **Nicobarese** and **Karen** artisans directly with buyers while strictly enforcing India's **PATR** safeguard. Includes **9 illustrated offline-precached commodities** (Nicobari *Hodi* miniature canoes, *To Chanvi Pati* miniature huts, coconut shell & coir crafts, cane & bamboo basketry, fallen-timber Andaman Padauk woodwork, legally permitted washed-up seashell décor, Karen Musley rice & Nicobari spices, GI-tagged *Chatrai-Hileuoi* Pandanus mats, and *Tavi-i-Ngaich* virgin coconut oil), transparent **80% Direct-to-Artisan / 15% Community Infrastructure Fund / 5% Consolidated Island Hub** splits, provenance storytelling, offline demo ordering, AI-assisted vernacular onboarding (`ncb → EN`), and full **Vonage integration** (Order & Payout SMS, Maritime Hub Consolidation SMS, Cooperative Lead **Verify OTP**, and **Artisan Voice Alerts**).
+- **Screen 5: Indigenous Marketplace (`/marketplace`):** Ethical cooperative e-commerce connecting **Nicobarese** and **Karen** artisans directly with buyers while strictly enforcing India's **PATR** safeguard. Includes **9 illustrated offline-precached commodities** (Nicobari *Hodi* miniature canoes, *To Chanvi Pati* miniature huts, coconut shell & coir crafts, cane & bamboo basketry, fallen-timber Andaman Padauk woodwork, legally permitted washed-up seashell décor, Karen Musley rice & Nicobari spices, GI-tagged *Chatrai-Hileuoi* Pandanus mats, and *Tavi-i-Ngaich* virgin coconut oil), transparent **80% Direct-to-Artisan / 15% Community Infrastructure Fund / 5% Consolidated Island Hub** splits, provenance storytelling, offline ordering, AI-assisted vernacular onboarding (`ncb → EN`), and full **Vonage integration** (Order & Payout SMS, Maritime Hub Consolidation SMS, Cooperative Lead **Verify OTP**, and **Artisan Voice Alerts**).
 - **Screen 6: Island Dashboard (`/dashboard`):** Live IndexedDB encounter counts by island and domain, rule-based **Clusters** detector (3+ health cases in one village or 2+ hazards on one island within 7 days), static **Stock + Ship Supply** panel (`weeksLeft <= shipLeadTimeWeeks + safetyWeeks`), **Awaiting Medical Officer** review queue, **Vonage SMS Outbox** with one-click **Flush Outbox**, and JSON backup export.
 - **Screen 7: Model Eval (`/eval`):** Dynamically renders `src/data/eval-results.json` (currently populated with real `Iteration 2b` Car Nicobarese eval results: `n = 606`, `54.3%` single-word recall, `51.5%` full / `87.1%` any-credit protocol key-word sentences, plus hallucination failure cases).
 
@@ -119,7 +141,7 @@ Every technology in indigenous OS is chosen to support **offline-first island re
 | --- | --- | --- |
 | **OpenAI-Compatible Local LLM Inference** (`LM Studio`, `llama.cpp`, `Ollama`) | `src/lib/model/local-client.ts`, `src/lib/model/translator.ts` | Runs meaning extraction (`google/gemma-4-12b` or Distil-tuned Car Nicobarese models) and bidirectional `ncb ↔ en` translation on `127.0.0.1` or LAN with zero cloud dependency. |
 | **JSON Schema Structured Outputs + Pure-TS Validator + Repair Retry** | `src/lib/model/local-client.ts`, `src/lib/model/schema.ts` | Enforces strict `IndigenousOSMeaningCard` output (`response_format: json_schema`, `reasoning_effort: "none"`) and auto-repairs malformed small-model outputs so UI and safety logic never crash on free-form text. |
-| **Swappable Mock Inference Engine** | `src/lib/model/mock-client.ts`, `src/lib/model/translator.ts` | Enables zero-dependency offline demos, CI, and Playwright E2E tests without needing a GPU or local LLM running. |
+| **Swappable Built-in Inference Engine** | `src/lib/model/mock-client.ts`, `src/lib/model/translator.ts` | Enables zero-dependency offline runs, CI, and Playwright E2E tests without needing a GPU or local LLM running. |
 | **Dictionary Coverage Gate & Reverse Lookup** (Unicode NFC/NFD + Rajasingh Car Dictionary) | `src/lib/dictionary/gate.ts`, `src/lib/dictionary/reverse.ts`, `src/data/car-dictionary-rajasingh.json` | Blocks translation calls containing out-of-vocabulary words or negations before hitting the LLM, and powers deterministic offline Car Nicobarese → English reverse lookup with diacritic-folded fallback and autocomplete suggestions. |
 | **Deterministic Clinical & Legal Rule Engine** | `src/lib/safety/rules.ts`, `src/lib/protocols/matcher.ts`, `src/data/protocols.json` | Safety lives in deterministic code, not model weights: overrides child/general danger signs to `critical`/`evacuation_flag`, enforces PVTG hard stops (Sentinelese/Jarawa/Shompen), non-prescribing Schedule K boundaries, Malaria RDT reminders, and CARE consent tiers. |
 
@@ -219,7 +241,7 @@ Publicly documented media from the Andaman & Nicobar Islands reinforces why indi
 - [So what is going on in Great Nicobar?](https://www.youtube.com/watch?v=rA0teTB0msU) (*From The Marginlands*, Sep 2025): Documents how Nicobarese displaced after the 2004 tsunami have been asking to return home for 20 years.
 - **Additional documented cases & audio archives:** Ferry access footage, audio recordings regarding the last speaker of the Bo language, linguistic archive recordings, and documented medical evacuation cases including a **48-hour evacuation wait from Car Nicobar** and a **night airlift from Campbell Bay in July 2026**.
 
-> **Media & Ethics Safeguard:** Do **not** include close-up footage or photographs of the Jarawa or other protected tribes (PVTGs) in demos or pitch materials, as filming protected tribes is legally restricted under ANPATR and A&N policies.
+> **Media & Ethics Safeguard:** Do **not** include close-up footage or photographs of the Jarawa or other protected tribes (PVTGs) in presentations or pitch materials, as filming protected tribes is legally restricted under ANPATR and A&N policies.
 
 ---
 
@@ -240,13 +262,13 @@ Publicly documented media from the Andaman & Nicobar Islands reinforces why indi
 | **Review island load, outbreak clusters, or ship stock** | `/dashboard` | Open `/dashboard` → **Export JSON** for backup | Shows live island/domain counts, 7-day clusters, `REORDER` stock alerts vs. ship lead time, and the **Awaiting Medical Officer** queue. |
 | **Compare Base vs. Tuned model accuracy for judging** | `/eval` | Open `/eval` | Displays held-out metrics and failure examples directly from `src/data/eval-results.json`. |
 
-### By Runtime Mode (Mock vs. Local)
+### By Runtime Mode (Built-in vs. Local)
 
 | Need | `.env.local` Setting | When to Use |
 | --- | --- | --- |
-| **Zero-dependency offline demo / DevTools Offline test** | `VITE_MODEL_MODE=mock` and `VITE_TRANSLATOR_MODE=mock` | Rehearsing UI flows, testing PWA hard-reload with Wi-Fi off, or when no GPU/LM Studio server is running. |
-| **Live local inference on LM Studio / `llama.cpp` / Ollama** | `VITE_MODEL_MODE=local` and `VITE_TRANSLATOR_MODE=local` | Live demo with a local model server (e.g., `google/gemma-4-12b` or your Distil-tuned model) on `127.0.0.1` or LAN. |
-| **Hybrid (real translator + deterministic mock cards)** | `VITE_MODEL_MODE=mock` and `VITE_TRANSLATOR_MODE=local` | When your teammate's fine-tuned model is dedicated strictly to Nicobarese ↔ English translation. |
+| **Zero-dependency offline run / DevTools Offline test** | `VITE_MODEL_MODE=mock` and `VITE_TRANSLATOR_MODE=mock` | Rehearsing UI flows, testing PWA hard-reload with Wi-Fi off, or when no GPU/LM Studio server is running. |
+| **Live local inference on LM Studio / `llama.cpp` / Ollama** | `VITE_MODEL_MODE=local` and `VITE_TRANSLATOR_MODE=local` | Live run with a local model server (e.g., `google/gemma-4-12b` or your Distil-tuned model) on `127.0.0.1` or LAN. |
+| **Hybrid (real translator + deterministic built-in cards)** | `VITE_MODEL_MODE=mock` and `VITE_TRANSLATOR_MODE=local` | When your teammate's fine-tuned model is dedicated strictly to Nicobarese ↔ English translation. |
 
 ---
 
@@ -280,7 +302,7 @@ npm test
 
 ---
 
-## Offline PWA Demo Path (Wi-Fi Off / DevTools Offline)
+## Offline PWA Path (Wi-Fi Off / DevTools Offline)
 
 ```bash
 npm run build
@@ -290,7 +312,7 @@ npm run preview
 1. Visit `http://127.0.0.1:4173` once while online so `dist/sw.js` precaches the app shell, fonts, and data files.
 2. Turn off OS Wi-Fi (airplane mode) **or** enable Chrome DevTools → Network → **Offline**.
 3. Hard reload (`Cmd+Shift+R`).
-4. Click any demo chip on `/intake`, extract meaning, log an encounter, and confirm it persists across reloads.
+4. Click any sample chip on `/intake`, extract meaning, log an encounter, and confirm it persists across reloads.
 
 ---
 
@@ -415,4 +437,4 @@ Replace `src/data/eval-results.json` with your completed held-out eval JSON (`"s
 
 ---
 
-*Demo. Not a medical device. Not official early warning. Synthetic or published stand-in data only.*
+*Hackathon prototype. Not a medical device. Not official early warning. Synthetic or published stand-in data only.*
