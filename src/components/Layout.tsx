@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { ChevronLeft, Cpu, SlidersHorizontal, WifiOff, X } from "lucide-react";
 import { getModelConfig, getModelMode } from "../lib/model/client";
 import { ISLAND_LABELS } from "../lib/db/index";
