@@ -32,7 +32,7 @@ What we work within today:
 - Speakers add new words through the app, and the model is retrained on the same pipeline.
 - Review of the dictionary answers by Car Nicobarese speakers.
 - Training data aimed at everyday wording and synonyms, the current weak spot.
-- Dictionary lookup first, with the model handling what the lookup can't match, and invented words blocked.
+- Make it run on a phone.
 
 ---
 
