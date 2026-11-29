@@ -11,7 +11,8 @@
     "test": "vitest run",
     "typecheck": "tsc -b --noEmit",
     "generate:audio": "node scripts/generate-gradium-audio.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:showcase": "playwright test --config=playwright.showcase.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.5",

@@ -12,6 +12,7 @@ const PREVIEW = Boolean(process.env.E2E_PREVIEW);
 
 export default defineConfig({
   testDir: "e2e",
+  testIgnore: /showcase\.spec\.ts/,
   timeout: 30_000,
   // A whole run takes about 15 seconds; stop a stuck run instead of hanging.
   globalTimeout: 5 * 60_000,
