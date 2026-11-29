@@ -20,15 +20,16 @@ Model details and how to run the adapter: [Hosting the Car Nicobarese LoRA Adapt
 1. [Philosophy: Why indigenous OS](#philosophy-why-indigenous-os)
 2. [Complete Feature Set](#complete-feature-set)
 3. [Technology Stack](#technology-stack)
-4. [Literature & Research Foundation](#literature--research-foundation)
+4. [Security Analysis Report (Aikido Security)](#security-analysis-report-aikido-security)
+5. [Literature & Research Foundation](#literature--research-foundation)
    - [Official Protocol & Legal Sources](#official-protocol--legal-sources)
    - [Field Evidence: Video & Audio References](#field-evidence-video--audio-references)
-5. [When to Use What](#when-to-use-what)
-6. [Quick Start](#quick-start)
-7. [Offline PWA Demo Path (Wi-Fi Off / DevTools Offline)](#offline-pwa-demo-path-wi-fi-off--devtools-offline)
-8. [Connecting a Local Model Server](#connecting-a-local-model-server)
-9. [Hosting the Car Nicobarese LoRA Adapter (vLLM)](#hosting-the-car-nicobarese-lora-adapter-vllm)
-10. [Updating Eval Results](#updating-eval-results)
+6. [When to Use What](#when-to-use-what)
+7. [Quick Start](#quick-start)
+8. [Offline PWA Demo Path (Wi-Fi Off / DevTools Offline)](#offline-pwa-demo-path-wi-fi-off--devtools-offline)
+9. [Connecting a Local Model Server](#connecting-a-local-model-server)
+10. [Hosting the Car Nicobarese LoRA Adapter (vLLM)](#hosting-the-car-nicobarese-lora-adapter-vllm)
+11. [Updating Eval Results](#updating-eval-results)
 
 ---
 
@@ -96,7 +97,7 @@ Every technology in indigenous OS is chosen to support **offline-first island re
 | --- | --- | --- |
 | **React 19** (`react`, `react-dom`) | `package.json`, `src/App.tsx` | Component-based UI for the 7 field screens (Intake, Announcer, Archive, Learn, Marketplace, Dashboard, Eval). |
 | **TypeScript 5.7** | `tsconfig.json`, `tsconfig.app.json` | Strict compile-time safety across clinical schemas (`IndigenousOSMeaningCard`), consent records, IndexedDB stores, and protocol rules. |
-| **React Router v7** (`react-router-dom`) | `src/App.tsx` | Client-side routing across screens so navigation works seamlessly offline without server round-trips. |
+| **React Router v8** (`react-router`) | `src/App.tsx` | Client-side routing across screens so navigation works seamlessly offline without server round-trips (upgraded from `react-router-dom` v7 to `react-router` `^8.5.3` following Aikido Security review). |
 | **Custom CSS & Design Tokens** | `design-system/tokens.css`, `src/styles/field-theme.css` | Zero-runtime-overhead styling with high-contrast themes (including a 2–3m readable dark broadcast mode) and print styles (`window.print()`) for clinical referral notes. |
 | **Lucide React** (`lucide-react`) | `package.json` | Lightweight, tree-shakable SVG icons bundled directly into the app so no external icon CDN is needed offline. |
 | **Self-Hosted Fontsource Fonts** (`Geist`, `Geist Mono`, `Inter Variable`, `IBM Plex Mono`) | `src/main.tsx` | Local `.woff2` font bundles precached by the service worker to ensure legible typography and monospace clinical/eval data with zero external font network calls. |
@@ -139,6 +140,35 @@ Every technology in indigenous OS is chosen to support **offline-first island re
 | **Playwright** (`@playwright/test`) | `playwright.config.ts`, `e2e/flows.spec.ts` | End-to-end browser verification across both desktop (`1440×900`) and mobile (`Pixel 7`) viewports against dev and production preview builds. |
 | **Held-Out Model Eval Harness Data** | `src/data/eval-results.json`, `src/pages/EvalPage.tsx` | Surfaces transparent model accuracy (`n = 606`) and real hallucination failure cases directly inside the app to justify the council-governed phrase bank and dictionary gate. |
 | **Google Antigravity** | End-to-end engineering workflow | Agentic AI development platform used to design, scaffold, implement, and verify the full multi-screen offline PWA, spanning local LLM integration, deterministic clinical/legal guardrails, Gradium audio, Vonage telecom relay, design tokens, and Vitest/Playwright test suites. |
+| **[Aikido Security](https://app.aikido.dev/)** | GitHub repository (`main`) | Automated SAST, secret scanning, and dependency vulnerability (SCA) analysis used to audit the codebase, triage findings, and verify remediation across releases. |
+
+---
+
+## Security Analysis Report (Aikido Security)
+
+We connected this repository (`main`) to **[Aikido Security](https://app.aikido.dev/)** to continuously scan code (SAST), secrets, and open-source dependencies (SCA) as part of our security-by-design workflow for sensitive community health and cultural-knowledge data.
+
+### How We Used [app.aikido.dev](https://app.aikido.dev/) to Audit & Remediate
+
+1. **Automated baseline scan on `TribalOS` (`main`):** Running Aikido Security against the repository immediately confirmed **0 Critical, 0 High, and 0 Medium** issues across source code, secrets, and dependencies — verifying that our server-side secret isolation (`GRADIUM_API_KEY`, `VONAGE_API_KEY`, and `VONAGE_API_SECRET` kept strictly in `.env.local` behind Vite middleware and `server/vonage-relay.mjs`), deterministic safety/PVTG rules, and CARE consent architecture introduced no code-level or secret-exposure vulnerabilities.
+2. **Triaging the single flagged dependency issue:** Aikido pinpointed **1 Low-severity** JS dependency finding on `react-router` (*"Attacker can abuse an uncaught exception"*, estimated fix time `1 hr`), flagged against our initial `react-router-dom` `^7.1.5` (`react-router@7.18.7`) setup.
+3. **Guided dependency remediation:** Using Aikido's issue breakdown, we migrated off `react-router-dom` v7 to `react-router` `^8.5.3` and updated router imports across `src/App.tsx`, `src/components/Layout.tsx`, and page components (commit `287ebac`).
+4. **Post-remediation verification & risk tracking on `indigenousOS` (`main`):** Re-scanning the renamed `indigenousOS` repository in [Aikido Security](https://app.aikido.dev/) confirmed the codebase remains at **0 Critical, 0 High, and 0 Medium** issues across SAST, secrets, and dependencies, leaving only the residual upstream `Low` advisory on `react-router` tracked on Aikido's dashboard (mitigated in practice because indigenous OS uses strictly client-side offline SPA routing with no exposed React Router server runtime, while Aikido monitors for the upstream patch).
+
+### Summary Comparison
+
+| Scan Stage | Repository (`main`) | Critical | High | Medium | Low | Action Taken via [app.aikido.dev](https://app.aikido.dev/) |
+| --- | --- | :---: | :---: | :---: | :---: | --- |
+| **Before** | `TribalOS` | 0 | 0 | 0 | 1 (`react-router`) | Audited baseline SAST, secrets & SCA; isolated the single `Low` `react-router` dependency finding (`react-router-dom@^7.1.5` / `7.18.7`). |
+| **After** | `indigenousOS` | 0 | 0 | 0 | 1 (`react-router`) | Migrated to `react-router@^8.5.3` (commit `287ebac`), re-scanned to confirm 0 Critical/High/Medium findings, and tracked the residual upstream `Low` advisory in Aikido. |
+
+### Before: Initial Aikido Security Scan (`TribalOS`)
+
+![Aikido Security baseline scan on TribalOS (main) showing 0 Critical/High/Medium issues and 1 Low react-router dependency finding](docs/images/aikido-security-before.png)
+
+### After: Post-Remediation Aikido Security Scan (`indigenousOS`)
+
+![Aikido Security post-remediation scan on indigenousOS (main) after upgrading to react-router 8.5.3, confirming 0 Critical/High/Medium issues and tracking 1 Low react-router advisory](docs/images/aikido-security-after.png)
 
 ---
 
