@@ -20,7 +20,8 @@ It bridges two directions on a single offline backbone:
 6. [Quick Start](#quick-start)
 7. [Offline PWA Demo Path (Wi-Fi Off / DevTools Offline)](#offline-pwa-demo-path-wi-fi-off--devtools-offline)
 8. [Connecting a Local Model Server](#connecting-a-local-model-server)
-9. [Updating Eval Results](#updating-eval-results)
+9. [Hosting the Car Nicobarese LoRA Adapter (vLLM)](#hosting-the-car-nicobarese-lora-adapter-vllm)
+10. [Updating Eval Results](#updating-eval-results)
 
 ---
 
@@ -281,6 +282,88 @@ npm run generate:audio
 - **Ollama:** `OLLAMA_ORIGINS=* ollama serve` (default port `11434`).
 
 Restart `npm run dev` (or re-run `npm run build && npm run preview`) after changing `.env.local`.
+
+---
+
+## Hosting the Car Nicobarese LoRA Adapter (vLLM)
+
+The trained Car Nicobarese (`Pū`) dictionary-assistant LoRA adapter (run 2b, PEFT LoRA `r=64`, `lora_alpha=64` on `google/gemma-4-E4B-it`) is checked into `models/car-nicobarese-lora/`:
+
+- `models/car-nicobarese-lora/model-adapter/` — adapter weights (`adapter_model.safetensors`, tracked with Git LFS), `adapter_config.json`, tokenizer, and `chat_template.jinja`.
+- `models/car-nicobarese-lora/model_client.py` — reference OpenAI-compatible client encoding the exact system prompt and sampling settings used during training.
+- `models/car-nicobarese-lora/README.md` — upstream serving notes.
+
+> **Git LFS note:** Make sure `git-lfs` is installed and run `git lfs pull` after cloning so `models/car-nicobarese-lora/model-adapter/adapter_model.safetensors` (~69 MB) is downloaded rather than a pointer file.
+
+### 1. Install `vllm`
+
+- **Apple Silicon (macOS):** Install the Metal backend via Homebrew:
+  ```bash
+  brew tap vllm-project/vllm-metal https://github.com/vllm-project/vllm-metal
+  brew install vllm-project/vllm-metal/vllm-metal
+  ```
+- **Linux / NVIDIA GPU:**
+  ```bash
+  python -m venv serve && source serve/bin/activate
+  pip install vllm openai
+  ```
+
+### 2. Start the vLLM server
+
+Point `vllm serve` at your local `google/gemma-4-E4B-it` weights directory (recommended for offline use so it does not re-download the ~16 GB base model from Hugging Face):
+
+```bash
+vllm serve /path/to/gemma-4-E4B-it \
+  --served-model-name base \
+  --enable-lora \
+  --lora-modules model=models/car-nicobarese-lora/model-adapter \
+  --max-lora-rank 64 \
+  --dtype bfloat16 \
+  --trust-remote-code \
+  --enable-auto-tool-choice \
+  --tool-call-parser gemma4 \
+  --reasoning-parser gemma4 \
+  --host 127.0.0.1 \
+  --port 8000
+```
+
+*(If online, you can pass `google/gemma-4-E4B-it` directly instead of `/path/to/gemma-4-E4B-it`.)*
+
+- This exposes an OpenAI-compatible API at `http://127.0.0.1:8000/v1` serving `base` (untuned) and `model` (Car Nicobarese LoRA).
+- On unified-memory Macs (e.g., 48 GB Apple Silicon), add `--max-model-len 4096 --gpu-memory-utilization 0.8` if you want tighter memory bounds.
+- **Fallback:** If a backend rejects dynamic LoRA on `Gemma4ForConditionalGeneration`, merge `model-adapter` into `gemma-4-E4B-it` offline once with `peft` (`merge_and_unload()`) and serve the merged directory without `--enable-lora`.
+
+### 3. Verify with the bundled client
+
+In a second terminal (with `openai` installed in Python):
+
+```bash
+python models/car-nicobarese-lora/model_client.py
+```
+
+By default this queries `http://127.0.0.1:8000/v1` with `model="model"`, `temperature=1.0`, `top_p=0.95`, `top_k=64`, `chat_template_kwargs={"enable_thinking": False}`, and the trained dictionary-assistant system prompt supporting three instructions:
+- `Translate to English: <Car Nicobarese word or phrase>`
+- `Translate to Car Nicobarese: <English gloss>`
+- `Key words: <English sentence>`
+
+You can also pass a custom conversation JSON via `--conversation`:
+
+```bash
+python models/car-nicobarese-lora/model_client.py \
+  --conversation '[{"role": "system", "content": "<SYSTEM PROMPT>"}, {"role": "user", "content": "Translate to Car Nicobarese: fish"}]'
+```
+
+### 4. Wire into indigenous OS
+
+Point the app's translator at the local vLLM server in `.env.local`:
+
+```bash
+VITE_TRANSLATOR_MODE=local
+VITE_TRANSLATOR_URL=http://127.0.0.1:8000
+VITE_TRANSLATOR_NAME=model
+```
+
+> **Prompt format note:** `LocalTranslatorClient` in `src/lib/model/translator.ts` sends a generic translation system prompt (`temperature: 0`, `reasoning_effort: "none"`), whereas this LoRA adapter was fine-tuned on the exact dictionary-assistant system prompt (`Translate to English:`, `Translate to Car Nicobarese:`, `Key words:`) with `enable_thinking: false` shown in `models/car-nicobarese-lora/model_client.py`. For best in-distribution results, keep requests aligned with `model_client.py`.
 
 ---
 
