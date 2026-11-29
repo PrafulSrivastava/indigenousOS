@@ -10,6 +10,8 @@ It bridges two directions on a single offline backbone:
 
 ![Results one-pager: our fine-tuned Car Nicobarese model scores 57.0% against 1.4% for the untuned base model and under 2% for Claude Opus 5.5, GPT-6.2 Sol and GLM 5.3](docs/images/results-one-pager.png)
 
+**[Watch the 30-second demo video](docs/video/tribeos_car_nicobarese_30s_v2.mp4)** (MP4, 1080p, 1.5 MB). It opens in GitHub's video player.
+
 Model details and how to run the adapter: [Hosting the Car Nicobarese LoRA Adapter](#hosting-the-car-nicobarese-lora-adapter-vllm). The image is rendered from [`docs/one-pager/results-one-pager.html`](docs/one-pager/results-one-pager.html); regenerate it with `node docs/one-pager/render.mjs`.
 
 ---
