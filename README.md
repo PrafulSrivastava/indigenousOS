@@ -6,10 +6,17 @@ It bridges two directions on a single offline backbone:
 - **Mainland → Community:** Official hazard alerts, health guidance, and welfare notices distilled into clear, high-contrast broadcasts and local-language drafts.
 - **Community → Mainland & Archive:** Field symptoms, hazard reports, and living remedies/recipes/farming practices translated and structured offline into clinical referrals or consent-tagged archive entries.
 
+## Results at a glance
+
+![Results one-pager: our fine-tuned Car Nicobarese model scores 57.0% against 1.4% for the untuned base model and under 2% for Claude Opus 5.5, GPT-6.2 Sol and GLM 5.3](docs/images/results-one-pager.png)
+
+Model details and how to run the adapter: [Hosting the Car Nicobarese LoRA Adapter](#hosting-the-car-nicobarese-lora-adapter-vllm). The image is rendered from [`docs/one-pager/results-one-pager.html`](docs/one-pager/results-one-pager.html); regenerate it with `node docs/one-pager/render.mjs`.
+
 ---
 
 ## Index
 
+0. [Results at a glance](#results-at-a-glance)
 1. [Philosophy: Why indigenous OS](#philosophy-why-indigenous-os)
 2. [Complete Feature Set](#complete-feature-set)
 3. [Technology Stack](#technology-stack)
