@@ -302,7 +302,11 @@ export interface CustomStudyCard {
 }
 
 export type OutboxStatus = "queued_offline" | "sent" | "failed";
-export type OutboxKind = "referral" | "broadcast";
+export type OutboxKind =
+  | "referral"
+  | "broadcast"
+  | "marketplace_order"
+  | "hub_logistics";
 
 export interface OutboxMessage {
   id: string;
@@ -351,6 +355,7 @@ export interface MarketplaceListing {
   storyVernacular?: string;
   vernacularLocale?: Locale;
   infrastructurePillar: InfrastructurePillar;
+  verifiedByPhone?: string;
   isDemo: true;
 }
 
