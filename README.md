@@ -150,25 +150,25 @@ We connected this repository (`main`) to **[Aikido Security](https://app.aikido.
 
 ### How We Used [app.aikido.dev](https://app.aikido.dev/) to Audit & Remediate
 
-1. **Automated baseline scan on `TribalOS` (`main`):** Running Aikido Security against the repository immediately confirmed **0 Critical, 0 High, and 0 Medium** issues across source code, secrets, and dependencies — verifying that our server-side secret isolation (`GRADIUM_API_KEY`, `VONAGE_API_KEY`, and `VONAGE_API_SECRET` kept strictly in `.env.local` behind Vite middleware and `server/vonage-relay.mjs`), deterministic safety/PVTG rules, and CARE consent architecture introduced no code-level or secret-exposure vulnerabilities.
-2. **Triaging the single flagged dependency issue:** Aikido pinpointed **1 Low-severity** JS dependency finding on `react-router` (*"Attacker can abuse an uncaught exception"*, estimated fix time `1 hr`), flagged against our initial `react-router-dom` `^7.1.5` (`react-router@7.18.7`) setup.
+1. **Automated baseline scan on `indigenousOS` (`main`):** Running Aikido Security against the repository confirmed **0 Critical, 0 High, and 0 Medium** issues across source code, secrets, and dependencies — verifying that our server-side secret isolation (`GRADIUM_API_KEY`, `VONAGE_API_KEY`, and `VONAGE_API_SECRET` kept strictly in `.env.local` behind Vite middleware and `server/vonage-relay.mjs`), deterministic safety/PVTG rules, and CARE consent architecture introduced no code-level or secret-exposure vulnerabilities.
+2. **Triaging the single flagged dependency issue:** Aikido pinpointed **1 Low-severity** JS dependency finding on `react-router` (*"Attacker can abuse an uncaught exception"*, estimated fix time `1 hr`) against our initial `react-router-dom` `^7.1.5` (`react-router@7.18.7`) setup.
 3. **Guided dependency remediation:** Using Aikido's issue breakdown, we migrated off `react-router-dom` v7 to `react-router` `^8.5.3` and updated router imports across `src/App.tsx`, `src/components/Layout.tsx`, and page components (commit `287ebac`).
-4. **Post-remediation verification & risk tracking on `indigenousOS` (`main`):** Re-scanning the renamed `indigenousOS` repository in [Aikido Security](https://app.aikido.dev/) confirmed the codebase remains at **0 Critical, 0 High, and 0 Medium** issues across SAST, secrets, and dependencies, leaving only the residual upstream `Low` advisory on `react-router` tracked on Aikido's dashboard (mitigated in practice because indigenous OS uses strictly client-side offline SPA routing with no exposed React Router server runtime, while Aikido monitors for the upstream patch).
+4. **Post-remediation verification (`0 issues`):** Re-scanning `indigenousOS` (`main`) in [Aikido Security](https://app.aikido.dev/) confirmed the finding was resolved (**`1 issue solved today`**) with **`0 issues`** (**`No Issues found.`**) across SAST, secrets, and dependencies.
 
 ### Summary Comparison
 
-| Scan Stage | Repository (`main`) | Critical | High | Medium | Low | Action Taken via [app.aikido.dev](https://app.aikido.dev/) |
-| --- | --- | :---: | :---: | :---: | :---: | --- |
-| **Before** | `TribalOS` | 0 | 0 | 0 | 1 (`react-router`) | Audited baseline SAST, secrets & SCA; isolated the single `Low` `react-router` dependency finding (`react-router-dom@^7.1.5` / `7.18.7`). |
-| **After** | `indigenousOS` | 0 | 0 | 0 | 1 (`react-router`) | Migrated to `react-router@^8.5.3` (commit `287ebac`), re-scanned to confirm 0 Critical/High/Medium findings, and tracked the residual upstream `Low` advisory in Aikido. |
+| Scan Stage | Repository (`main`) | Critical | High | Medium | Low | Total Issues | Action Taken via [app.aikido.dev](https://app.aikido.dev/) |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | --- |
+| **Before** | `indigenousOS` | 0 | 0 | 0 | 1 (`react-router`) | **1** | Audited baseline SAST, secrets & SCA; isolated the single `Low` `react-router` dependency finding (`react-router-dom@^7.1.5` / `7.18.7`). |
+| **After** | `indigenousOS` | 0 | 0 | 0 | 0 | **0** | Migrated to `react-router@^8.5.3` (commit `287ebac`) and re-scanned in Aikido: **`1 issue solved today`**, **`No Issues found.`** |
 
-### Before: Initial Aikido Security Scan (`TribalOS`)
+### Before: Initial Aikido Security Scan (`1 issue`)
 
-![Aikido Security baseline scan on TribalOS (main) showing 0 Critical/High/Medium issues and 1 Low react-router dependency finding](docs/images/aikido-security-before.png)
+![Aikido Security baseline scan on indigenousOS (main) showing 1 Low react-router dependency finding](docs/images/aikido-security-before.png)
 
-### After: Post-Remediation Aikido Security Scan (`indigenousOS`)
+### After: Post-Remediation Aikido Security Scan (`0 issues`)
 
-![Aikido Security post-remediation scan on indigenousOS (main) after upgrading to react-router 8.5.3, confirming 0 Critical/High/Medium issues and tracking 1 Low react-router advisory](docs/images/aikido-security-after.png)
+![Aikido Security post-remediation scan on indigenousOS (main) showing 0 issues, 1 issue solved today, and No Issues found](docs/images/aikido-security-after.png)
 
 ---
 
