@@ -370,3 +370,275 @@
 @media (max-width: 640px) {
   .home-card--primary .home-card-title { font-size: 20px; }
 }
+
+/* ---------- Two-Way Car Nicobarese <-> English Translator ---------- */
+.translator-composer-pane,
+.translator-thread-pane {
+  min-width: 0;
+}
+
+.translator-direction-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.translator-dir-btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  padding-inline: 12px;
+}
+
+.translator-swap-btn {
+  flex: 0 0 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.translator-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.translator-diacritic-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background-color: var(--secondary);
+  border-radius: var(--radius-md);
+}
+
+.diacritic-btn {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 8px;
+  font-size: 16px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.translator-missing-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--radius-md);
+  background-color: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.translator-missing-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.translator-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background-color: var(--card);
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--radius-md);
+}
+
+.suggestion-chip {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 10px;
+}
+
+.suggestion-chip:hover {
+  background-color: var(--ds-primary-wash);
+  border-color: var(--primary);
+}
+
+.translator-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.translator-empty-thread {
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.translator-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--ds-hairline);
+  background-color: var(--card);
+}
+
+.translator-turn--en {
+  border-left: 4px solid var(--primary);
+}
+
+.translator-turn--ncb {
+  border-left: 4px solid color-mix(in oklch, var(--primary) 70%, #000);
+  background-color: color-mix(in oklch, var(--primary) 3%, var(--card));
+}
+
+.translator-turn-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.translator-turn-direction {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.translator-turn-source {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.translator-source-text {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--foreground);
+}
+
+.translator-turn-target {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.translator-turn-target--ncb {
+  border: 1.5px dashed var(--ds-input);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  background-color: var(--background);
+}
+
+.translator-target-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.translator-primary-translation {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.translator-word-pairs {
+  margin-top: 4px;
+}
+
+.translator-word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--secondary);
+  border: 1px solid var(--ds-hairline);
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.translator-turn-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+/* Modal full-screen high-contrast overlay */
+.translator-show-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.translator-show-card {
+  background-color: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--radius-xl);
+  padding: 24px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.translator-show-flipped {
+  transform: rotate(180deg);
+}
+
+.translator-show-header {
+  border-bottom: 1px solid var(--ds-hairline);
+  padding-bottom: 12px;
+}
+
+.translator-show-body {
+  padding: 8px 0;
+}
+
+.translator-show-text {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.translator-show-footer {
+  border-top: 1px solid var(--ds-hairline);
+  padding-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .translator-direction-bar {
+    flex-wrap: nowrap;
+  }
+  .translator-dir-btn {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .translator-show-card {
+    padding: 16px;
+  }
+  .translator-show-text {
+    font-size: 26px;
+  }
+}

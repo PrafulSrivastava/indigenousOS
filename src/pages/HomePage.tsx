@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import {
+  ArrowLeftRight,
   ChevronRight,
   FileText,
   GraduationCap,
@@ -13,6 +14,7 @@ import { USE_CASES, lastUseCase, type UseCase, type UseCaseId } from "../lib/use
 
 const ICONS: Partial<Record<UseCaseId, LucideIcon>> = {
   report: Plus,
+  translate: ArrowLeftRight,
   alert: Megaphone,
   notice: FileText,
   words: Search,
@@ -21,7 +23,7 @@ const ICONS: Partial<Record<UseCaseId, LucideIcon>> = {
 };
 
 /** Home grid order: the most urgent tasks first. */
-const HOME_ORDER: UseCaseId[] = ["report", "alert", "notice", "words", "learn", "practice", "market"];
+const HOME_ORDER: UseCaseId[] = ["report", "translate", "alert", "notice", "words", "learn", "practice", "market"];
 
 const MARKET_THUMB = "/images/marketplace/pandanus-mat.jpg";
 

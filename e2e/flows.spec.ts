@@ -26,11 +26,12 @@ test.describe("Home", () => {
     await expect(page.getByRole("heading", { name: "What do you need to do?" })).toBeVisible();
 
     const cards = page.locator(".home-cards .home-card");
-    await expect(cards).toHaveCount(7);
+    await expect(cards).toHaveCount(8);
     await expect(page.locator(".home-staff .home-staff-link")).toHaveCount(2);
 
     const tasks: [string, RegExp][] = [
       ["report", /Report an illness or injury/],
+      ["translate", /Translate/],
       ["alert", /Show an alert to the village/],
       ["notice", /Pass on an official notice/],
       ["words", /Find Nicobarese words/],
@@ -62,6 +63,7 @@ test.describe("Home", () => {
 
   test("old addresses still work", async ({ page }) => {
     for (const [from, to] of [
+      ["/translator", "/translate"],
       ["/intake", "/report"],
       ["/announcer", "/alert"],
       ["/archive", "/practice"],
@@ -172,6 +174,55 @@ test.describe("Find Nicobarese words", () => {
   });
 });
 
+test.describe("Translate two-way", () => {
+  test("translates to and fro and opens large view @phone", async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto("/translate");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Translate (Two-Way)");
+
+    // English -> Nicobarese
+    const textarea = page.locator(".translator-textarea");
+    await textarea.fill("The child is vomiting");
+    await page.getByRole("button", { name: "Send & translate" }).click();
+
+    const turn1 = page.locator(".translator-turn").first();
+    await expect(turn1).toBeVisible();
+    await expect(turn1).toContainText("nyīö");
+    await expect(turn1).toContainText("ku-vāv");
+
+    // Reply in Nicobarese flips direction
+    await turn1.getByRole("button", { name: /Reply in Nicobarese/ }).click();
+    await expect(page.getByRole("button", { name: "Nicobarese → English" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    );
+
+    // Nicobarese -> English
+    await textarea.fill("tö-ki-rööng ma-hūṅvö");
+    await page.getByRole("button", { name: "Send & translate" }).click();
+
+    const turn2 = page.locator(".translator-turn").nth(1);
+    await expect(turn2).toBeVisible();
+    await expect(turn2).toContainText("tidal wave");
+
+    // Open large display overlay
+    await turn2.getByRole("button", { name: "Show large" }).click();
+    const overlay = page.getByRole("dialog", { name: "Large translation display" });
+    await expect(overlay).toBeVisible();
+    await expect(overlay).toContainText("tidal wave");
+
+    // Flip 180
+    await overlay.getByRole("button", { name: /Flip/ }).click();
+    await expect(page.locator(".translator-show-card")).toHaveClass(/translator-show-flipped/);
+
+    // Close overlay
+    await overlay.getByRole("button", { name: "Done" }).click();
+    await expect(overlay).toBeHidden();
+
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe("Save a practice", () => {
   test("an example practice can be saved with consent", async ({ page }) => {
     const errors = watchErrors(page);
@@ -226,7 +277,7 @@ test.describe("Header", () => {
   });
 
   test("the page never scrolls sideways @phone", async ({ page }) => {
-    for (const path of ["/", "/report", "/notice", "/alert", "/words", "/practice", "/learn", "/marketplace", "/overview", "/model-check"]) {
+    for (const path of ["/", "/report", "/translate", "/notice", "/alert", "/words", "/practice", "/learn", "/marketplace", "/overview", "/model-check"]) {
       await page.goto(path);
       await page.waitForLoadState("networkidle");
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

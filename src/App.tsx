@@ -9,6 +9,9 @@ import { HomePage } from "./pages/HomePage";
 const IntakePage = lazy(() =>
   import("./pages/IntakePage").then((m) => ({ default: m.IntakePage }))
 );
+const TranslatePage = lazy(() =>
+  import("./pages/TranslatePage").then((m) => ({ default: m.TranslatePage }))
+);
 const AnnouncerPage = lazy(() =>
   import("./pages/AnnouncerPage").then((m) => ({ default: m.AnnouncerPage }))
 );
@@ -55,6 +58,7 @@ export function App() {
                 path="/notice"
                 element={<IntakePage key="notice" fixedDirection="to_tribe" />}
               />
+              <Route path="/translate" element={<TranslatePage />} />
               <Route path="/alert" element={<AnnouncerPage />} />
               <Route path="/practice" element={<ArchivePage />} />
               <Route path="/words" element={<WordsPage />} />
@@ -64,6 +68,7 @@ export function App() {
               <Route path="/model-check" element={<EvalPage />} />
 
               {/* Old addresses keep working */}
+              <Route path="/translator" element={<Navigate to="/translate" replace />} />
               <Route path="/intake" element={<Navigate to="/report" replace />} />
               <Route path="/announcer" element={<Navigate to="/alert" replace />} />
               <Route path="/archive" element={<Navigate to="/practice" replace />} />

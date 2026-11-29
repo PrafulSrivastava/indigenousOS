@@ -5,6 +5,7 @@
  */
 export type UseCaseId =
   | "report"
+  | "translate"
   | "notice"
   | "alert"
   | "practice"
@@ -43,6 +44,17 @@ export const USE_CASES: UseCase[] = [
     cardTitle: "Report an illness or injury",
     cardLine: "See how urgent it is and what to do.",
     tone: "primary",
+  },
+  {
+    id: "translate",
+    path: "/translate",
+    title: "Translate",
+    action: "Translate two-way",
+    blurb: "Back-and-forth English and Car Nicobarese communication, offline-first.",
+    group: "everyday",
+    cardTitle: "Translate two-way",
+    cardLine: "English ↔ Car Nicobarese.",
+    tone: "blue",
   },
   {
     id: "notice",
